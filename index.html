@@ -1113,7 +1113,7 @@ const TRACKS = [
   {id:'fraction-syriaque-croix-rewis',dur:524,ti:"Fraction syrienne de la fête de la Croix",cop:'',note:"Fraction syrienne puis fraction de la Croix, en arabe · paroles de la partie syrienne seulement",p:'nayrouz',of:'liturgie',col:'messe',m:'fraction',ch:'rewisfarid',yt:'sc:nick-youssef-983649955/syrian-fraction-for-the-feast'},
   {id:'fraction-hoda-kaen-raphael',dur:415,ti:"Voici présent avec nous aujourd’hui",cop:'',note:"Fraction des fêtes de la Vierge et des anges, en arabe",p:'annuel',p2:'assomption',of:'liturgie',col:'messe',m:'fraction',ch:'raphael',yt:'sc:peter-bassem/72w6xyoeoj97'},
   {id:'theotokia-vendredi-raphael',dur:359,ti:"Théotokie du vendredi",cop:'Ϯⲑⲉⲟ̀ⲧⲟⲕⲓⲁ̀ ⲛ̀Ϯⲡⲁⲣⲁⲥⲕⲉⲩⲏ̀',note:"En copte, refrain en arabe · avec Zaher Andrawes",p:'annuel',of:'tasbeha',ch:'raphael',yt:'sc:sotem-efnoti/friday-theotokia-coptic-anba-rapheal-and-mlm-zaher-andrawes'},
-  {id:'fal-nousabbih-anton',dur:293,ti:"Louons le Seigneur, car Il s’est couvert de gloire",cop:'Ⲁⲥⲱⲙⲉⲛ ⲧⲱ Ⲕⲩⲣⲓⲱ',note:"Ascension, Pentecôte et Jeûne des Apôtres, en arabe",p:'pentecote',p2:'apotres',ch:'antoniosayad',yt:'sc:shehata88/1rjaacuispbk'},
+  {id:'fal-nousabbih-anton',dur:293,ti:"Louons le Seigneur, car Il s’est couvert de gloire",cop:'Ⲁⲥⲱⲙⲉⲛ ⲧⲱ Ⲕⲩⲣⲓⲱ',note:"Ascension, Pentecôte et Jeûne des Apôtres, en arabe",p:'pentecote',p2:'apotres',of:'liturgie',ch:'antoniosayad',yt:'sc:shehata88/1rjaacuispbk'},
   {id:'ainahti-aikoti-lipon-raphael',dur:878,ti:"J’ai cru · Je T’ai cherché · Et aussi",cop:'Ⲁⲓⲛⲁϩϯ · Ⲁⲓⲕⲱϯ · Ⲗⲟⲓⲡⲟⲛ',note:"Psalies du dimanche, copte et arabe · église de l’Ange, Zaher, 2007",p:'annuel',of:'tasbeha',ch:'raphael',yt:'sc:marco-magued/tasbe7a'},
   {id:'liturgie-basile-abakir',dur:3931,ti:"Liturgie de saint Basile",cop:'',note:"Liturgie entière, copte et arabe",p:'annuel',of:'liturgie',col:'messe',m:'entiere',ch:'abakir',yt:'sc:john-mankarious/stbasil-liturgy-by-anba-abakir'},
   {id:'messe-gregorienne-abraham',dur:3404,ti:"Liturgie de saint Grégoire",cop:'',note:"Liturgie entière, de l’Agios à la confession, avec la fraction annuelle de la Nativité · français, copte et arabe",p:'annuel',of:'liturgie',col:'messe',m:'entiere',ch:'abraham',ch2:'anbamarc',yt:'sc:user-694414572/messe-gregorienne-en-presence'},
@@ -1538,7 +1538,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '27.11.2026 · dbc593bcf1'; // remplacé par tools/build.sh
+const APP_VERSION = '29.11.2026 · ed5cc358dc'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1578,10 +1578,10 @@ function langsDe(tr) {
       r = ord.filter(k => c[k] / tot >= .1);
     }
   } catch (e) { r = []; }
-  if (!r.length && !horsChants(tr)) { const M = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglais: 'en' }; r = [...new Set([...txt.matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => M[x[1]]))]; }
+  if (!r.length && (!horsChants(tr) || tr.col === 'taranim')) { const M = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglais: 'en' }; r = [...new Set([...txt.matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => M[x[1]]))]; }
   return LANGC[tr.id] = r;
 }
-const durHTML = tr => { const L = horsChants(tr) ? [] : langsDe(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
+const durHTML = tr => { const L = horsChants(tr) && tr.col !== 'taranim' ? [] : langsDe(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
     const p = k => `<small>${LANGN[k]}</small>`, longs = L.filter(k => k === 'cop' || k === 'gr'), courts = L.filter(k => !longs.includes(k));
     let lg = longs.map(k => [k]); if (courts.length) lg.push(courts);
     if (lg.length > 2) { const g = lg.find(x => x[0] === 'gr'); lg = lg.filter(x => x !== g); lg[lg.length - 1] = [...lg[lg.length - 1], ...g]; }
@@ -1712,7 +1712,7 @@ const M2F = {offertoire:'Offrande de l’Agneau', reconciliation:'Prière de ré
 const HYM = {'pouro-nativite-seminaire':'Intercessions', 'pihmot-gar-long':'Après l’épître de Paul', 'oraison-evangile-luka-maher':'Oraison de l’Évangile', 'ontos-villejuif':'Avant le Praxis',
   'evlogimenos-rameaux':'Après le Praxis', 'evlogimenos':'Après le Praxis', 'meghalo-ayad':'Après le Praxis', 'ya-kol-al-soufouf':'Après le Praxis', 'ya-kol-al-soufouf-seminaire':'Après le Praxis', 'genethlion-nativite-villejuif':'Après le Praxis', 'apenchois-nativite-villejuif':'Après le Praxis', 'agios-nativite-villejuif':'Trisagion',
   'aspasmos-watos-careme':'Aspasmos', 'aspasmos-watos-careme-ayad':'Aspasmos', 'pchois-efnouti-ayad':'Aspasmos', 'pek-laos-gar':'Oraisons',
-  'atai-parthenos-villejuif':'Communion', 'atai-parthenos-seminaire':'Communion', 'ana-awal-kalami':'Communion', 'paramoun-noel-cantique':'Communion', 'ana-awal-kalami-muharraq':'Communion'};
+  'atai-parthenos-villejuif':'Communion', 'atai-parthenos-seminaire':'Communion', 'ana-awal-kalami':'Communion', 'paramoun-noel-cantique':'Communion', 'ana-awal-kalami-muharraq':'Communion', 'fal-nousabbih-anton':'Communion'};   // Ⲁⲥⲱⲙⲉⲛ : Hymnes & Glorifications 1699, chants de l'Eucharistie (Pentecôte)
 const fineOf = id => HYM[id] || M2F[TR[id].m] || '';
 const COMMUN_ANA = new Set(['aspasmos-watos-careme', 'aspasmos-watos-careme-ayad', 'pchois-efnouti-ayad', 'pek-laos-gar', 'reconciliation-gregorien-aspasmos-arsanios-x']);
 const litDe = id => {   // basile | gregoire | cyrille | commun
