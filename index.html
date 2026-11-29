@@ -1182,17 +1182,17 @@ const TRACKS = [
   {id:'kol-yom-taht-salibak',dur:298.19,ti:"Tous les jours sous Ta croix",cop:'',note:'En arabe · كل يوم تحت صليبك',p:'annuel',col:'taranim',ch:null,yt:'yRHGkpau7_o'},
   {id:'imsek-ya-rab-idi',dur:377.58,ti:"Ma main prends dans la Tienne",cop:'',note:'En arabe · امسك يا رب ايدي',p:'annuel',col:'taranim',ch:null,yt:'PcS-9LS0XZI'},
   {id:'leil-al-ashaa-al-serri',dur:359.03,ti:"Lors du Repas Sacré",cop:'',note:"En arabe · ليل العشاء السري",p:'annuel',col:'taranim',ch:null,yt:'5t02fPfr3bo'},
-  {id:'tatalaa-al-ab',dur:307.56,ti:"Le Père a regardé du ciel",cop:'',note:"En arabe · théotokie du mercredi",p:'annuel',col:'taranim',ch:null,yt:'uvW7kFayc3w'},
+  {id:'tatalaa-al-ab',dur:307.56,ti:"Le Père observa du ciel",cop:'',note:"En arabe · théotokie du mercredi",p:'annuel',col:'taranim',ch:null,yt:'uvW7kFayc3w'},
   {id:'lak-al-qowa-echo',dur:163.12,ti:"À Toi la puissance et la gloire",cop:'',note:"En arabe · Ⲑⲱⲕ ⲧⲉ ϯϫⲟⲙ",p:'annuel',col:'taranim',ch:null,yt:'gywDetv-uLU'},
   {id:'ghareeb-ya-donia',dur:152.07,ti:"Étranger en ce monde",cop:'',note:"En arabe · غريب يا دنيا فيكي · paroles du début (jusqu’à 1:17)",p:'annuel',col:'taranim',ch:null,yt:'io19bKLgrH8'},
-  {id:'ya-abouya-ana-taaban',dur:148.54,ti:"Ô mon père, je suis las",cop:'',note:"En arabe · يا أبويا أنا تعبان · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'8CJvyHLcbwE'},
+  {id:'ya-abouya-ana-taaban',dur:148.54,ti:"Cantique au pape Kyrillos",cop:'',note:"En arabe · يا أبويا أنا تعبان · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'8CJvyHLcbwE'},
   {id:'bel-demou-ya-rab',dur:232.13,ti:"Avec des larmes, Seigneur, je T’ai parlé",cop:'',note:"En arabe · بالدموع يارب كلمتك · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'-CjYhW3zX3I'},
   {id:'ma-teaawelsh-al-hamm',dur:302.9,ti:"Ne porte pas de souci",cop:'',note:"En arabe · ما تعولش الهم · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'XgdJ4gqbM0g'},
   {id:'farhan-bik',dur:367.34,ti:"Heureux avec Toi",cop:'',note:"En arabe · فرحان بيك · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'CU9OEaToUXs'},
   {id:'ya-saheb-al-hanan',dur:370.89,ti:"Ô Toi, plein de tendresse",cop:'',note:"En arabe · يا صاحب الحنان · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'5r4cT0IjaBY'},
   {id:'alboh-hanayen',dur:294.82,ti:"Son cœur est plein de tendresse",cop:'',note:"En arabe · قلبه حنين · sans paroles",p:'annuel',col:'taranim',ch:null,yt:'wfCFsglrrI4'},
   {id:'ya-adra',dur:274.39,ti:"Ô Vierge",cop:'',note:"En arabe · يا عدرا · sans paroles",p:'annuel',col:'taranim',ch:null},
-  {id:'al-samiri-al-saleh',dur:226.72,ti:"Le bon Samaritain",cop:'',note:"En arabe · السامري الصالح · lecture de l’Évangile (Luc 10) puis le chant · sans paroles",p:'annuel',col:'taranim',ch:null},
+  {id:'al-samiri-al-saleh',dur:226.72,ti:"Le bon Samaritain",cop:'',note:"En arabe · السامري الصالح · sans paroles",p:'annuel',col:'taranim',ch:null},
   {id:'mon-dieu-berger-villejuif',dur:335.09,ti:"Dieu mon Berger",cop:'',note:'En français · psaume 23',p:'annuel',col:'taranim',ch:null,yt:'mhHnNLIiUeM'},
   {id:'en-toi-je-me-confie-villejuif',dur:237.98,ti:"En Toi je me confie",cop:'',note:'En français',p:'annuel',col:'taranim',ch:null,yt:'Ib6Kfn0hxj0'},
   {id:'loin-de-lui-villejuif',dur:275.06,ti:"Loin de Lui je m’égarai",cop:'',note:'En français',p:'annuel',col:'taranim',ch:null,yt:'xDgR-bqZnhc'},
@@ -1550,7 +1550,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '29.11.2026 · c8710e8f91'; // remplacé par tools/build.sh
+const APP_VERSION = '29.11.2026 · 75c8c10999'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
