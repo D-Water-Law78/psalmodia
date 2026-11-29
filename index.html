@@ -1538,7 +1538,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '29.11.2026 · ed5cc358dc'; // remplacé par tools/build.sh
+const APP_VERSION = '29.11.2026 · 4957d2ce55'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1581,7 +1581,13 @@ function langsDe(tr) {
   if (!r.length && (!horsChants(tr) || tr.col === 'taranim')) { const M = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglais: 'en' }; r = [...new Set([...txt.matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => M[x[1]]))]; }
   return LANGC[tr.id] = r;
 }
-const durHTML = tr => { const L = horsChants(tr) && tr.col !== 'taranim' ? [] : langsDe(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
+const pastilles = tr => horsChants(tr) && tr.col !== 'taranim' ? [] : langsDe(tr);   // langues montrées sous la durée
+// 29/11 (demande du user) : la langue n'est plus répétée dans le sous-titre quand les pastilles la montrent déjà ;
+// gardée si la description cite une langue absente des pastilles (sinon on perdrait une information)
+const LANGM = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglais: 'en' };
+const noteVue = tr => { if (!tr.note) return ''; const P = pastilles(tr), cites = [...tr.note.toLowerCase().matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => LANGM[x[1]]);
+  return esc(tr.ch === 'draveil' || (P.length && cites.length && cites.every(k => P.includes(k))) ? sansLangue(tr.note) : tr.note); };
+const durHTML = tr => { const L = pastilles(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
     const p = k => `<small>${LANGN[k]}</small>`, longs = L.filter(k => k === 'cop' || k === 'gr'), courts = L.filter(k => !longs.includes(k));
     let lg = longs.map(k => [k]); if (courts.length) lg.push(courts);
     if (lg.length > 2) { const g = lg.find(x => x[0] === 'gr'); lg = lg.filter(x => x !== g); lg[lg.length - 1] = [...lg[lg.length - 1], ...g]; }
@@ -1601,7 +1607,7 @@ function perTags(tr) {
 function rowHTML(tr, list, i, numbered, grip) {
   const cur = S.cur === tr.id;
   const lead = numbered ? `<span class="num">${cur ? eq() : i + 1}</span>` : trArt(tr, 'sm');
-  const tra = titleSub(tr) || (tr.note ? esc(tr.ch === 'draveil' ? sansLangue(tr.note) : tr.note) : ''), nom = esc(chName(tr)), L = String(list || '');
+  const tra = titleSub(tr) || noteVue(tr), nom = esc(chName(tr)), L = String(list || '');
   const etq = !numbered && !/^(litv|period|col):/.test(L);   // dans une période ou une collection, la pastille serait la même pour tous ; Liturgie a la sienne (litRow)
   const memeCh = L === 'chanter:' + tr.ch && !tr.ch2;   // page d'un chantre : sa photo sur chaque ligne n'apprend rien
   const sub = etq ? (perTags(tr) + tra) : [tra, nom].filter(Boolean).join(' · ');
@@ -1769,7 +1775,7 @@ function litRow(id, list, i) {   // sceau de la messe sur l'image ; traduction, 
   if (c) h = h.replace('<svg class="xc">', `<i class="lvc" data-l="${l}" style="--c1:${c[0]};--c2:${c[1]}">${LITL[l]}</i><svg class="xc">`);
   const per = (tr.p === 'annuel' && tr.p2 && PERIODS[tr.p2] ? `<i class="tg pr" style="--c1:${PERIODS.annuel.c[0]}">Annuel</i>` : '')   // de toute l'année, avec un temps à lui : deux étiquettes
     + [tr.p, tr.p2].filter(p => p && p !== 'annuel' && PERIODS[p]).map(p => `<i class="tg pr" style="--c1:${PERIODS[p].c[0]}">${PERIODS[p].name}</i>`).join('');
-  const tra = titleSub(tr) || (tr.note ? esc(tr.ch === 'draveil' ? sansLangue(tr.note) : tr.note) : ''), nom = esc(chName(tr));
+  const tra = titleSub(tr) || noteVue(tr), nom = esc(chName(tr));
   return h.replace(/<div class="t2 ell">[\s\S]*?<\/div>/, () => (per || tra ? `<div class="t2 ell">${per}${tra}</div>` : '') + (nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : ''));
 }
 function renderLiturgie() {
