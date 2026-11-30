@@ -96,6 +96,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .sh{display:flex;justify-content:space-between;align-items:baseline;margin:28px 0 12px}
 .sh h2{font-size:20px;font-weight:650;margin:0;letter-spacing:-.01em}
 .sh.mom{margin:18px 0 6px}.sh h3{font-size:13px;font-weight:600;margin:0;letter-spacing:.06em;text-transform:uppercase;color:var(--gold)}
+.sh h3 .cop{text-transform:none;letter-spacing:0;font-size:1.18em}   /* 30/11 : copte des étiquettes dans la police copte, pas en majuscules système */
 .sh button{color:var(--gold);font-size:14px}
 .foot{color:var(--faint);font-size:12px;text-align:center;margin-top:34px}
 
@@ -1559,7 +1560,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · 1adf250f12'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · 1adf250f13'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1667,7 +1668,8 @@ function sortTracks(list) {
 // intertitre d'un moment de la messe, quand il change dans la liste
 // intertitre quand le moment de la messe ou le jour de la Semaine sainte change dans la liste
 const subOf = t => t.col === 'messe' ? MOMENTS[momentOf(t)] || '' : t.col !== 'psaumes' && t.p === 'pascha' ? (SECTIONS.includes(secsOf(t)[0]) ? secsOf(t)[0] : 'Autres chants') : '';
-const momHead = (ids, i) => { const m = subOf(TR[ids[i]]); return m && (i === 0 || subOf(TR[ids[i - 1]]) !== m) ? `<div class="sh mom"><h3>${m}</h3></div>` : ''; };
+const copH = t => String(t).replace(/[\u2c80-\u2cff\u03e2-\u03ef](?:[\s\u0300-\u036f\ufe20-\ufe2f]*[\u2c80-\u2cff\u03e2-\u03ef\u0300-\u036f\ufe20-\ufe2f])*/g, m => `<span class="cop">${m}</span>`);   // copte des étiquettes .sh h3
+const momHead = (ids, i) => { const m = subOf(TR[ids[i]]); return m && (i === 0 || subOf(TR[ids[i - 1]]) !== m) ? `<div class="sh mom"><h3>${copH(m)}</h3></div>` : ''; };
 function listIds(key) {
   const [k, id] = key.split(':');
   const sorted = f => sortTracks(TRACKS.filter(f)).map(t => t.id);
@@ -1816,7 +1818,7 @@ function renderLiturgie() {
     card = `<div class="stepcard sclit" style="background:linear-gradient(115deg,${litPoint(tS - .2)},${litPoint(tS)},${litPoint(tS + .2)})"><span class="lt">${S[3]}</span><div><div class="eyebrow">${P[0] === 'offrande' ? 'Offrande de l’Agneau' : 'Liturgie des ' + P[1].toLowerCase()} · étape ${vis.indexOf(S) + 1} sur ${vis.length}</div><div class="sc-n">${ltEtape(S[2])}</div><div class="sc-d">${S[4].filter(f => ids.some(id => fineOf(id) === f)).join(' · ')}</div></div><button class="sc-p" data-act="play" data-list="${list}" data-i="0" aria-label="Écouter cette étape">${ic('play', 18)}</button></div>`;
     let lastF = '';
     if (litQF && !ids.some(id => [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(litQF))) litQF = '';
-    rows = litQui(ids) + ids.map((id, i) => { if (litQF && ![TR[id].ch, TR[id].ch2, TR[id].ch3].includes(litQF)) return ''; const f = fineOf(id), h = f !== lastF && S[4].length > 1 ? `<div class="sh mom"><h3>${f}</h3></div>` : ''; lastF = f; return h + litRow(id, list, i); }).join('');
+    rows = litQui(ids) + ids.map((id, i) => { if (litQF && ![TR[id].ch, TR[id].ch2, TR[id].ch3].includes(litQF)) return ''; const f = fineOf(id), h = f !== lastF && S[4].length > 1 ? `<div class="sh mom"><h3>${copH(f)}</h3></div>` : ''; lastF = f; return h + litRow(id, list, i); }).join('');
   }
   const LVN = {basile:'Saint Basile', gregoire:'Saint Grégoire', cyrille:'Saint Cyrille'}, LE = ['basile', 'gregoire', 'cyrille'].filter(l => autres.some(id => litDe(id) === l));
   const ent = autres.length ? `<button class="stepcard entc${litEnt ? ' open' : ''}" data-act="litent" aria-expanded="${litEnt}"><span class="lt">Ⲗ</span><div><div class="eyebrow">La sainte liturgie · du début à la fin</div><div class="sc-n"><span class="lt1">Ⲗ</span>iturgies entières</div><div class="sc-d">${LE.map(l => LVN[l]).join(' · ')} · ${autres.length} liturgie${autres.length > 1 ? 's' : ''}</div></div><span class="ent-chev">${ic('back', 18)}</span></button>`
@@ -1886,7 +1888,7 @@ function renderTasbeha() {
   if (tasQF && !ids.some(id => [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF))) tasQF = '';
   const card = `<div class="stepcard sclit tcard" style="background:linear-gradient(115deg,${tasPt(t - .2)},${tasPt(t)},${tasPt(t + .2)})"><span class="lt">${s[3]}</span><div><div class="eyebrow">${P[1]} · étape ${i + 1} sur ${TASS.length}</div><div class="sc-n">${ltTas(s[2])}</div><div class="sc-d">${s[4]}</div></div>${ids.length ? `<button class="sc-p" data-act="play" data-list="${list}" data-i="0" aria-label="Écouter cette étape">${ic('play', 18)}</button>` : ''}</div>`;
   const rows = !ids.length ? `<p class="tvide">${['com', 'fin'].includes(s[1]) ? 'Pas encore d’enregistrement pour cette étape.' : 'Rien pour ce jour en ' + (tasPer === 'kiahk' ? 'Kiahk' : 'temps annuel') + ' pour l’instant.'}</p>`
-    : tasQui(ids) + `<div class="sh mom"><h3>${s[2]}</h3></div>` + ids.map((id, k) => !tasQF || [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF) ? rowHTML(TR[id], list, k) : '').join('');
+    : tasQui(ids) + `<div class="sh mom"><h3>${copH(s[2])}</h3></div>` + ids.map((id, k) => !tasQF || [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF) ? rowHTML(TR[id], list, k) : '').join('');
   return tasPeriodes() + tasCarteNuit() + tasFil() + card + rows;
 }
 // icônes de la barre (trait 1,8 comme les icônes de l'appli) ; l'onglet choisi s'ouvre avec son nom
@@ -2381,7 +2383,7 @@ function renderDetail(it) {
     : it.type === 'chanter'   // 19/11 : par catégorie, puis par étape ou par temps
     ? (() => { let i = 0; return chCats(ids).map(([c, gs]) => `<div class="sh"><h2>${c}${gs.length === 1 && gs[0][0] && gs[0][0] !== 'Annuel' ? ` <span class="h2s">· ${gs[0][0]}</span>` : ''}</h2></div>` + gs.map(([g, L]) => (gs.length > 1 && g ? `<div class="sh mom"><h3>${g}</h3></div>` : '') + L.map(id => rowHTML(TR[id], list, i++, numbered)).join('')).join('')).join(''); })()
     : list === 'office:tasbeha'   // intertitre à chaque étape de la tasbeha
-    ? ids.map((id, i) => (i === 0 || etapeTasbeha(id) !== etapeTasbeha(ids[i - 1]) ? `<div class="sh mom"><h3>${etapeTasbeha(id)}</h3></div>` : '') + rowHTML(TR[id], list, i, numbered)).join('')
+    ? ids.map((id, i) => (i === 0 || etapeTasbeha(id) !== etapeTasbeha(ids[i - 1]) ? `<div class="sh mom"><h3>${copH(etapeTasbeha(id))}</h3></div>` : '') + rowHTML(TR[id], list, i, numbered)).join('')
     : ids.map((id, i) => (it.type === 'col' ? momHead(ids, i) : '') + rowHTML(TR[id], list, i, numbered)).join('');
   return `<div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div>
   <div class="hero">${head}<h1 class="h-title">${title}</h1><div class="h-sub">${sub}</div>${extra}${desc ? `<p class="h-desc">${desc}</p>` : ''}
