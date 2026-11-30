@@ -1559,7 +1559,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · 1049d40ade'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · 012c032c6a'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1835,12 +1835,12 @@ function litFilPlace() {   // le fil montre l'étape choisie (ou reste où on l'
 const TASP = [['hos', 'Les Hos'], ['saints', 'Les saints'], ['jour', 'Psalie et théotokie']];
 const TASS = [   // partie, clé, nom, lettrine, détail, chants
   ['hos', 'ouv', 'Ⲧⲉⲛⲑⲏⲛⲟⲩ', 'Ⲧ', 'Levons-nous, fils de lumière · Hos de Kiahk', ['tenthinou-baramous', 'tenthinou-kiahk-draveil', 'hos-kiahk-philopater', 'hos-kiahk-draveil', 'agios-kiahk-draveil']],
-  ['hos', 'h1', '1er Hos', 'Ⲁ', 'Cantique de Moïse · Lobsh', ['premier-hos-zosima', 'premier-hos-draveil', 'lobsh-hos-1', 'khen-oushot-draveil', 'kal-al-rab-li-moussa', 'kal-al-rab-li-moussa-draveil']],
-  ['hos', 'h2', '2e Hos', 'Ⲃ', 'Psaume 135 · Lobsh', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad', 'madih-trinite-draveil']],
-  ['hos', 'h3', '3e Hos', 'Ⲅ', 'Les trois jeunes gens · Ⲁ̀ⲣⲓⲯⲁⲗⲓⲛ · Ⲧⲉⲛⲉⲛ', ['psali-adam-hos3-careme-raphael', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil', 'tenen', 'tenen-muharraq', 'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']],
+  ['hos', 'h1', '1er Hos', '1', 'Cantique de Moïse · Lobsh', ['premier-hos-zosima', 'premier-hos-draveil', 'lobsh-hos-1', 'khen-oushot-draveil', 'kal-al-rab-li-moussa', 'kal-al-rab-li-moussa-draveil']],
+  ['hos', 'h2', '2e Hos', '2', 'Psaume 135 · Lobsh', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad', 'madih-trinite-draveil']],
+  ['hos', 'h3', '3e Hos', '3', 'Les trois jeunes gens · Ⲁ̀ⲣⲓⲯⲁⲗⲓⲛ · Ⲧⲉⲛⲉⲛ', ['psali-adam-hos3-careme-raphael', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil', 'tenen', 'tenen-muharraq', 'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']],
   ['saints', 'com', 'Commémoration', 'Ⲛ', 'Commémoration des saints', []],
   ['saints', 'dox', 'Doxologies', 'Ⲝ', 'Vierge, Michel, saint Georges… · saisons', ['doxologies-kiahk-draveil', 'doxologies-annuelles-mounir', 'doxologies-ayad-antonios', 'doxologies-nativite-seminaire', 'doxologie-careme-raphael-arsanios', 'doxologie-careme-5-raphael-arsanios']],
-  ['jour', 'h4', '4e Hos', 'Ⲇ', 'Psaumes 148 à 150', ['psali-adam-hos4-careme-raphael-arsanios', 'asmou-epchois-hos-4-draveil']],
+  ['jour', 'h4', '4e Hos', '4', 'Psaumes 148 à 150', ['psali-adam-hos4-careme-raphael-arsanios', 'asmou-epchois-hos-4-draveil']],
   ['jour', 'psa', 'Psalie', 'Ⲯ', 'Psalie du jour · psalies des fêtes', []],
   ['jour', 'the', 'Théotokie', 'Ⲑ', 'Théotokie du jour et ses cantiques', []],
   ['jour', 'fin', 'Conclusion', 'Ⲕ', 'Conclusion des théotokies et des prières', ['marahimak-ya-ilahi']]];
