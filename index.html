@@ -196,7 +196,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .useg.uouv{justify-content:space-between;padding:4px 5px}.uouv button{flex:0 0 auto;width:36px;padding:0;gap:6px}.uouv button.on{width:auto;flex:1 1 auto;padding:0 10px}.uouv .un{font-size:13px;letter-spacing:-.01em;white-space:nowrap}
 .tper{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:-4px 0 2px}
 .tper button{display:flex;align-items:center;justify-content:center;gap:7px;height:34px;border-radius:99px;font-size:13.5px;font-weight:600;background:var(--raised);border:1px solid var(--line);color:var(--ivory)}.tper i{width:9px;height:9px;border-radius:50%;background:var(--pc);flex:none}
-.tper button.on{color:#fffaf0;border-color:transparent;background:linear-gradient(135deg,var(--pc),var(--pc2));text-shadow:0 1px 2px rgba(0,0,0,.4)}.tper button.on i{background:#fffaf0}.tper .lt1{margin-right:-.3em}.lt1.n{margin-right:-.16em}
+.tper button.on{color:#fffaf0;border-color:transparent;background:linear-gradient(135deg,var(--pc),var(--pc2)) border-box;text-shadow:0 1px 2px rgba(0,0,0,.4)}.tper button.on i{background:#fffaf0}.tper .lt1{margin-right:-.3em}.lt1.n{margin-right:-.16em}
 .stepcard.tsoir{padding:11px 14px;margin-top:12px}.stepcard.tsoir .eyebrow,.stepcard.tsoir .sc-n,.stepcard.tsoir .sc-d{color:#fffaf0;text-shadow:0 1px 2px rgba(10,10,40,.55),0 0 14px rgba(10,10,40,.4)}.stepcard.tsoir .sc-n{font-size:21px}.stepcard.tsoir .lt{font-size:96px;top:-18px}
 .cjours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:7px 0 2px}.cjours button{display:flex;align-items:center;justify-content:center;height:27px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);background:var(--raised)}.cjours button.on{background:var(--gold);color:var(--on-gold)}.cjours button.auj:not(.on){box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--ivory)}.cjours button.vide:not(.on){opacity:.38}.cjours button.vide.on{opacity:.6}
 .tfil .nd{width:auto;min-width:74px;padding:0 7px}.tfil .nd.avenir .dot{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 42%,var(--night)),color-mix(in srgb,var(--c2) 42%,var(--night)));color:color-mix(in srgb,var(--ink) 50%,transparent)}.tfil .nd.avenir .nl{opacity:.6}.tfil .nd .dot,.stepcard.tcard .sc-n{text-shadow:0 1px 2px rgba(10,10,40,.6),0 0 10px rgba(10,10,40,.45)}
@@ -1559,7 +1559,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · e86bd0c426'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · 1adf250f12'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
