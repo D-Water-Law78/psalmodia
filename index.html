@@ -1562,7 +1562,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · d0291b9864'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · d0291b9865'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1863,7 +1863,6 @@ const tasSoir = () => TASS.map(s => tasIds(s)[0]).filter(Boolean);   // toute la
 const TAS_DEG = [[0, [35, 54, 127]], [.45, [99, 64, 142]], [.75, [190, 112, 62]], [1, [236, 179, 80]]];
 const tasRGB = t => { t = Math.max(0, Math.min(1, t)); let k = 1; while (k < TAS_DEG.length - 1 && TAS_DEG[k][0] < t) k++; const [t0, a] = TAS_DEG[k - 1], [t1, b] = TAS_DEG[k], f = (t - t0) / (t1 - t0 || 1); return a.map((v, j) => v + (b[j] - v) * f); };
 const tasPt = (t, d = 0) => `rgb(${tasRGB(t).map(v => Math.round(v * (1 - d))).join(',')})`;
-const tasDur = s => { s = Math.round(s); return s >= 3600 ? `${Math.floor(s / 3600)} h ${String(Math.floor(s % 3600 / 60)).padStart(2, '0')}` : `${Math.round(s / 60)} min`; };
 // 1re lettre des étiquettes en Avva Marcos (comme ltEtape) ; chiffres 1-4 dessinés dans son style (tools/lettrines_chiffres.py)
 const LT_TAS = {'1': '1', '2': '2', '3': '3', '4': '4', A: 'Ⲁ', C: 'Ⲥ', D: 'Ⲇ', E: 'Ⲉ', H: 'Ⲏ', I: 'Ⲓ', K: 'Ⲕ', L: 'Ⲗ', M: 'Ⲙ', N: 'Ⲛ', O: 'Ⲟ', P: 'Ⲣ', T: 'Ⲧ', R: 'R', F: 'F', 'Ⲧ': 'Ⲧ'};
 const ltTas = n => LT_TAS[n[0]] ? `<span class="lt1${/\d/.test(n[0]) ? ' n' : ''}">${LT_TAS[n[0]]}</span>${copH(n.slice(1))}` : copH(n);   // 30/11 : le copte après la lettrine dans la police copte (comme les étiquettes)
@@ -1871,8 +1870,8 @@ function tasPeriodes() {
   return `<div class="tper">${[['annuel', 'Annuel'], ['kiahk', 'Kiahk']].map(([k, n]) => `<button class="${tasPer === k ? 'on' : ''}" data-tper="${k}" style="--pc:${PERIODS[k].c[0]};--pc2:${PERIODS[k].c[1]}"><i></i>${ltTas(n)}</button>`).join('')}</div>`;
 }
 function tasCarteNuit() {   // « Cette nuit » : la louange du jour en entier ; les jours dessous choisissent psalie et théotokie
-  const J = JOURS.find(j => j[0] === tasJour), auj = JOURS[new Date().getDay()][0], ids = tasSoir(), dur = ids.reduce((a, id) => a + (TR[id].dur || 0), 0);
-  return `<div class="stepcard tsoir" style="background:linear-gradient(115deg,${tasPt(0)},${tasPt(.5)},${tasPt(1)})"><span class="lt">Ⲧ</span><div><div class="eyebrow">${tasJour === auj ? 'Cette nuit · ' + J[2].toLowerCase() : 'Louange du ' + J[2].toLowerCase()} · jour ${J[3]} · ${tasPer === 'kiahk' ? 'Kiahk' : 'Annuel'}</div><div class="sc-n">${ltTas('Louange de Minuit')}</div><div class="sc-d">${ids.length} étapes · ${tasDur(dur)}</div></div>${ids.length ? `<button class="sc-p" data-act="play" data-list="tas:nuit" data-i="0" aria-label="Écouter toute la louange">${ic('play', 18)}</button>` : ''}</div>`
+  const J = JOURS.find(j => j[0] === tasJour), auj = JOURS[new Date().getDay()][0], ids = tasSoir();   // 30/11 : plus de « N étapes · durée » sous le titre (le user)
+  return `<div class="stepcard tsoir" style="background:linear-gradient(115deg,${tasPt(0)},${tasPt(.5)},${tasPt(1)})"><span class="lt">Ⲧ</span><div><div class="eyebrow">${tasJour === auj ? 'Cette nuit · ' + J[2].toLowerCase() : 'Louange du ' + J[2].toLowerCase()} · jour ${J[3]} · ${tasPer === 'kiahk' ? 'Kiahk' : 'Annuel'}</div><div class="sc-n">${ltTas('Louange de Minuit')}</div></div>${ids.length ? `<button class="sc-p" data-act="play" data-list="tas:nuit" data-i="0" aria-label="Écouter toute la louange">${ic('play', 18)}</button>` : ''}</div>`
     + `<div class="cjours">${JOURS.map(([k, c, n]) => `<button class="${k === tasJour ? 'on' : ''}${k === auj ? ' auj' : ''}${tasIds(TASS.find(x => x[1] === 'the'), k).length ? '' : ' vide'}" data-tj="${k}" aria-label="${n}">${c}</button>`).join('')}</div>`;
 }
 function tasFil() {
