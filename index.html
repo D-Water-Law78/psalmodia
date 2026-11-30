@@ -1562,7 +1562,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · d0291b9866'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · f72273bae1'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1956,7 +1956,7 @@ function renderHome() {
   ${dlHTML()}
   <div class="sh"><button class="shl" data-act="open" data-type="recent" data-id="all"><h2>Reprendre</h2>${ic('chev', 18)}</button><button data-act="open" data-type="recent" data-id="all">Tout voir</button></div>
   <div class="hscroll">${recentIds().map((id, i) => { const t = TR[id]; return `<button class="card" data-act="play" data-list="recent" data-i="${i}">${trArt(t, 'md')}<div class="c1 ell">${titleTop(t)}</div><div class="c2 ell">${titleSub(t) || esc(chName(t))}</div></button>`; }).join('')}</div>
-  <div class="sh"><button class="shl" data-act="open" data-type="chanters" data-id="all"><h2>${chVos() ? 'Vos chantres' : 'Chantres'}</h2>${ic('chev', 18)}</button><button data-act="open" data-type="chanters" data-id="all">Tout voir</button></div>
+  <div class="sh"><button class="shl" data-act="open" data-type="chanters" data-id="all"><h2>${chVos() ? 'Retrouvez :' : 'Chantres'}</h2>${ic('chev', 18)}</button><button data-act="open" data-type="chanters" data-id="all">Tout voir</button></div>
   <div class="hscroll">${chOrdre().map(([id, c]) => `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span></button>`).join('')}</div>
   <div class="sh"><h2>Offices et collections</h2></div>
   <div class="chips">${chipsHTML()}</div>
@@ -2333,7 +2333,7 @@ function renderDetail(it) {
   if (it.type === 'etliv') return renderEtLivre(it.id);
   if (it.type === 'settings') return renderSettings();
   if (it.type === 'chanters') {
-    return `<div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div><h1>${chTri() === 'vos' ? 'Vos chantres' : 'Chantres'}</h1>
+    return `<div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div><h1>${chTri() === 'vos' ? 'Retrouvez :' : 'Chantres'}</h1>
     <div class="chtri" role="group" aria-label="Trier les chantres"><button class="${chTri() === 'vos' ? 'on' : ''}" data-act="chtri" data-v="vos">${ic('heart', 15)}Favoris et plus écoutés</button><button class="${chTri() === 'alpha' ? 'on' : ''}" data-act="chtri" data-v="alpha">A → Z</button></div>
     ${chTri() === 'vos' ? '<p class="lead">Tes favoris d’abord (cœur sur la page d’un chantre), puis ceux que tu écoutes le plus, puis tous les autres.</p>' : ''}
     <div class="chgrid">${chOrdre().map(([id, c]) => { const n = listIds('chanter:' + id).length; return `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span><small>${n} chant${n > 1 ? 's' : ''}</small></button>`; }).join('')}</div>`;
