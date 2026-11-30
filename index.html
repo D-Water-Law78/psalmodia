@@ -1415,7 +1415,7 @@ const TRACKS = [
   {id:'evangile-jean-21',dur:644,ti:"Jean 21",cop:'',note:"En arabe",p:'annuel',col:'lectures',ev:'jn',glyph:'Ⲓ',ch:'bolesmalak',yt:'fSaHGhow4d4'},
   {id:'fraction-fils-unique-arsanios',dur:516,ti:"Ô Fils unique, Dieu le Verbe, qui nous a aimés",cop:'',note:"Fraction pour le Fils, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'arsanios',yt:'sc:peter_nabil_kamal/fraction-to-the-son-o-only'},
   {id:'theotokie-mercredi-arabe-zosima',dur:509,ti:"Tous les grades célestes",cop:'Ⲛⲓⲧⲁⲅⲙⲁ ⲧⲏⲣⲟⲩ ⲛ̀ⲧⲉ ⲛⲓⲫⲏⲟⲩⲓ̀',note:"Théotokie du mercredi, en arabe et en copte",p:'annuel',of:'tasbeha',ch:'zosima',yt:'sc:shady_italiano/unzryfyfuogt'},
-  {id:'theotokie-jeudi-dco',dur:377,ti:"Théotokie du jeudi",cop:'Ϯⲑⲉⲟ̀ⲧⲟⲕⲓⲁ̀ ⲙ̀Ⲡ̀ⲓⲧ̀ⲓⲟⲩ',note:"Abrégée, avec son explication · arabe, français et copte",p:'annuel',of:'tasbeha',ch:null,yt:'aPvgp194dNs'},
+  {id:'theotokie-jeudi-dco',dur:377,ti:"Théotokie du jeudi",cop:'Ϯⲑⲉⲟ̀ⲧⲟⲕⲓⲁ̀ ⲙ̀Ⲡ̀ⲓⲧ̀ⲓⲟⲩ',note:"Abrégée, avec son explication · arabe, français et copte",p:'annuel',of:'tasbeha',ch:'abraham',yt:'aPvgp194dNs'},
   {id:'premier-hos-zosima',dur:234,ti:"Alors Moïse chanta",cop:'Ⲧⲟⲧⲉ ⲁϥϩⲱⲥ',note:"1er Hos, en copte",p:'annuel',of:'tasbeha',ch:'zosima',yt:'sc:girgisg/first-canticle-bishop-zosima'},
   {id:'heena-philopater',dur:210,ti:"Afin qu’en cela comme en toute chose",cop:'Ϩⲓⲛⲁ ⲛⲉⲙ ϧⲉⲛ ⲫⲁⲓ',note:"Liturgie de saint Grégoire, en copte",p:'annuel',of:'liturgie',col:'messe',m:'commemoration',ch:'philopater',yt:'sc:matthew-habib/heena-nem-khen-fai-fr-philopateer-kamel'},
   {id:'intro-fraction-arabe-mousa',dur:164,ti:"Introduction à la fraction",cop:'',note:"En arabe, répons en copte",p:'annuel',of:'liturgie',col:'messe',m:'intro',ch:'mousaroshdy',ch2:'mounir',yt:'sc:sotem-efnoti/introduction-to-the-fractionarabic-st-anthony-maadi'},
@@ -1561,7 +1561,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · ae747e605f'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · d0291b9862'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
