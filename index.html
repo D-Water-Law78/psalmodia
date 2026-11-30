@@ -1017,7 +1017,7 @@ const TRACKS = [
   {id:'simouti',dur:404,ti:"Tu fus appelée juste",cop:'Ⲥⲉⲙⲟⲩϯ ⲉ̀ⲣⲟ ⲇⲓⲕⲉⲟⲥ',note:"Théotokie du dimanche",p:'kiahk',of:'tasbeha',ch:'raphael',yt:'6xDljAXU1JU'},
   {id:'amdah-fiki-youhanna-nassif',dur:1019,ti:"Je te louerai, ô Élue",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'youhannanassif',yt:'sc:tasbeha/amda7-fiki-ya-mokhtara'},
   {id:'theotokia-jeudi',dur:1019,ti:"Théotokie du jeudi",cop:'Ϯⲑⲉⲟ̀ⲧⲟⲕⲓⲁ̀ ⲙ̀Ⲡ̀ⲓⲧ̀ⲓⲟⲩ',note:"En arabe",p:'kiahk',of:'tasbeha',ch:'raphael',yt:'aEmIjwxhskg'},
-  {id:'marahimak-ya-ilahi',dur:399,ti:"Tes compassions",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antoniosayad',yt:'YPA72w29Pq0'},
+  {id:'marahimak-ya-ilahi',dur:399,ti:"Tes compassions, mon Dieu",cop:'Ⲛⲉⲕⲛⲁⲓ ⲱ̀ Ⲡⲁⲛⲟⲩϯ',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antoniosayad',yt:'YPA72w29Pq0'},
   {id:'madih-al-sougoud',dur:429,ti:"L'adoration convient à la Trinité",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antonios',yt:'PODUiMJvoWY'},
   {id:'afeen-pi-archi-erefs',dur:538,ti:"Ils comparèrent le Grand-prêtre",cop:'Ⲁⲩⲉⲛ ⲡⲓⲁⲣⲭⲏⲉ̀ⲣⲉⲩⲥ',note:"Théotokie du dimanche",p:'annuel',of:'tasbeha',ch:'raphael',yt:'YAo36h0lJnU'},
   {id:'pek-laos-gar',dur:681,ti:"Ton peuple et Ton Église",cop:'Ⲡⲉⲕⲗⲁⲟⲥ ⲅⲁⲣ',p:'annuel',of:'liturgie',ch:'philopater',yt:'XcZB2zWNxBE'},
@@ -1562,7 +1562,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '30.11.2026 · d0291b9865'; // remplacé par tools/build.sh
+const APP_VERSION = '30.11.2026 · d0291b9866'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1847,11 +1847,11 @@ const TASS = [   // partie, clé, nom, lettrine, détail, chants
   ['jour', 'h4', '4e Hos', '4', 'Psaumes 148 à 150', ['psali-adam-hos4-careme-raphael-arsanios', 'asmou-epchois-hos-4-draveil']],
   ['jour', 'psa', 'Psalie', 'Ⲯ', 'Psalie du jour · psalies des fêtes', []],
   ['jour', 'the', 'Théotokie', 'Ⲑ', 'Théotokie du jour et ses cantiques', []],
-  ['jour', 'fin', 'Conclusion', 'Ⲕ', 'Conclusion des théotokies et des prières', []]];   // 30/11 : Conclusion sans enregistrement pour l'instant (le user)
+  ['jour', 'fin', 'Conclusion', 'Ⲕ', 'Conclusion des théotokies et des prières', ['marahimak-ya-ilahi']]];   // 30/11 : Ⲛⲉⲕⲛⲁⲓ (Tes compassions) de Kiahk
 const JOURS = [['dim', 'Dim', 'Dimanche', 'Adam'], ['lun', 'Lun', 'Lundi', 'Adam'], ['mar', 'Mar', 'Mardi', 'Adam'], ['mer', 'Mer', 'Mercredi', 'Watos'], ['jeu', 'Jeu', 'Jeudi', 'Watos'], ['ven', 'Ven', 'Vendredi', 'Watos'], ['sam', 'Sam', 'Samedi', 'Watos']];
-const PSA = {dim: ['ainahti-aikoti-lipon-raphael', 'aikoti-mounir', 'aikoti-draveil', 'aftah-fai-antonios', 'aftah-fai-draveil'], mer: ['psali-mercredi-kiahk-antonios'], fete: ['psali-adam-nayrouz-philopater', 'psali-watos-resurrection-philopater']};
+const PSA = {dim: ['ainahti-aikoti-lipon-raphael', 'aikoti-mounir', 'aikoti-draveil', 'aftah-fai-antonios', 'aftah-fai-draveil'], mer: ['psali-mercredi-kiahk-antonios'], jeu: ['madih-olleika-antonios'], fete: ['psali-adam-nayrouz-philopater', 'psali-watos-resurrection-philopater']};
 const THE = {dim: ['simouti', 'shere-ne-maria', 'shere-ne-maria-arabe', 'ya-mariam-antonios', 'amdah-fiki-antonios', 'amdah-fiki-youhanna-nassif', 'teoi-enhikanos-raphael', 'afeen-pi-archi-erefs', 'evol-hiten-zosima'],
-  lun: ['theotokie-lundi-raphael'], mer: ['theotokie-mercredi-raphael', 'theotokie-mercredi-arabe-zosima'], jeu: ['theotokie-jeudi-dco', 'madih-olleika-antonios', 'theotokia-jeudi', 'madih-al-sougoud'], ven: ['theotokia-vendredi-raphael']};
+  lun: ['theotokie-lundi-raphael'], mer: ['theotokie-mercredi-raphael', 'theotokie-mercredi-arabe-zosima'], jeu: ['theotokie-jeudi-dco', 'theotokia-jeudi', 'madih-al-sougoud'], ven: ['theotokia-vendredi-raphael']};
 const enKiahk = d => { const m = d.getMonth() + 1, j = d.getDate(); return (m === 12 && j >= 10) || (m === 1 && j <= 8); };   // 1er Kiahk ≈ 10 décembre, Nativité 7 janvier
 let tasPer = enKiahk(new Date()) ? 'kiahk' : 'annuel', tasJour = JOURS[new Date().getDay()][0], tasStep = store.get('tasStep', 'h1'), tasQF = '';
 const estKiahk = id => TR[id] && (TR[id].p === 'kiahk' || TR[id].p2 === 'kiahk');
