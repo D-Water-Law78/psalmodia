@@ -895,7 +895,7 @@ const PERIODS = {
   pascha:{name:'Semaine Sainte',word:'Ⲡⲁⲥⲭⲁ',c:['#5a1a22','#0b0808'],desc:"La semaine de la Pâque, jusqu'au Samedi de la Joie."},
   resurrection:{name:'Résurrection',word:'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',c:['#f1d898','#a8731f'],ink:'#3a2608',light:true,desc:"Les jours joyeux après Pâques, jusqu'à l'Ascension."},
   pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],desc:"De l'Ascension à la descente de l'Esprit Saint."},
-  apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#1f88c8','#0b2740'],desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
+  apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#3d8a95','#0f2a30'],tag:'#1f88c8',desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
   assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#4a78d4','#14244f'],desc:"Quinze jours de jeûne jusqu'à l'Assomption."}
 };
 const PERIOD_ORDER = ['annuel','nayrouz','kiahk','nativite','theophanie','ninive','careme','rameaux','pascha','resurrection','pentecote','apotres','assomption'];
@@ -1568,7 +1568,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '05.12.2026 · 20b777d4b6'; // remplacé par tools/build.sh
+const APP_VERSION = '05.12.2026 · 1adfdbdb70'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1629,7 +1629,7 @@ const durHTML = tr => { const L = pastilles(tr), d = tr.dur ? fmt(tr.dur) : ''; 
 function perTags(tr) {
   if (horsChants(tr)) return '';   // études, Évangiles, psaumes, chant : pas de temps liturgique
   const P = (tr.p === 'annuel' && tr.p2 && PERIODS[tr.p2] ? `<i class="tg pr" style="--c1:${PERIODS.annuel.c[0]}">Annuel</i>` : '')
-    + [tr.p, tr.p2].filter(p => p && p !== 'annuel' && PERIODS[p]).map(p => `<i class="tg pr" style="--c1:${PERIODS[p].c[0]}">${PERIODS[p].name}</i>`).join('');
+    + [tr.p, tr.p2].filter(p => p && p !== 'annuel' && PERIODS[p]).map(p => `<i class="tg pr" style="--c1:${PERIODS[p].tag || PERIODS[p].c[0]}">${PERIODS[p].name}</i>`).join('');
   if (P) return P;
   if (tr.p === 'annuel') return `<i class="tg pr" style="--c1:${PERIODS.annuel.c[0]}">Annuel</i>`;
   return '';
@@ -1819,7 +1819,7 @@ function litRow(id, list, i) {   // sceau de la messe sur l'image ; traduction, 
   let h = rowHTML(tr, list, i);
   if (c) h = h.replace('<svg class="xc">', `<i class="lvc" data-l="${l}" style="--c1:${c[0]};--c2:${c[1]}">${LITL[l]}</i><svg class="xc">`);
   const per = (tr.p === 'annuel' && tr.p2 && PERIODS[tr.p2] ? `<i class="tg pr" style="--c1:${PERIODS.annuel.c[0]}">Annuel</i>` : '')   // de toute l'année, avec un temps à lui : deux étiquettes
-    + [tr.p, tr.p2].filter(p => p && p !== 'annuel' && PERIODS[p]).map(p => `<i class="tg pr" style="--c1:${PERIODS[p].c[0]}">${PERIODS[p].name}</i>`).join('');
+    + [tr.p, tr.p2].filter(p => p && p !== 'annuel' && PERIODS[p]).map(p => `<i class="tg pr" style="--c1:${PERIODS[p].tag || PERIODS[p].c[0]}">${PERIODS[p].name}</i>`).join('');
   const tra = titleSub(tr) || noteVue(tr), nom = esc(chName(tr));
   return h.replace(/<div class="t2 ell">[\s\S]*?<\/div>/, () => (per || tra ? `<div class="t2 ell">${per}${tra}</div>` : '') + (nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : ''));
 }
