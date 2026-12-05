@@ -940,7 +940,7 @@ const ORDRE = {
     'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil', 'doxologies-kiahk-draveil',
     'aikoti-draveil', 'aftah-fai-antonios', 'aftah-fai-draveil', 'simouti', 'ya-mariam-antonios', 'amdah-fiki-antonios', 'amdah-fiki-youhanna-nassif',
     'teoi-enhikanos-raphael', 'marahimak-ya-ilahi', 'fraction-kiahk-boktor'],
-  nativite: ['paramoun-noel-cantique', 'ana-awal-kalami', 'ana-awal-kalami-bola-mounir', 'doxologies-nativite-seminaire', 'eparthenos-seminaire', 'genethlion-nativite-villejuif', 'apenchois-nativite-villejuif', 'agios-nativite-villejuif', 'pouro-nativite-seminaire'],
+  nativite: ['doxologies-nativite-seminaire', 'pouro-nativite-seminaire', 'eparthenos-seminaire', 'genethlion-nativite-villejuif', 'apenchois-nativite-villejuif', 'agios-nativite-villejuif', 'paramoun-noel-cantique', 'ana-awal-kalami', 'ana-awal-kalami-bola-mounir'],
   careme: ['psali-adam-hos2-careme-raphael-arsanios', 'psali-adam-hos3-careme-raphael', 'doxologie-careme-raphael-arsanios', 'doxologie-careme-5-raphael-arsanios', 'psali-adam-hos4-careme-raphael-arsanios', 'meghalo-ayad', 'reconciliation-gregorien-aspasmos-arsanios', 'aspasmos-watos-careme', 'aspasmos-watos-careme-ayad', 'fraction-careme', 'fraction-careme-arsanios', 'fraction-careme-philopater', 'apenchois-careme-abraham'],
   rameaux: ['evlogimenos', 'evlogimenos-rameaux'],
   pascha: {
@@ -955,11 +955,10 @@ const ORDRE = {
       'lamentations-jeremie-abraham', 'lamentations-jeremie-villejuif', 'pek-thronos', 'pek-thronos-villejuif', 'golgotha', 'golgotha-villejuif'],
     'Samedi de la Joie': ['anok-pe-pikouji', 'psaume-151-villejuif', 'louanges-samedi-joie-seminaire', 'aube-samedi-joie-seminaire', 'doxologie-aube-samedi-joie-seminaire']
   },
-  resurrection: ['psali-watos-resurrection-philopater', 'arbaa-nakous-resurrection-mounir', 'tai-shouri-hitenis-resurrection-2025', 'fraction-pere-resurrection-philopater', 'fraction-resurrection-philopater',
-    'fraction-resurrection-mina-abood', 'psaume-150-resurrection-ayad', 'onemnai-ayad', 'ya-kol-al-soufouf', 'ya-kol-al-soufouf-seminaire'],
-  pentecote: ['fraction-pere-resurrection-philopater', 'fraction-resurrection-mina-abood', 'fal-nousabbih-anton'],
+  resurrection: ['psali-watos-resurrection-philopater', 'arbaa-nakous-resurrection-mounir', 'tai-shouri-hitenis-resurrection-2025', 'ya-kol-al-soufouf', 'ya-kol-al-soufouf-seminaire', 'fraction-pere-resurrection-philopater', 'fraction-resurrection-philopater', 'fraction-resurrection-mina-abood', 'fraction-resurrection-colombes-abraham', 'psaume-150-resurrection-ayad', 'onemnai-ayad'],
+  pentecote: ['fraction-pere-resurrection-philopater', 'fraction-resurrection-mina-abood', 'fraction-resurrection-colombes-abraham', 'fal-nousabbih-anton'],
   apotres: ['ontos-villejuif', 'fraction-apotres-antonios', 'fal-nousabbih-anton'],
-  assomption: ['atai-parthenos-seminaire', 'atai-parthenos-villejuif', 'fraction-hoda-kaen-antonios', 'fraction-hoda-kaen-raphael', 'fraction-pere-vierge-arsanios']
+  assomption: ['fraction-hoda-kaen-antonios', 'fraction-hoda-kaen-raphael', 'fraction-pere-vierge-arsanios', 'atai-parthenos-seminaire', 'atai-parthenos-villejuif']
 };
 // Playlist « Tasbeha » : l'ordre de la louange de minuit (PsalmodiePPT ; Kiahk : Psalmodie_KiahkPPT), étape par étape.
 // Les variantes de saison (Kiahk, Carême, fêtes) sont à la place où elles se chantent. Un nouveau chant de tasbeha s'ajoute ici.
@@ -1568,7 +1567,7 @@ const S = {
   fav: new Set(store.get('fav', [])), pl: store.get('playlists', []), recent: store.get('recent', []), results: []
 };
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
-const APP_VERSION = '05.12.2026 · f94e894765'; // remplacé par tools/build.sh
+const APP_VERSION = '05.12.2026 · a98775d11f'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
