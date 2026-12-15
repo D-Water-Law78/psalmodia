@@ -408,6 +408,8 @@ body:not(.playing) .p-art .art{transform:scale(.8);box-shadow:0 12px 30px rgba(0
 #pTitle{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 #player:not([data-view="art"]) #pTitle{display:none}
 #pTitle .tt1{font-size:20px}
+/* 15/12 : titre du lecteur sur deux lignes au plus, au lieu d'être coupé par « … » */
+#pTop .tt1,#pTitle .tt1{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-height:1.18}
 #pTitle .tt2{font-size:19px}
 .scrub{height:30px;display:flex;align-items:center;cursor:pointer;touch-action:none;outline-offset:4px}
 .sc-track{position:relative;width:100%;height:7px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden;transition:height .2s ease}
@@ -1576,7 +1578,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '15.12.2026 · 350091a414'; // remplacé par tools/build.sh
+const APP_VERSION = '15.12.2026 · 7a058758e0'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2884,7 +2886,7 @@ const LEAD = 0.3;
 function placeLines(animate) {
   const box = $('#lyr'); if (!box || !LY) return;
   const inner = box.firstElementChild, lines = LY.lines, note = box.querySelector('.lyr-note');
-  const a = Math.max(0, LY.si), anchor = box.clientHeight * (HZ ? 0.04 : 0.2);
+  const a = Math.max(0, LY.si), anchor = box.clientHeight * (HZ ? 0.04 : 0.12);   // 15/12 : 0.2 → 0.12, moins de vide au-dessus des paroles (demande du user)
   const base = anchor - (LY.si < 0 && note ? note.offsetTop : lines[a] ? lines[a].offsetTop : 0) + LY.manual;
   inner.style.transition = animate && !reduced ? 'transform .6s cubic-bezier(.25,.85,.3,1)' : 'none';
   inner.style.transform = `translate3d(0,${base.toFixed(1)}px,0)`;
