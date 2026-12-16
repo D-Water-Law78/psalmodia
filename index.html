@@ -981,8 +981,8 @@ const ORDRE = {
 const ETAPES_TASBEHA = [
   ['Ouverture', ['tenthinou-baramous', 'tenthinou-kiahk-draveil', 'hos-kiahk-philopater', 'hos-kiahk-draveil', 'agios-kiahk-draveil']],
   ['1er Hos', ['premier-hos-zosima', 'premier-hos-draveil', 'lobsh-hos-1', 'khen-oushot-draveil', 'kal-al-rab-li-moussa', 'kal-al-rab-li-moussa-draveil']],
-  ['2e Hos', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad', 'madih-trinite-draveil']],
-  ['3e Hos', ['psali-adam-hos3-careme-raphael', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil',
+  ['2e Hos', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad']],
+  ['3e Hos', ['psali-adam-hos3-careme-raphael', 'madih-al-sougoud', 'madih-al-sougoud-discoros', 'madih-trinite-draveil', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil',
     'tenen', 'tenen-muharraq', 'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']],
   ['Doxologies', ['doxologies-kiahk-draveil', 'doxologies-annuelles-mounir', 'doxologies-ayad-antonios', 'doxologies-nativite-seminaire',
     'doxologie-careme-raphael-arsanios', 'doxologie-careme-5-raphael-arsanios']],
@@ -992,7 +992,7 @@ const ETAPES_TASBEHA = [
     'ya-mariam-antonios', 'amdah-fiki-antonios', 'amdah-fiki-youhanna-nassif', 'teoi-enhikanos-raphael', 'afeen-pi-archi-erefs', 'evol-hiten-zosima']],
   ['Lundi', ['theotokie-lundi-raphael']],
   ['Mercredi', ['psali-mercredi-kiahk-antonios', 'theotokie-mercredi-raphael', 'theotokie-mercredi-arabe-zosima']],
-  ['Jeudi', ['madih-olleika-antonios', 'theotokia-jeudi', 'theotokie-jeudi-dco', 'madih-al-sougoud', 'madih-al-sougoud-discoros']],
+  ['Jeudi', ['madih-olleika-antonios', 'theotokia-jeudi', 'theotokie-jeudi-dco']],
   ['Vendredi', ['theotokia-vendredi-raphael']],
   ['Avant la conclusion', ['marahimak-ya-ilahi']]   // chants avant la conclusion de la tasbeha (dit par le user)
 ];
@@ -1596,7 +1596,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '16.12.2026 · e027e2444b'; // remplacé par tools/build.sh
+const APP_VERSION = '16.12.2026 · ca8434cbca'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1890,8 +1890,8 @@ const TASP = [['hos', 'Les Hos'], ['saints', 'Les saints'], ['jour', 'Psalie et 
 const TASS = [   // partie, clé, nom, lettrine, détail, chants
   ['hos', 'ouv', 'Ⲧⲉⲛ ⲑⲏⲛⲟⲩ', 'Ⲧ', 'Levons-nous, fils de lumière · Hos de Kiahk', ['tenthinou-baramous', 'tenthinou-kiahk-draveil', 'hos-kiahk-philopater', 'hos-kiahk-draveil', 'agios-kiahk-draveil']],
   ['hos', 'h1', '1er Hos', '1', 'Cantique de Moïse · Lobsh', ['premier-hos-zosima', 'premier-hos-draveil', 'lobsh-hos-1', 'khen-oushot-draveil', 'kal-al-rab-li-moussa', 'kal-al-rab-li-moussa-draveil']],
-  ['hos', 'h2', '2e Hos', '2', 'Psaume 135 · Lobsh', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad', 'madih-trinite-draveil']],
-  ['hos', 'h3', '3e Hos', '3', 'Les trois jeunes gens · Ⲁ̀ⲣⲓⲯⲁⲗⲓⲛ · Ⲧⲉⲛⲉⲛ', ['psali-adam-hos3-careme-raphael', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil', 'tenen', 'tenen-muharraq', 'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']],
+  ['hos', 'h2', '2e Hos', '2', 'Psaume 135 · Lobsh', ['apahit-nem-palas-draveil', 'psali-adam-hos2-careme-raphael-arsanios', 'lobsh-hos-2', 'marenouonh-hos-2-draveil', 'ouonh-evol-hos-2-draveil', 'avec-david-draveil', 'avec-david-antonios-ayad']],
+  ['hos', 'h3', '3e Hos', '3', 'Les trois jeunes gens · Ⲁ̀ⲣⲓⲯⲁⲗⲓⲛ · Ⲧⲉⲛⲉⲛ', ['psali-adam-hos3-careme-raphael', 'madih-al-sougoud', 'madih-al-sougoud-discoros', 'madih-trinite-draveil', 'asmou-epchois', 'asmou-epchois-hos-3', 'aripsalin-antonios', 'aripsalin-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil', 'tenen', 'tenen-muharraq', 'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']],
   ['saints', 'com', 'Commémoration', 'Ⲛ', 'Commémoration des saints', []],
   ['saints', 'dox', 'Doxologies', 'Ⲝ', 'Vierge, Michel, saint Georges… · saisons', ['doxologies-kiahk-draveil', 'doxologies-annuelles-mounir', 'doxologies-ayad-antonios', 'doxologies-nativite-seminaire', 'doxologie-careme-raphael-arsanios', 'doxologie-careme-5-raphael-arsanios']],
   ['jour', 'h4', '4e Hos', '4', 'Psaumes 148 à 150', ['psali-adam-hos4-careme-raphael-arsanios', 'asmou-epchois-hos-4-draveil']],
@@ -1901,7 +1901,7 @@ const TASS = [   // partie, clé, nom, lettrine, détail, chants
 const JOURS = [['dim', 'Dim', 'Dimanche', 'Adam'], ['lun', 'Lun', 'Lundi', 'Adam'], ['mar', 'Mar', 'Mardi', 'Adam'], ['mer', 'Mer', 'Mercredi', 'Watos'], ['jeu', 'Jeu', 'Jeudi', 'Watos'], ['ven', 'Ven', 'Vendredi', 'Watos'], ['sam', 'Sam', 'Samedi', 'Watos']];
 const PSA = {dim: ['ainahti-aikoti-lipon-raphael', 'aikoti-mounir', 'aftah-fai-antonios', 'aftah-fai-draveil'], mer: ['psali-mercredi-kiahk-antonios'], jeu: ['madih-olleika-antonios'], fete: ['psali-adam-nayrouz-philopater', 'psali-watos-resurrection-philopater']};
 const THE = {dim: ['simouti', 'shere-ne-maria', 'shere-ne-maria-arabe', 'ya-mariam-antonios', 'amdah-fiki-antonios', 'amdah-fiki-youhanna-nassif', 'teoi-enhikanos-raphael', 'afeen-pi-archi-erefs', 'evol-hiten-zosima'],
-  lun: ['theotokie-lundi-raphael'], mer: ['theotokie-mercredi-raphael', 'theotokie-mercredi-arabe-zosima'], jeu: ['theotokie-jeudi-dco', 'theotokia-jeudi', 'madih-al-sougoud', 'madih-al-sougoud-discoros'], ven: ['theotokia-vendredi-raphael']};
+  lun: ['theotokie-lundi-raphael'], mer: ['theotokie-mercredi-raphael', 'theotokie-mercredi-arabe-zosima'], jeu: ['theotokie-jeudi-dco', 'theotokia-jeudi'], ven: ['theotokia-vendredi-raphael']};
 const enKiahk = d => { const m = d.getMonth() + 1, j = d.getDate(); return (m === 12 && j >= 10) || (m === 1 && j <= 8); };   // 1er Kiahk ≈ 10 décembre, Nativité 7 janvier
 let tasPer = enKiahk(new Date()) ? 'kiahk' : 'annuel', tasJour = JOURS[new Date().getDay()][0], tasStep = store.get('tasStep', 'h1'), tasQF = '';
 const estKiahk = id => TR[id] && (TR[id].p === 'kiahk' || TR[id].p2 === 'kiahk');
