@@ -1596,7 +1596,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '16.12.2026 · ca8434cbca'; // remplacé par tools/build.sh
+const APP_VERSION = '16.12.2026 · 7fab4e7894'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1934,12 +1934,19 @@ function tasQui(ids) {   // comme « Célébrant de cette étape » de la Liturg
   const chs = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a]); if (chs.length < 2) return '';
   return `<div class="sh mom"><h3>Priant cette étape</h3></div><div class="hscroll qc mini l${chs.some(k => CH[k].name.length > 20) ? 3 : 2}">${chs.map(k => { const c = CH[k]; return `<button class="chan${tasQF ? (tasQF === k ? ' on' : ' off') : ''}" data-tqf="${k}" data-id="${k}" aria-pressed="${tasQF === k}">${avHTML(c)}<span>${esc(c.name)}</span><small>${cnt[k]} chant${cnt[k] > 1 ? 's' : ''}</small></button>`; }).join('')}</div>`;
 }
+// 16/12 (demande du user) : dans une étape, la psalie passe sous son propre titre, avant les chants du Hos
+// (Psalmodie_Kiahk 344-385 : psalie Adam du 3e Hos, puis « Cantique pour la Sainte Trinité · Psalie pour le 3e Hos », puis le 3e Hos à 386)
+const TAS_AVANT = {h3: ['Psalie du 3e Hos', ['psali-adam-hos3-careme-raphael', 'madih-al-sougoud', 'madih-al-sougoud-discoros', 'madih-trinite-draveil']]};
+function tasRubriques(s, ids) {   // [[titre, chants]] dans l'ordre de l'étape ; les titres sans chant ne s'affichent pas
+  const av = TAS_AVANT[s[1]], a = av ? ids.filter(id => av[1].includes(id)) : [], b = ids.filter(id => !a.includes(id));
+  return [[av && av[0], a], [s[2], b]].filter(r => r[1].length && (!tasQF || r[1].some(id => [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF))));
+}
 function renderTasbeha() {
   const s = TASS.find(x => x[1] === tasStep) || TASS[1], i = TASS.indexOf(s), t = i / (TASS.length - 1), P = TASP.find(p => p[0] === s[0]), ids = tasIds(s), list = 'tas:' + s[1];
   if (tasQF && !ids.some(id => [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF))) tasQF = '';
   const card = `<div class="stepcard sclit tcard" style="background:linear-gradient(115deg,${tasPt(t - .2)},${tasPt(t)},${tasPt(t + .2)})"><span class="lt">${s[3]}</span><div><div class="eyebrow">${P[1]} · étape ${i + 1} sur ${TASS.length}</div><div class="sc-n">${ltTas(s[2])}</div><div class="sc-d">${copH(s[4])}</div></div>${ids.length ? `<button class="sc-p" data-act="play" data-list="${list}" data-i="0" aria-label="Écouter cette étape">${ic('play', 18)}</button>` : ''}</div>`;
   const rows = !ids.length ? `<p class="tvide">${['com', 'fin'].includes(s[1]) ? 'Pas encore d’enregistrement pour cette étape.' : 'Rien pour ce jour en ' + (tasPer === 'kiahk' ? 'Kiahk' : 'temps annuel') + ' pour l’instant.'}</p>`
-    : tasQui(ids) + `<div class="sh mom"><h3>${copH(s[2])}</h3></div>` + ids.map((id, k) => !tasQF || [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF) ? rowHTML(TR[id], list, k) : '').join('');
+    : tasQui(ids) + tasRubriques(s, ids).map(([titre, sous]) => `<div class="sh mom"><h3>${copH(titre)}</h3></div>` + sous.map(id => { const k = ids.indexOf(id); return !tasQF || [TR[id].ch, TR[id].ch2, TR[id].ch3].includes(tasQF) ? rowHTML(TR[id], list, k) : ''; }).join('')).join('');
   return tasPeriodes() + tasCarteNuit() + tasFil() + card + rows;
 }
 // icônes de la barre (trait 1,8 comme les icônes de l'appli) ; l'onglet choisi s'ouvre avec son nom
