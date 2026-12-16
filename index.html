@@ -196,9 +196,9 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .ubande button.on{color:var(--ivory)}
 .ubande .ui{position:relative;width:min(50px,13vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;overflow:hidden;opacity:.72;transition:opacity .2s,box-shadow .2s}
 .ubande button.on .ui{opacity:1;box-shadow:0 0 0 2px var(--night),0 0 0 4px var(--ivory)}
-.ubande .ul{font-family:var(--f-lettrine);font-size:30px;line-height:1;color:#fffaf0;text-shadow:0 1px 1.5px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35)}   /* 16/12 : ombre serrée autour de la lettre (le Ⲗ se perdait dans le blanc de Liturgie), sans noircir le fond */
+.ubande .ul{font-family:var(--f-lettrine);font-size:26px;line-height:1;color:#fffaf0;text-shadow:0 1px 1.5px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35)}   /* 16/12 : ombre serrée autour de la lettre (le Ⲗ se perdait dans le blanc de Liturgie), sans noircir le fond */
 .ubande .ui.fond{background-image:radial-gradient(120% 90% at 10% 0%,rgba(255,255,255,.18),transparent 55%)}
-.ubande .ug{position:absolute;right:-5px;top:-7px;font-family:var(--f-lettrine);font-size:56px;line-height:1;opacity:.32;color:#f6ecd9}
+.ubande .ug{position:absolute;right:-4px;top:-6px;font-family:var(--f-lettrine);font-size:48px;line-height:1;opacity:.32;color:#f6ecd9}
 .ubande b{font-size:11px;font-weight:600;line-height:1.15;text-align:center;min-height:2.3em}
 .ubande.st{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:8px 16px;box-shadow:0 12px 12px -4px var(--night)}
 .ubande.st::-webkit-scrollbar{display:none}
@@ -206,8 +206,8 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .ubande.st button.on{background:rgba(var(--wash),.16)}
 .ubande.st .ui{width:26px;opacity:1}
 .ubande.st button.on .ui{box-shadow:none}
-.ubande.st .ul{font-size:16px}.ubande.st .ug{font-size:30px;right:-3px;top:-4px}
-.ubande .ug.u-taranim{right:-17px;top:-10px}.ubande.st .ug.u-taranim{right:-9px;top:-5px}   /* 16/12 : le Ϩ de Chant cadré comme le Ⲯ de Psaumes (il sortait à gauche) */
+.ubande.st .ul{font-size:14px}.ubande.st .ug{font-size:26px;right:-3px;top:-3px}   /* 16/12 22 h (demande du user) : lettres des étiquettes un cran plus petites */
+.ubande .ug.u-taranim{right:-15px;top:-9px}.ubande.st .ug.u-taranim{right:-8px;top:-4px}   /* 16/12 : le Ϩ de Chant cadré comme le Ⲯ de Psaumes (il sortait à gauche) */
 .ubande.st b{font-size:12.5px;min-height:0;white-space:nowrap}
 /* 16/12 (choix du user, essai E4) : plus de grand titre (le nom est sur l'étiquette) ; la couleur de la rubrique part de son étiquette ;
    en descendant, la barre de pastilles garde la couleur de la rubrique */
@@ -1608,7 +1608,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '16.12.2026 · 2c753f4c6d'; // remplacé par tools/build.sh
+const APP_VERSION = '16.12.2026 · 56ed32f04f'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
