@@ -188,6 +188,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
   background:radial-gradient(120% 90% at 10% 0%,rgba(255,255,255,.18),transparent 55%),linear-gradient(150deg,var(--c1),var(--c2))}
 .pt-glyph{position:absolute;right:-2px;top:-12px;font-family:var(--f-lettrine);font-size:96px;line-height:1;opacity:.16;pointer-events:none}
 .pt-word{font-family:var(--f-cop);font-size:14px;opacity:.85}
+.ptile[data-id="assomption"] .pt-word{opacity:1;text-shadow:0 1px 2px rgba(25,60,110,.75)}   /* 17/12 : Ⲙⲁⲣⲓⲁ blanc sur bleu ciel, trop clair */
 .pt-name{font-family:var(--f-display);font-size:19px;line-height:1.15;text-wrap:balance;display:block}
 .pt-date{font-size:12px;opacity:.82;margin-top:4px;display:block}
 /* 16/12 : barre des rubriques = six étiquettes nommées, fixées en haut (comme .bar) ; la choisie est cerclée */
@@ -1607,7 +1608,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '17.12.2026 · b3819ed106'; // remplacé par tools/build.sh
+const APP_VERSION = '17.12.2026 · 9702499949'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
