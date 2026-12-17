@@ -1608,7 +1608,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '17.12.2026 · 368d7ce710'; // remplacé par tools/build.sh
+const APP_VERSION = '17.12.2026 · 37d034146c'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1921,8 +1921,8 @@ const tasOk = a => (a || []).filter(id => TR[id] && (tasPer === 'kiahk') === est
 const tasIds = (s, j = tasJour) => s[1] === 'psa' ? tasOk([...(PSA[j] || []), ...PSA.fete]) : s[1] === 'the' ? tasOk(THE[j]) : tasOk(s[5]);
 const tasAll = s => s[1] === 'psa' ? tasOk([].concat(...Object.values(PSA))) : s[1] === 'the' ? tasOk([].concat(...Object.values(THE))) : tasOk(s[5]);
 const tasSoir = () => TASS.map(s => tasIds(s)[0]).filter(Boolean);   // toute la louange du jour : une version par étape
-// couleurs : bleu nuit → violet → cuivre → or (1re palette, cran 1, choisie le 29/11)
-const TAS_DEG = [[0, [35, 54, 127]], [.45, [99, 64, 142]], [.75, [190, 112, 62]], [1, [236, 179, 80]]];
+// couleurs : bleu nuit → violet → cuivre → or (1re palette, cran 1, choisie le 29/11) ; 17/12 : « un peu plus vive » (avant : [35,54,127] [99,64,142] [190,112,62] [236,179,80])
+const TAS_DEG = [[0, [28, 52, 143]], [.45, [104, 60, 158]], [.75, [206, 118, 61]], [1, [250, 183, 66]]];
 const tasRGB = t => { t = Math.max(0, Math.min(1, t)); let k = 1; while (k < TAS_DEG.length - 1 && TAS_DEG[k][0] < t) k++; const [t0, a] = TAS_DEG[k - 1], [t1, b] = TAS_DEG[k], f = (t - t0) / (t1 - t0 || 1); return a.map((v, j) => v + (b[j] - v) * f); };
 const tasPt = (t, d = 0) => `rgb(${tasRGB(t).map(v => Math.round(v * (1 - d))).join(',')})`;
 // 1re lettre des étiquettes en Avva Marcos (comme ltEtape) ; chiffres 1-4 dessinés dans son style (tools/lettrines_chiffres.py)
