@@ -1684,7 +1684,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 4db131f3d9'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 6ade1ec728'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4348,25 +4348,33 @@ function menuLigne(x) { S.ligne = x;
   openSheet(`<div class="pl-m"><div class="fe-ey" style="margin:0">${fmt(x.t)} · cette ligne</div><div class="pl-mt">${esc(x.fr || x.haut)}</div></div>
     <button class="mi" data-act="passcarte">Partager ce passage${ic('import')}</button>
     <button class="mi" data-act="passlien">Copier le lien à cette minute<span class="val">${fmt(x.t)}</span></button>`); }
-const STYLES_P = ['pochette', 'photo', 'uni'];
+const STYLES_P = ['pochette', 'photo'];
 const CADRAGE = { abraham: [.56, 1.08] };   // photo en grand : centre horizontal du visage, zoom
 const chargerImg = src => new Promise(r => { if (!src) return r(null); const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
 function couvrir(ctx, img, x, y, w, h, fy = .25, fx = .5, z = 1) { const k = Math.max(w / img.width, h / img.height) * z, iw = img.width * k, ih = img.height * k; ctx.drawImage(img, x + (w - iw) * fx, y + (h - ih) * fy, iw, ih); }
-function flouter(img, w, h, f, fy = .25, fx = .5, z = 1) { const c = document.createElement('canvas'), k = 1 / f; c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k)); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; couvrir(x, img, 0, 0, c.width, c.height, fy, fx, z); return c; }
-function lignes(ctx, txt, max) { const out = []; let cur = ''; String(txt).split(/\s+/).forEach(m => { const t = cur ? cur + ' ' + m : m; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = m; } else cur = t; }); if (cur) out.push(cur); return out; }
+function flouter(img, w, h, f, fy = .25, fx = .5, z = 1) {   // 18/12 : vrai flou doux (plus d'image réduite qui pixélise) ; f = rayon du flou en px
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+  if ('filter' in x) { x.filter = `blur(${f}px)`; couvrir(x, img, -f * 2, -f * 2, w + f * 4, h + f * 4, fy, fx, z); x.filter = 'none'; return c; }
+  const p = document.createElement('canvas'), k = Math.max(2, Math.round(f / 3)); p.width = Math.round(w / k); p.height = Math.round(h / k); const q = p.getContext('2d'); q.imageSmoothingQuality = 'high';
+  couvrir(q, img, 0, 0, p.width, p.height, fy, fx, z); x.drawImage(p, 0, 0, w, h); return c; }
+function lignes(ctx, txt, max) { const out = []; let cur = ''; String(txt).split(/[ \t\n]+/).forEach(m => { const t = cur ? cur + ' ' + m : m; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = m; } else cur = t; }); if (cur) out.push(cur); return out; }
 async function dessinerCarte(x, style) {
   const tr = TR[x.id], W = 1080, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
   const cs = getComputedStyle(document.documentElement), fD = cs.getPropertyValue('--f-display').trim(), fC = cs.getPropertyValue('--f-cop').trim(), fU = '-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif';
   const gold = cs.getPropertyValue('--gold').trim() || '#dbb066', P = teinteDe(tr);
-  const et = isEtude(x.id), pochette = et && ETUDES[tr.liv] && ETUDES[tr.liv].img, photo = CH[tr.ch] && CH[tr.ch].img ? 'chantres/grand/' + tr.ch + '.jpg' : null;
+  const et = isEtude(x.id), pochette = et && ETUDES[tr.liv] && ETUDES[tr.liv].img, photo = CH[tr.ch] && CH[tr.ch].img ? 'chantres/carte/' + tr.ch + '.jpg' : null, enGrand = u => u && u.replace(/^(etudes|chantres)\/(?:grand\/)?/, '$1/carte/');
   await document.fonts.load('60px ' + fD).catch(() => {}); await document.fonts.load('40px ' + fC).catch(() => {});
   let txtY0 = 300, txtY1 = H - 230, couleurTxt = '#fffaf0';
-  if (style === 'pochette') { const im = await chargerImg(pochette || photo);
-    if (im) { g.drawImage(flouter(im, W, H, 10), 0, 0, W, H); } else { const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, P.c[0]); lg.addColorStop(1, P.c[1]); g.fillStyle = lg; g.fillRect(0, 0, W, H); }
-    const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.45)'); v.addColorStop(.3, 'rgba(0,0,0,.25)'); v.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = v; g.fillRect(0, 0, W, H); }
+  if (style === 'pochette') { const im = await chargerImg(enGrand(pochette) || photo) || await chargerImg(pochette);
+    if (im) { g.drawImage(flouter(im, W, H, 16), 0, 0, W, H); } else { const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, P.c[0]); lg.addColorStop(1, P.c[1]); g.fillStyle = lg; g.fillRect(0, 0, W, H); }
+    const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.45)'); v.addColorStop(.3, 'rgba(0,0,0,.25)'); v.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    if (im) {   // 18/12 : la couverture entière, nette, au-dessus du passage
+      const cw = 600, cx = (W - cw) / 2, cy = 200, ch = Math.round(cw * im.height / im.width), r = 34;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 60; g.shadowOffsetY = 24; g.fillStyle = '#000'; g.beginPath(); g.roundRect(cx, cy, cw, ch, r); g.fill(); g.restore();
+      g.save(); g.beginPath(); g.roundRect(cx, cy, cw, ch, r); g.clip(); g.drawImage(im, cx, cy, cw, ch); g.restore(); txtY0 = cy + ch + 30; } }
   if (style === 'photo') {   // 18/12 : sa photo de messe en fond, un peu floutée, cadrée sur lui (visage au tiers haut, logo du diocèse hors cadre)
-    const im = await chargerImg(photo || pochette); g.fillStyle = '#1a120b'; g.fillRect(0, 0, W, H);
-    if (im) g.drawImage(flouter(im, W, H, 13, .35, (CADRAGE[tr.ch] || [.5])[0], (CADRAGE[tr.ch] || [.5, 1])[1]), 0, 0, W, H);
+    const im = await chargerImg(photo) || await chargerImg(photo && photo.replace('/carte/', '/grand/')) || await chargerImg(pochette); g.fillStyle = '#1a120b'; g.fillRect(0, 0, W, H);
+    if (im) g.drawImage(flouter(im, W, H, 7, .35, (CADRAGE[tr.ch] || [.5])[0], (CADRAGE[tr.ch] || [.5, 1])[1]), 0, 0, W, H);
     const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.5)'); v.addColorStop(.22, 'rgba(0,0,0,.08)'); v.addColorStop(.48, 'rgba(0,0,0,.2)'); v.addColorStop(1, 'rgba(0,0,0,.82)'); g.fillStyle = v; g.fillRect(0, 0, W, H); txtY0 = 720; }
   if (style === 'uni') { const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, et ? '#8a5a1c' : P.c[0]); lg.addColorStop(1, et ? '#3e230a' : P.c[1]); g.fillStyle = lg; g.fillRect(0, 0, W, H);
     const im = await chargerImg(CH[tr.ch] && CH[tr.ch].img); if (im) { g.save(); g.beginPath(); g.arc(150, 170, 80, 0, 7); g.clip(); couvrir(g, im, 70, 90, 160, 160, .3); g.restore(); g.strokeStyle = 'rgba(255,250,240,.7)'; g.lineWidth = 5; g.beginPath(); g.arc(150, 170, 82, 0, 7); g.stroke(); } txtY0 = 330; }
@@ -4377,7 +4385,7 @@ async function dessinerCarte(x, style) {
 
   // le passage
   const zoneB = style === 'uni' ? H - 420 : txtY1, maxW = W - 140; let fs = 72, L = [], haut = [];
-  for (; fs >= 40; fs -= 4) { g.font = `${fs}px ${fD}`; L = lignes(g, '« ' + (x.fr || x.haut).replace(/[,;:]$/, '') + ' »', maxW);
+  for (; fs >= 40; fs -= 4) { g.font = `${fs}px ${fD}`; L = lignes(g, '«\u00a0' + (x.fr || x.haut).trim().replace(/[,;:]$/, '') + '\u00a0»', maxW);
     g.font = `${Math.round(fs * .8)}px ${fC}`; haut = x.haut && x.fr && !x.ar ? lignes(g, x.haut, maxW) : [];
     if ((L.length * fs * 1.25 + haut.length * fs * 1.05 + (haut.length ? 30 : 0)) <= zoneB - txtY0) break; }
   const hT = L.length * fs * 1.25 + haut.length * fs * 1.05 + (haut.length ? 30 : 0); let y = txtY0 + (zoneB - txtY0 - hT) / 2;
