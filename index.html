@@ -733,7 +733,7 @@ body.dk-big .p-queue,body.dk-big .p-find{padding-top:40px}
 /* 18/12, 2e tour */
 .etsch{display:flex;align-items:center;gap:12px;height:70px;border-radius:18px;background:rgba(var(--wash),.1);box-shadow:inset 0 0 0 1.5px rgba(219,176,102,.55);color:var(--gold);padding:0 16px;margin:0 0 10px}
 .etsch:focus-within{box-shadow:inset 0 0 0 2px var(--gold)}
-.etsch>span{flex:1;min-width:0;display:flex;flex-direction:column}.etsch input{background:none;border:0;outline:0;color:var(--ivory);font-family:inherit;font-size:20px;font-weight:500;line-height:1.25;padding:0;min-width:0}.etsch input::placeholder{color:var(--muted)}.etsch small{font-size:13px;color:var(--muted);margin-top:2px}
+.etsch>span{flex:1;min-width:0;display:flex;flex-direction:column}.etsch input{background:none;border:0;outline:0;color:var(--ivory);font-family:inherit;font-size:18px;font-weight:500;line-height:1.25;padding:0;min-width:0}.etsch input::placeholder{color:var(--muted)}.etsch small{font-size:13px;color:var(--muted);margin-top:2px}
 .etmots{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 16px;padding:0 16px;scrollbar-width:none}.etmots::-webkit-scrollbar{display:none}
 .etmots button{flex:none;height:34px;padding:0 13px;border-radius:99px;background:rgba(var(--wash),.08);color:var(--ivory);font-size:14px}
 .eth-h{font-size:13.5px;color:var(--muted);margin:6px 2px 4px}.eth-n{color:var(--gold);font-size:20px;font-weight:700}
@@ -765,6 +765,7 @@ body:not(.am-col) .tabcap{width:calc(100% - var(--pl) - var(--pr) - 72px);grid-t
 body:not(.am-col) #tab-search{display:none}
 body:not(.am-col) .am-lp{opacity:1;pointer-events:auto;width:62px;height:62px;border-radius:31px}
 body.am-sea .am-lp{color:var(--gold)}
+.ppo-v{width:min(86vw,360px);margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;color:#fffaf0;text-align:center}.ppo-v[hidden]{display:none}.ppo-v b{font-size:15px}.ppo-v small{font-size:12.5px;opacity:.75}.ppo-v i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.ppo-v u{display:block;height:100%;background:var(--gold);transition:width .2s linear}.ppo-v .btn{width:100%}
 </style>
 <style>/* Onglet Liturgie : le fil de la messe */
 .sh .tag{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;font-family:var(--f-lettrine);font-size:20px;color:#f6ecd9;background:linear-gradient(160deg,var(--c1),var(--c2))}
@@ -898,6 +899,8 @@ const DB = (() => {
 
 /* ---------- Icônes ---------- */
 const IC = {
+  share:'<path d="M12 3.5v11M8 7.5l4-4 4 4"/><path d="M8.5 10.5H6.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-2"/>',
+  story:'<rect x="6.5" y="2.8" width="11" height="18.4" rx="2.6"/><path d="M10.6 9.2v5.6l4.6-2.8z" fill="currentColor" stroke="none"/>',
   home:'<path d="M4 10.2 12 4l8 6.2V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/>',
   periods:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M12 12.4v5.2M9.4 15h5.2"/>',
   library:'<path d="M5 4v16M9.5 4v16M14 4.5l5 15"/>',
@@ -1684,7 +1687,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · a90b659f8c'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 79e237d52a'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4366,12 +4369,14 @@ async function dessinerCarte(x, style) {
   await document.fonts.load('60px ' + fD).catch(() => {}); await document.fonts.load('40px ' + fC).catch(() => {});
   let txtY0 = 300, txtY1 = H - 230, couleurTxt = '#fffaf0';
   if (style === 'pochette') { const im = await chargerImg(enGrand(pochette) || photo) || await chargerImg(pochette);
-    if (im) { g.drawImage(flouter(im, W, H, 16), 0, 0, W, H); } else { const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, P.c[0]); lg.addColorStop(1, P.c[1]); g.fillStyle = lg; g.fillRect(0, 0, W, H); }
-    const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.45)'); v.addColorStop(.3, 'rgba(0,0,0,.25)'); v.addColorStop(1, 'rgba(0,0,0,.7)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
-    if (im) {   // 18/12 : la couverture entière, nette, au-dessus du passage
-      const cw = 600, cx = (W - cw) / 2, cy = 200, ch = Math.round(cw * im.height / im.width), r = 34;
-      g.save(); g.shadowColor = 'rgba(0,0,0,.55)'; g.shadowBlur = 60; g.shadowOffsetY = 24; g.fillStyle = '#000'; g.beginPath(); g.roundRect(cx, cy, cw, ch, r); g.fill(); g.restore();
-      g.save(); g.beginPath(); g.roundRect(cx, cy, cw, ch, r); g.clip(); g.drawImage(im, cx, cy, cw, ch); g.restore(); txtY0 = cy + ch + 30; } }
+    if (im) {   // 18/12 : la couverture dézoomée (entière sur la largeur), un peu floutée, posée sur la même image très floutée
+      g.drawImage(flouter(im, W, H, 34), 0, 0, W, H);
+      const cw = W, ch = Math.round(W * im.height / im.width), cy = Math.round((H - ch) / 2), k = document.createElement('canvas'); k.width = cw; k.height = ch; const kg = k.getContext('2d');
+      kg.drawImage(flouter(im, cw, ch, 6, .5), 0, 0); kg.globalCompositeOperation = 'destination-in';
+      const fd = kg.createLinearGradient(0, 0, 0, ch); fd.addColorStop(0, 'rgba(0,0,0,0)'); fd.addColorStop(.14, '#000'); fd.addColorStop(.86, '#000'); fd.addColorStop(1, 'rgba(0,0,0,0)'); kg.fillStyle = fd; kg.fillRect(0, 0, cw, ch);
+      g.drawImage(k, 0, cy); } else { const lg = g.createLinearGradient(0, 0, W, H); lg.addColorStop(0, P.c[0]); lg.addColorStop(1, P.c[1]); g.fillStyle = lg; g.fillRect(0, 0, W, H); }
+    const v = g.createLinearGradient(0, 0, 0, H); v.addColorStop(0, 'rgba(0,0,0,.5)'); v.addColorStop(.3, 'rgba(0,0,0,.32)'); v.addColorStop(1, 'rgba(0,0,0,.75)'); g.fillStyle = v; g.fillRect(0, 0, W, H);
+    }
   if (style === 'photo') {   // 18/12 : sa photo de messe en fond, un peu floutée, cadrée sur lui (visage au tiers haut, logo du diocèse hors cadre)
     const im = await chargerImg(photo) || await chargerImg(photo && photo.replace('/carte/', '/grand/')) || await chargerImg(pochette); g.fillStyle = '#1a120b'; g.fillRect(0, 0, W, H);
     if (im) g.drawImage(flouter(im, W, H, 7, .35, (CADRAGE[tr.ch] || [.5])[0], (CADRAGE[tr.ch] || [.5, 1])[1]), 0, 0, W, H);
@@ -4396,21 +4401,24 @@ async function dessinerCarte(x, style) {
   g.fillStyle = gold; g.font = `46px ${fC}`; g.textAlign = 'right'; g.fillText('Ⲯⲁⲗⲙⲱⲇⲓⲁ', W - 70, H - 88); g.textAlign = 'left';
   return c;
 }
-async function partagePassage(x) { S.ppass = x; S.pstyle = S.pstyle || (isEtude(x.id) ? 'pochette' : 'uni'); closeSheet();
+async function partagePassage(x) { S.ppass = x; S.pstyle = STYLES_P.includes(S.pstyle) ? S.pstyle : 'pochette'; closeSheet();
   document.querySelector('.ppo')?.remove(); const el = document.createElement('div'); el.className = 'ppo';
   el.innerHTML = `<div class="ppo-h"><button data-act="ppx">Annuler</button><b>Partager le passage</b><span></span></div><button class="ppo-c" data-act="ppstyle" aria-label="Changer de style"><img alt=""></button>
     <div class="ppo-d">${STYLES_P.map(s => `<i data-s="${s}"></i>`).join('')}</div><div class="ppo-a">Touche la carte pour changer de style</div>
-    <div class="ppo-b"><button data-act="ppgo"><span>${ic('import', 22)}</span>Partager</button><button data-act="pplien"><span>${ic('copy', 22)}</span>Copier le lien</button></div>`;
+    <div class="ppo-b"><button data-act="ppvid"><span>${ic('story', 22)}</span>Avec le son</button><button data-act="ppgo"><span>${ic('share', 22)}</span>Image</button><button data-act="pplien"><span>${ic('copy', 22)}</span>Copier le lien</button></div><div class="ppo-v" hidden></div>`;
   document.body.append(el); await ppDessin(); requestAnimationFrame(() => el.classList.add('on')); }
 async function ppDessin() { const el = document.querySelector('.ppo'); if (!el) return; const c = await dessinerCarte(S.ppass, S.pstyle); S.pcanvas = c;
   el.querySelector('.ppo-c img').src = c.toDataURL('image/jpeg', .9); el.querySelectorAll('.ppo-d i').forEach(i => i.classList.toggle('on', i.dataset.s === S.pstyle)); }
 document.addEventListener('click', e => { const el = e.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act;
-  if (!['passcarte', 'passlien', 'ppx', 'ppstyle', 'ppgo', 'pplien'].includes(a)) return; e.stopPropagation();
+  if (!['passcarte', 'passlien', 'ppx', 'ppstyle', 'ppgo', 'pplien', 'ppvid', 'ppvidgo'].includes(a)) return; e.stopPropagation();
   const x = a.startsWith('pass') ? S.ligne : S.ppass, u = x ? lienChant(x.id, x.t) : '';
   if (a === 'passcarte') partagePassage(S.ligne);
   if (a === 'passlien' || a === 'pplien') { closeSheet(); (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast('Lien copié : il ouvre à ' + fmt(x.t)), () => toast(u)); }
   if (a === 'ppx') { const o = document.querySelector('.ppo'); o.classList.remove('on'); setTimeout(() => o.remove(), 300); }
   if (a === 'ppstyle') { S.pstyle = STYLES_P[(STYLES_P.indexOf(S.pstyle) + 1) % STYLES_P.length]; const im = el.querySelector('img'); im.style.opacity = .4; ppDessin().then(() => { im.style.opacity = 1; }); }
+  if (a === 'ppvid') storyPassage(x, u);
+  if (a === 'ppvidgo' && S.pvideo) { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {});
+    navigator.share({ files: [S.pvideo], text: `${TR[x.id].ti} · ${fmt(x.t)} — ${u}` }).then(() => toast('Lien du passage copié'), () => {}); }
   if (a === 'ppgo') S.pcanvas.toBlob(b => { const f = new File([b], 'psalmodia-passage.jpg', { type: 'image/jpeg' }), tr = TR[x.id];
     if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: `${tr.ti} · ${fmt(x.t)} — ${u}` }).catch(() => {});
     else { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(b); a2.download = f.name; a2.click(); toast('Image enregistrée'); } }, 'image/jpeg', .92);
@@ -4498,14 +4506,56 @@ renderEtLivre = function (k) {
 (() => {
   const dock = $('#dock'); if (!dock) return; let dy = 0, raf = 0;
   const dockRecoller = () => { raf = 0; if (getComputedStyle(dock).display === 'none') return;
-    const vv = window.visualViewport, bas = vv ? vv.offsetTop + vv.height : innerHeight, r = dock.getBoundingClientRect().bottom;
+    const vv = window.visualViewport, ae = document.activeElement;
+    // clavier ouvert : la barre reste en bas de l'écran (derrière le clavier), elle ne monte pas avec lui
+    if ((ae && ae.matches && ae.matches('input,textarea,[contenteditable]')) || (vv && vv.height < innerHeight * .8)) { if (dy) { dy = 0; dock.style.transform = ''; } return; }
+    const bas = vv ? vv.offsetTop + vv.height : innerHeight, r = dock.getBoundingClientRect().bottom;
     const d = Math.round(bas - r); if (Math.abs(d) < 2) return; dy += d; if (Math.abs(dy) < 2) dy = 0;
     dock.style.transform = dy ? `translate3d(0,${dy}px,0)` : ''; };
   const plus_tard = () => { if (!raf) raf = requestAnimationFrame(dockRecoller); };
-  ['scroll', 'resize', 'orientationchange', 'pageshow', 'focusout', 'touchend', 'scrollend'].forEach(ev => addEventListener(ev, () => { plus_tard(); setTimeout(plus_tard, 350); }, { passive: true }));
+  ['scroll', 'resize', 'orientationchange', 'pageshow', 'focusin', 'focusout', 'touchend', 'scrollend'].forEach(ev => addEventListener(ev, () => { plus_tard(); setTimeout(plus_tard, 350); }, { passive: true }));
   if (window.visualViewport) { visualViewport.addEventListener('resize', plus_tard); visualViewport.addEventListener('scroll', plus_tard); }
   document.addEventListener('visibilitychange', plus_tard);
 })();
+
+
+/* 18/12 : partager un passage en story comme une musique : vidéo verticale de la carte avec le son du passage (15 s),
+   le lien (qui ouvre l'appli à cette minute) part dans le texte et dans le presse-papiers (sticker « Lien » d'Instagram). */
+const STORY_S = 15;
+async function videoPassage(x, card, suivre) {
+  const tr = TR[x.id], W = 720, H = 1280, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+  const fond = flouter(card, W, H, 26, .5), cw = 600, ch = Math.round(cw * card.height / card.width), cx = (W - cw) / 2, cy = Math.round((H - ch) / 2) - 40;
+  const gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#dbb066';
+  const au = new Audio(); au.crossOrigin = 'anonymous'; au.preload = 'auto'; au.setAttribute('playsinline', ''); au.src = tr.remote || tr.src;
+  const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), so = ac.createMediaElementSource(au), dest = ac.createMediaStreamDestination(); so.connect(dest); so.connect(ac.destination);
+  await new Promise((ok, ko) => { au.addEventListener('loadedmetadata', ok, { once: true }); au.addEventListener('error', () => ko(new Error('son')), { once: true }); au.load(); });
+  au.currentTime = Math.max(0, x.t - .3); await new Promise(ok => { au.addEventListener('seeked', ok, { once: true }); setTimeout(ok, 4000); });
+  const mime = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find(m => window.MediaRecorder && MediaRecorder.isTypeSupported(m));
+  if (!mime) throw new Error('video');
+  const flux = new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]), rec = new MediaRecorder(flux, { mimeType: mime, videoBitsPerSecond: 3500000 }), bouts = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) bouts.push(e.data); };
+  let t0 = 0; const dessiner = () => { const p = t0 ? Math.min(1, (performance.now() - t0) / 1000 / STORY_S) : 0;
+    g.drawImage(fond, 0, 0); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, W, H);
+    const z = 1 + .025 * p; g.save(); g.translate(W / 2, cy + ch / 2); g.scale(z, z);
+    g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 50; g.shadowOffsetY = 20; g.fillStyle = '#000'; g.beginPath(); g.roundRect(-cw / 2, -ch / 2, cw, ch, 28); g.fill(); g.shadowColor = 'transparent';
+    g.beginPath(); g.roundRect(-cw / 2, -ch / 2, cw, ch, 28); g.clip(); g.drawImage(card, -cw / 2, -ch / 2, cw, ch); g.restore();
+    const by = cy + ch + 56; g.fillStyle = 'rgba(255,255,255,.25)'; g.beginPath(); g.roundRect(cx, by, cw, 6, 3); g.fill(); g.fillStyle = gold; g.beginPath(); g.roundRect(cx, by, Math.max(6, cw * p), 6, 3); g.fill();
+    g.fillStyle = 'rgba(255,250,240,.8)'; g.font = '22px -apple-system,BlinkMacSystemFont,sans-serif'; g.fillText(fmt(x.t + STORY_S * p), cx, by + 38); g.textAlign = 'right'; g.fillText('Psalmodia', cx + cw, by + 38); g.textAlign = 'left';
+    };
+  const enLecture = !A.paused; if (enLecture) A.pause();
+  dessiner(); const anim = setInterval(dessiner, 1000 / 30); await ac.resume(); rec.start(500); await au.play(); t0 = performance.now();
+  await new Promise(ok => { const k = setInterval(() => { const p = (performance.now() - t0) / 1000; suivre && suivre(Math.min(1, p / STORY_S)); if (p >= STORY_S) { clearInterval(k); ok(); } }, 200); });
+  const fin = new Promise(ok => { rec.onstop = ok; }); rec.stop(); clearInterval(anim); au.pause(); await fin; ac.close().catch(() => {});
+  const brut = new Blob(bouts, { type: mime.split(';')[0] }); let data = brut; try { data = await brut.arrayBuffer(); } catch (e) {}   // en mémoire tout de suite si possible
+  return new File([data], 'Psalmodia - ' + (tr.ti || 'passage').replace(/[\\/:*?"<>|]/g, '') + '.' + (mime.startsWith('video/mp4') ? 'mp4' : 'webm'), { type: mime.split(';')[0] });
+}
+async function storyPassage(x, u) {
+  const el = document.querySelector('.ppo'), v = el && el.querySelector('.ppo-v'); if (!v || !S.pcanvas) return;
+  v.hidden = false; v.innerHTML = `<b>Préparation de la vidéo…</b><i><u style="width:0"></u></i><small>On enregistre ${STORY_S} s du passage, avec le son.</small>`;
+  try { S.pvideo = await videoPassage(x, S.pcanvas, p => { const b = v.querySelector('u'); if (b) b.style.width = (p * 100).toFixed(1) + '%'; });
+    v.innerHTML = `<b>La vidéo est prête</b><button class="btn pri" data-act="ppvidgo">${ic('share', 18)}Partager</button><small>WhatsApp, Messages, story Instagram… Le lien du passage part avec, et il est aussi copié (sticker « Lien » dans une story).</small>`; }
+  catch (e) { console.warn('vidéo du passage', e); v.innerHTML = `<b>Vidéo impossible ici</b><small>Partage l’image, ou réessaie avec une connexion.</small>`; }
+}
 
 })();
 </script>
