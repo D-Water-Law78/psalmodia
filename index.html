@@ -790,10 +790,6 @@ body.am-sea .am-lp{color:var(--gold)}
 .etchp button b{font-size:14px;font-weight:650;white-space:nowrap}.etchp button small{font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums}
 .etchp button.on{background:#fffaf0;color:#1a120a}.etchp button.on small{opacity:.7}
 .etchp button.fait{color:rgba(255,255,255,.55)}
-.etpeek{display:block;width:100%;text-align:left;margin:0 0 4px;padding:11px 14px 12px;border-radius:16px;background:rgba(255,255,255,.11);color:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.etpeek small{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
-.etpeek .etpk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;line-height:1.35;min-height:2.7em}
-.p-art.etart{flex-direction:column;gap:14px;justify-content:center}.p-art.etart .art.entier{max-height:min(34vh,420px)}.p-art.etart .art:not(.entier){width:min(100%,31vh,330px)}
 #player.player-etchap:not(.ctl-hidden):not(.syncing) .lyr{-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%);mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%)}   /* les paroles s'effacent au-dessus des chapitres */
 .etcht{margin:26px 0 12px;font-family:var(--f-display);font-size:24px;line-height:1.2;color:#f3c768;cursor:pointer}.etcht span{display:block;font:700 11px -apple-system,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}   /* titre de chapitre dans la transcription d'une étude */
 .sc-track .etck{position:absolute;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:rgba(0,0,0,.55);pointer-events:none;z-index:2}
@@ -1718,7 +1714,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 108643e6f5'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 05888bc560'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4693,9 +4689,8 @@ const ET_CHAP = {
       const items = lyricItems(L, tr.dur || 1), lines = $$('#lyr .ln[data-ii]');
       C.forEach((c, i) => { const el = lines.find(l => { const it = items[+l.dataset.ii], v = it && it.vi != null && L.v[it.vi]; return v && (v.t ?? 0) >= c[0] - .5; });
         if (el) el.insertAdjacentHTML('beforebegin', `<div class="etcht" data-act="etchap" data-i="${i}" role="button"><span>Épisode ${i + 1}</span>${esc(c[1])}</div>`); }); placeLines(false); } }
-    if (S.pview !== 'art') return;
-    const a = $('#pBody .p-art'); if (!a) return; a.classList.add('etart');
-    a.insertAdjacentHTML('beforeend', `<button class="etpeek" data-act="view" data-v="lyrics"><small><span>Transcription</span><span>Toucher pour lire ›</span></small><span class="etpk" id="etpk">${esc(ligneA(tr, S.t))}</span></button>`); };
+    // 18/12 (15 h) : encadré « Transcription » et pochette réduite retirés (demande du user ; idée gardée pour plus tard)
+  };
   const _rpl = renderPlayer;
   renderPlayer = function () { _rpl(); const tr = curTrack(); const old = $('#etchp'); if (old) old.outerHTML = ''; $$('#scrub .etck').forEach(x => { x.outerHTML = ''; });
     const C = tr && isEtude(tr.id) && chOf(tr.id); $('#player').classList.toggle('player-etchap', !!C); if (!C) return;
