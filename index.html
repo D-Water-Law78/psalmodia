@@ -766,6 +766,28 @@ body:not(.am-col) #tab-search{display:none}
 body:not(.am-col) .am-lp{opacity:1;pointer-events:auto;width:62px;height:62px;border-radius:31px}
 body.am-sea .am-lp{color:var(--gold)}
 .ppo-v{width:min(86vw,360px);margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;color:#fffaf0;text-align:center}.ppo-v[hidden]{display:none}.ppo-v b{font-size:15px}.ppo-v small{font-size:12.5px;opacity:.75}.ppo-v i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.ppo-v u{display:block;height:100%;background:var(--gold);transition:width .2s linear}.ppo-v .btn{width:100%}
+/* 18/12 : page d'une période (choix du user) : grande pochette, puis le bandeau de chaque office (les mêmes qu'à l'accueil) */
+.perhero{position:relative;margin:calc(-10px - env(safe-area-inset-top,0px)) calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;height:min(86vw,360px);display:grid;place-items:center;overflow:hidden;color:var(--ink);background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c1) 85%,#fff 15%),transparent 60%),linear-gradient(160deg,var(--c1),var(--c2));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.perhero .gl{font-family:var(--f-lettrine);font-size:min(50vw,210px);line-height:1;text-shadow:0 6px 40px rgba(0,0,0,.3);position:relative;z-index:1}
+.perhero .xc{position:absolute;inset:0;width:100%;height:100%;opacity:.16;color:var(--ink)}
+.perhero .perbk{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.perhtx{text-align:center;margin-top:-56px;position:relative;z-index:1;padding:0 6px 6px}
+.perhtx .pw{font-family:var(--f-cop);color:var(--gold);font-size:17px;letter-spacing:.04em}
+.perhtx h1{font-size:34px;margin:2px 0 6px}.perhtx p{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.4}.perhtx small{color:var(--faint);font-size:13px}
+.perhtx .h-actions{margin-top:16px}
+.stepcard.perbd{margin:22px 0 6px;padding:14px 14px 14px 16px}.stepcard.perbd .eyebrow,.stepcard.perbd .sc-n,.stepcard.perbd .sc-d{color:#fffaf0;text-shadow:0 1px 2px rgba(30,15,10,.55),0 0 14px rgba(30,15,10,.4)}.stepcard.perbd .sc-n{font-size:21px}.stepcard.perbd .lt{font-size:96px;top:-18px}
+/* 18/12 : lecteur d'étude (choix du user) : phrase en cours sous la pochette (toucher = paroles), chapitres à toucher */
+.etchp{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1 * max(24px,env(safe-area-inset-left,0px))) 12px;padding:0 max(24px,env(safe-area-inset-left,0px));scroll-padding:0 24px}.etchp::-webkit-scrollbar{display:none}
+.etchp button{flex:none;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 12px 8px;border-radius:14px;background:rgba(255,255,255,.12);color:rgba(255,255,255,.85);text-align:left;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.etchp button b{font-size:14px;font-weight:650;white-space:nowrap}.etchp button small{font-size:11.5px;opacity:.65;font-variant-numeric:tabular-nums}
+.etchp button.on{background:#fffaf0;color:#1a120a}.etchp button.on small{opacity:.7}
+.etchp button.fait{color:rgba(255,255,255,.55)}
+.etpeek{display:block;width:100%;text-align:left;margin:0 0 4px;padding:11px 14px 12px;border-radius:16px;background:rgba(255,255,255,.11);color:rgba(255,255,255,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.etpeek small{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
+.etpeek .etpk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;line-height:1.35;min-height:2.7em}
+.p-art.etart{flex-direction:column;gap:14px;justify-content:center}.p-art.etart .art.entier{max-height:min(34vh,420px)}.p-art.etart .art:not(.entier){width:min(100%,31vh,330px)}
+#player.etc:not(.ctl-hidden):not(.syncing) .lyr{-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%);mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%)}   /* les paroles s'effacent au-dessus des chapitres */
+.sc-track .etck{position:absolute;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:rgba(0,0,0,.55);pointer-events:none;z-index:2}
 </style>
 <style>/* Onglet Liturgie : le fil de la messe */
 .sh .tag{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;font-family:var(--f-lettrine);font-size:20px;color:#f6ecd9;background:linear-gradient(160deg,var(--c1),var(--c2))}
@@ -1687,7 +1709,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · ba20e9b1ed'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 83b6a88869'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4565,6 +4587,63 @@ async function storyPassage(x, u) {
   catch (e) { console.warn('vidéo du passage', e); v.innerHTML = `<b>Vidéo impossible ici</b><small>Partage l’image, ou réessaie avec une connexion.</small>`; }
 }
 
+
+// 18/12 : page d'une période (choix du user : grande pochette de la V2, puis le bandeau de chaque office, les mêmes qu'à l'accueil)
+{ const _rdPer = renderDetail;
+  const perPartie = id => { const t = TR[id], of = t.of || (t.col === 'messe' ? 'liturgie' : '');
+    return of === 'tasbeha' ? 'tasbeha' : of === 'encens' || of === 'matines' ? 'encens' : of === 'liturgie' ? 'liturgie' : of === 'vepres' ? 'vepres' : 'chants'; };
+  const perDuree = ids => { const d = ids.reduce((a, id) => a + (TR[id].dur || 0), 0), h = Math.floor(d / 3600), m = Math.round(d % 3600 / 60); return h ? `${h} h ${String(m).padStart(2, '0')}` : `${m} min`; };
+  renderDetail = function (it) {
+    if (!it || it.type !== 'period' || !PERIODS[it.id]) return _rdPer(it);
+    const P = PERIODS[it.id], list = 'period:' + it.id, ids = listIds(list);
+    if (!ids.length || ids.some(id => secsOf(TR[id]).some(x => SECTIONS.includes(x)))) return _rdPer(it);   // Semaine sainte, funérailles : leurs sections restent
+    const g = c => `linear-gradient(115deg,${c[0]},${c[1]})`;
+    const B = { tasbeha: ['Louange de Minuit', `linear-gradient(115deg,${tasPt(0)},${tasPt(.5)},${tasPt(1)})`, 'Ⲧ'],
+      encens: ['Lever de l’encens', `linear-gradient(115deg,${litPoint(0)},${litPoint(.24)},${litPoint(.5)})`, 'Ⲗ'],
+      liturgie: ['Liturgie', 'linear-gradient(115deg,#b8860b 0%,#f5c542 24%,#fff8e7 50%,#d62839 76%,#8b0d1c 100%)', 'Ⲗ'],
+      vepres: ['Vêpres', g(P.c), 'Ⲃ'], chants: ['Hymnes', g(P.c), LT_LAT[P.name[0]] || 'Ϩ'] };
+    const parts = [];
+    ids.forEach((id, i) => { const n = perPartie(id); let q = parts.find(x => x.n === n); if (!q) parts.push(q = { n, l: [] }); q.l.push([id, i]); });
+    const hero = `<div class="perhero" style="--c1:${P.c[0]};--c2:${P.c[1]};--ink:${P.ink || '#f6ecd9'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button><span class="gl">${graph(P.word)[0]}</span><svg class="xc" aria-hidden="true"><use href="#xc"/></svg></div>
+      <div class="perhtx"><div class="pw">${esc(P.word)}</div><h1>${P.name}</h1>${P.desc ? `<p>${P.desc}</p>` : ''}<small>${rangeText(it.id)} · ${ids.length} chant${ids.length > 1 ? 's' : ''} · ${perDuree(ids)}</small>
+      <div class="h-actions"><button class="btn pri" data-act="play" data-list="${list}" data-i="0">${ic('play', 18)}Lecture</button><button class="btn" data-act="shufplay" data-list="${list}">${ic('shuffle', 18)}Aléatoire</button></div></div>`;
+    const corps = parts.map(q => { const [nom, bg, lt] = B[q.n];
+      return `<div class="stepcard perbd" style="background:${bg}"><span class="lt">${lt}</span><div><div class="sc-n">${ltTas(nom)}</div></div><button class="sc-p" data-act="play" data-list="${list}" data-i="${q.l[0][1]}" aria-label="Écouter : ${nom}">${ic('play', 20)}</button></div>`
+        + q.l.map(([id, i]) => rowHTML(TR[id], list, i, true)).join(''); }).join('');
+    return hero + `<div>${corps}</div>`;
+  };
+}
+
+// 18/12 : lecteur d'étude (choix du user, mélange V1/V2) : pochette, phrase en cours qu'on touche pour lire les paroles,
+// pas de minuteur, chapitres qu'on touche directement (Rappel, lecture, explication…). Chapitres : proposés depuis la transcription, à valider par le user.
+const ET_CHAP = {
+  'etude-1samuel-17': [[0, 'Prière'], [7, 'Rappel'], [57, 'Goliath défie Israël'], [570, 'David chez son père'], [1072, 'David au camp'], [1673, 'David devant Saül'], [2307, 'Le combat'], [3160, 'Questions'], [3364, 'Prière finale']]
+};
+{ const chOf = id => ET_CHAP[id] || null;
+  const chIdx = (C, t) => { let k = 0; C.forEach((c, i) => { if (c[0] <= t + .2) k = i; }); return k; };
+  const ligneA = (tr, t) => { const L = activeL(tr); if (!L || !L.v) return ''; let v = null; for (const x of L.v) { if ((x.t ?? 0) <= t + .1) v = x; else if (v) break; } return (v || L.v[0] || {}).fr || ''; };
+  const _rpb = renderPBody;
+  renderPBody = function () { _rpb(); const tr = curTrack(); if (!tr || !isEtude(tr.id) || S.pview !== 'art') return;
+    const a = $('#pBody .p-art'); if (!a) return; a.classList.add('etart');
+    a.insertAdjacentHTML('beforeend', `<button class="etpeek" data-act="view" data-v="lyrics"><small><span>Transcription</span><span>Toucher pour lire ›</span></small><span class="etpk" id="etpk">${esc(ligneA(tr, S.t))}</span></button>`); };
+  const _rpl = renderPlayer;
+  renderPlayer = function () { _rpl(); const tr = curTrack(); const old = $('#etchp'); if (old) old.outerHTML = ''; $$('#scrub .etck').forEach(x => { x.outerHTML = ''; });
+    const C = tr && isEtude(tr.id) && chOf(tr.id); $('#player').classList.toggle('etc', !!C); if (!C) return;
+    $('#pTitle').insertAdjacentHTML('afterend', `<div class="etchp" id="etchp" role="list" aria-label="Chapitres de l’étude">${C.map((c, i) => `<button data-act="etchap" data-i="${i}" role="listitem"><b>${esc(c[1])}</b><small>${fmt(c[0])}</small></button>`).join('')}</div>`);
+    const tk = $('#scrub .sc-track'); if (tk && tr.dur) C.slice(1).forEach(c => tk.insertAdjacentHTML('beforeend', `<i class="etck" style="left:${(c[0] / tr.dur * 100).toFixed(2)}%"></i>`));
+    etMaj(true); };
+  let etK = -1, etLigne = '';
+  function etMaj(force) { const tr = curTrack(); if (!tr || !isEtude(tr.id)) return; const t = S.t || 0;
+    const pk = $('#etpk'); if (pk) { const l = ligneA(tr, t); if (l !== etLigne || force) { etLigne = l; pk.textContent = l; } }
+    const C = chOf(tr.id), box = $('#etchp'); if (!C || !box) return; const k = chIdx(C, t); if (k === etK && !force && box.dataset.vu === '1') return; etK = k;
+    $$('button', box).forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('fait', i < k); });
+    const on = box.children[k]; if (on) requestAnimationFrame(() => { if (!box.clientWidth) return; box.dataset.vu = '1';   // chapitre en cours toujours à l'écran (une fois le lecteur ouvert)
+      const x = box.scrollLeft + on.getBoundingClientRect().left - box.getBoundingClientRect().left - 24; box.scrollTo({ left: Math.max(0, x), behavior: force ? 'auto' : 'smooth' }); }); }
+  const _opP = openPlayer; openPlayer = function () { _opP.apply(this, arguments); etMaj(true); };
+  A.addEventListener('timeupdate', () => etMaj());
+  document.addEventListener('click', e => { const b = e.target.closest('[data-act="etchap"]'); if (!b) return; e.stopPropagation(); e.preventDefault();
+    const tr = curTrack(), C = tr && chOf(tr.id); if (!C) return; seek(C[+b.dataset.i][0]); etK = -1; etMaj(true); if (!S.playing) play(); updateUI(); }, true);
+}
 })();
 </script>
 
