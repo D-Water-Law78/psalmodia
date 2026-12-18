@@ -715,9 +715,10 @@ body.dk-big .p-queue,body.dk-big .p-find{padding-top:40px}
 .part-b{display:flex;justify-content:space-around;margin-top:16px}.part-b button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ivory)}.part-b span{width:54px;height:54px;border-radius:50%;background:rgba(var(--wash),.1);display:grid;place-items:center}
 .prog{padding:2px 2px 8px}.prog .grp-f{margin:0 0 6px}.prog textarea{width:100%;margin-top:12px;border-radius:12px;background:rgba(var(--wash),.08);color:var(--ivory);border:0;padding:10px;font:14px ui-monospace,monospace}
 .chhero{position:relative;margin:calc(-1 * env(safe-area-inset-top,0px) - 12px) -16px 0;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;background:center 18%/cover no-repeat,var(--raised)}
-.chhero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 50%,var(--tnt) 100%);pointer-events:none}
+.chtop .chhero{background:none;margin-top:0;z-index:1}.chtop .chchips{position:relative;z-index:1;margin-bottom:0}
 /* 18/12 (user) : la teinte de la photo descend sur la page ; plus de bandeau noir « Retour » au-dessus de la photo */
-.chtop{--tnt:color-mix(in srgb,var(--cht,var(--raised)) 60%,var(--night));margin:0 -16px;padding:0 16px 4px;background:linear-gradient(var(--tnt),var(--night))}
+.chtop{--tnt:color-mix(in srgb,var(--cht,var(--raised)) 60%,var(--night));position:relative;margin:calc(-1 * env(safe-area-inset-top,0px) - 12px) -16px 0;padding:0 16px 26px;background:center 18%/cover no-repeat,var(--raised)}
+.chtop:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(0,0,0,0) 42%,color-mix(in srgb,var(--tnt) 55%,transparent) 66%,color-mix(in srgb,var(--tnt) 88%,var(--night)) 84%,var(--night) 100%)}   /* la photo se fond sous le nom et les boutons (façon Apple Music) */
 .chtop .chhero{margin-left:-16px;margin-right:-16px}
 .chhero .perbk{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .chhero.sans{min-height:200px}
@@ -1717,7 +1718,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 5eb3992fa4'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 108643e6f5'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4343,7 +4344,7 @@ renderDetail = function (it) { const h = _detailCh(it); if (it.type !== 'chanter
   const top = ids.filter(id => n[id]).sort((x, y) => n[y] - n[x]).slice(0, 4);
   const img = c.img ? `url(chantres/grand/${it.id}.jpg), url(${c.img})` : '';
   const i0 = h.indexOf('<div class="hero">'), i1 = h.indexOf('\n  <div', i0);
-  return `<div class="chtop" data-ch="${it.id}"><div class="chhero${img ? '' : ' sans'}" style="${img ? `background-image:${img}` : ''}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button>
+  return `<div class="chtop${img ? '' : ' sans'}" data-ch="${it.id}" style="${img ? `background-image:${img}` : ''}"><div class="chhero${img ? '' : ' sans'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button>
       <div class="chh-in"><h1>${esc(c.name)}</h1><button class="chh-play" data-act="play" data-list="chanter:${it.id}" data-i="0" aria-label="Lecture">${ic('play', 26)}</button></div></div>
     <div class="chchips"><span>${ids.length} chant${ids.length > 1 ? 's' : ''}</span><button data-act="shufplay" data-list="chanter:${it.id}">${ic('shuffle', 14)}Aléatoire</button><button class="${on ? 'on' : ''}" data-act="chfav" data-id="${it.id}">${ic(on ? 'heartf' : 'heart', 14)}${on ? 'Favori' : 'Favori'}</button></div></div>
     ${top.length ? `<div class="sh"><h2>Les plus écoutés</h2></div>${top.map(id => rowHTML(TR[id], 'chanter:' + it.id, ids.indexOf(id), false)).join('')}<div class="sh"><h2>Tous ses chants</h2></div>` : ''}` + h.slice(i1 > 0 ? i1 : h.length); };
