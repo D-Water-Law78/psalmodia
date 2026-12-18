@@ -1687,7 +1687,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 79e237d52a'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · ba20e9b1ed'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4349,7 +4349,7 @@ document.addEventListener('pointerdown', e => { const ln = e.target.closest('#ly
 document.addEventListener('contextmenu', e => { const ln = e.target.closest('#lyr .ln'); if (!ln) return; e.preventDefault(); const x = ligneDe(ln); if (x) menuLigne(x); });
 function menuLigne(x) { S.ligne = x;
   openSheet(`<div class="pl-m"><div class="fe-ey" style="margin:0">${fmt(x.t)} · cette ligne</div><div class="pl-mt">${esc(x.fr || x.haut)}</div></div>
-    <button class="mi" data-act="passcarte">Partager ce passage${ic('import')}</button>
+    <button class="mi" data-act="passcarte">Partager ce passage${ic('share')}</button>
     <button class="mi" data-act="passlien">Copier le lien à cette minute<span class="val">${fmt(x.t)}</span></button>`); }
 const STYLES_P = ['pochette', 'photo'];
 const CADRAGE = { abraham: [.56, 1.08] };   // photo en grand : centre horizontal du visage, zoom
@@ -4357,9 +4357,15 @@ const chargerImg = src => new Promise(r => { if (!src) return r(null); const i =
 function couvrir(ctx, img, x, y, w, h, fy = .25, fx = .5, z = 1) { const k = Math.max(w / img.width, h / img.height) * z, iw = img.width * k, ih = img.height * k; ctx.drawImage(img, x + (w - iw) * fx, y + (h - ih) * fy, iw, ih); }
 function flouter(img, w, h, f, fy = .25, fx = .5, z = 1) {   // 18/12 : vrai flou doux (plus d'image réduite qui pixélise) ; f = rayon du flou en px
   const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
-  if ('filter' in x) { x.filter = `blur(${f}px)`; couvrir(x, img, -f * 2, -f * 2, w + f * 4, h + f * 4, fy, fx, z); x.filter = 'none'; return c; }
-  const p = document.createElement('canvas'), k = Math.max(2, Math.round(f / 3)); p.width = Math.round(w / k); p.height = Math.round(h / k); const q = p.getContext('2d'); q.imageSmoothingQuality = 'high';
-  couvrir(q, img, 0, 0, p.width, p.height, fy, fx, z); x.drawImage(p, 0, 0, w, h); return c; }
+  if (FILTRE_OK()) { x.filter = `blur(${f}px)`; couvrir(x, img, -f * 2, -f * 2, w + f * 4, h + f * 4, fy, fx, z); x.filter = 'none'; return c; }
+  // Safari sur iPhone ignore le flou du canvas : on réduit l'image puis on la regrandit par paliers (×2), ce qui lisse sans faire de carrés
+  const k = Math.max(2, Math.round(f * 1.5)); let p = document.createElement('canvas'); p.width = Math.max(1, Math.round(w / k)); p.height = Math.max(1, Math.round(h / k));
+  let q = p.getContext('2d'); q.imageSmoothingQuality = 'high'; couvrir(q, img, 0, 0, p.width, p.height, fy, fx, z);
+  while (p.width * 2 < w) { const n = document.createElement('canvas'); n.width = p.width * 2; n.height = p.height * 2; const ng = n.getContext('2d'); ng.imageSmoothingQuality = 'high'; ng.drawImage(p, 0, 0, n.width, n.height); p = n; }
+  x.drawImage(p, 0, 0, w, h); return c; }
+let filtreOk = null;
+function FILTRE_OK() { if (filtreOk !== null) return filtreOk; try { const c = document.createElement('canvas'); c.width = c.height = 24; const x = c.getContext('2d');
+  if (!('filter' in x)) return filtreOk = false; x.filter = 'blur(4px)'; x.fillStyle = '#fff'; x.fillRect(10, 10, 4, 4); filtreOk = x.getImageData(5, 12, 1, 1).data[3] > 0; } catch (e) { filtreOk = false; } return filtreOk; }
 function lignes(ctx, txt, max) { const out = []; let cur = ''; String(txt).split(/[ \t\n]+/).forEach(m => { const t = cur ? cur + ' ' + m : m; if (ctx.measureText(t).width > max && cur) { out.push(cur); cur = m; } else cur = t; }); if (cur) out.push(cur); return out; }
 async function dessinerCarte(x, style) {
   const tr = TR[x.id], W = 1080, H = 1440, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
@@ -4524,7 +4530,9 @@ renderEtLivre = function (k) {
 const STORY_S = 15;
 async function videoPassage(x, card, suivre) {
   const tr = TR[x.id], W = 720, H = 1280, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-  const fond = flouter(card, W, H, 26, .5), cw = 600, ch = Math.round(cw * card.height / card.width), cx = (W - cw) / 2, cy = Math.round((H - ch) / 2) - 40;
+  const srcFond = S.pstyle === 'photo' && CH[tr.ch] && CH[tr.ch].img ? 'chantres/carte/' + tr.ch + '.jpg' : tr.liv && ETUDES[tr.liv] && ETUDES[tr.liv].img ? ETUDES[tr.liv].img.replace(/^etudes\//, 'etudes/carte/') : CH[tr.ch] && CH[tr.ch].img ? 'chantres/carte/' + tr.ch + '.jpg' : null;
+  const imFond = await chargerImg(srcFond);   // fond : la photo seule, très floutée (pas la carte et son texte)
+  const fond = flouter(imFond || card, W, H, 30, .5), cw = 600, ch = Math.round(cw * card.height / card.width), cx = (W - cw) / 2, cy = Math.round((H - ch) / 2) - 40;
   const gold = getComputedStyle(document.documentElement).getPropertyValue('--gold').trim() || '#dbb066';
   const au = new Audio(); au.crossOrigin = 'anonymous'; au.preload = 'auto'; au.setAttribute('playsinline', ''); au.src = tr.remote || tr.src;
   const AC = window.AudioContext || window.webkitAudioContext, ac = new AC(), so = ac.createMediaElementSource(au), dest = ac.createMediaStreamDestination(); so.connect(dest); so.connect(ac.destination);
@@ -4535,7 +4543,7 @@ async function videoPassage(x, card, suivre) {
   const flux = new MediaStream([...c.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]), rec = new MediaRecorder(flux, { mimeType: mime, videoBitsPerSecond: 3500000 }), bouts = [];
   rec.ondataavailable = e => { if (e.data && e.data.size) bouts.push(e.data); };
   let t0 = 0; const dessiner = () => { const p = t0 ? Math.min(1, (performance.now() - t0) / 1000 / STORY_S) : 0;
-    g.drawImage(fond, 0, 0); g.fillStyle = 'rgba(0,0,0,.25)'; g.fillRect(0, 0, W, H);
+    g.drawImage(fond, 0, 0); g.fillStyle = 'rgba(0,0,0,.4)'; g.fillRect(0, 0, W, H);
     const z = 1 + .025 * p; g.save(); g.translate(W / 2, cy + ch / 2); g.scale(z, z);
     g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 50; g.shadowOffsetY = 20; g.fillStyle = '#000'; g.beginPath(); g.roundRect(-cw / 2, -ch / 2, cw, ch, 28); g.fill(); g.shadowColor = 'transparent';
     g.beginPath(); g.roundRect(-cw / 2, -ch / 2, cw, ch, 28); g.clip(); g.drawImage(card, -cw / 2, -ch / 2, cw, ch); g.restore();
