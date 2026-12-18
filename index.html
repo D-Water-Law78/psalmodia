@@ -786,7 +786,7 @@ body.am-sea .am-lp{color:var(--gold)}
 .etpeek small{display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.08em;font-weight:700;text-transform:uppercase;color:rgba(255,255,255,.55);margin-bottom:4px}
 .etpeek .etpk{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15.5px;line-height:1.35;min-height:2.7em}
 .p-art.etart{flex-direction:column;gap:14px;justify-content:center}.p-art.etart .art.entier{max-height:min(34vh,420px)}.p-art.etart .art:not(.entier){width:min(100%,31vh,330px)}
-#player.etc:not(.ctl-hidden):not(.syncing) .lyr{-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%);mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%)}   /* les paroles s'effacent au-dessus des chapitres */
+#player.player-etchap:not(.ctl-hidden):not(.syncing) .lyr{-webkit-mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%);mask-image:linear-gradient(transparent 0,#000 7%,#000 40%,transparent 57%)}   /* les paroles s'effacent au-dessus des chapitres */
 .sc-track .etck{position:absolute;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:rgba(0,0,0,.55);pointer-events:none;z-index:2}
 </style>
 <style>/* Onglet Liturgie : le fil de la messe */
@@ -1709,7 +1709,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 83b6a88869'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · d54a8b9f09'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4628,7 +4628,7 @@ const ET_CHAP = {
     a.insertAdjacentHTML('beforeend', `<button class="etpeek" data-act="view" data-v="lyrics"><small><span>Transcription</span><span>Toucher pour lire ›</span></small><span class="etpk" id="etpk">${esc(ligneA(tr, S.t))}</span></button>`); };
   const _rpl = renderPlayer;
   renderPlayer = function () { _rpl(); const tr = curTrack(); const old = $('#etchp'); if (old) old.outerHTML = ''; $$('#scrub .etck').forEach(x => { x.outerHTML = ''; });
-    const C = tr && isEtude(tr.id) && chOf(tr.id); $('#player').classList.toggle('etc', !!C); if (!C) return;
+    const C = tr && isEtude(tr.id) && chOf(tr.id); $('#player').classList.toggle('player-etchap', !!C); if (!C) return;
     $('#pTitle').insertAdjacentHTML('afterend', `<div class="etchp" id="etchp" role="list" aria-label="Chapitres de l’étude">${C.map((c, i) => `<button data-act="etchap" data-i="${i}" role="listitem"><b>${esc(c[1])}</b><small>${fmt(c[0])}</small></button>`).join('')}</div>`);
     const tk = $('#scrub .sc-track'); if (tk && tr.dur) C.slice(1).forEach(c => tk.insertAdjacentHTML('beforeend', `<i class="etck" style="left:${(c[0] / tr.dur * 100).toFixed(2)}%"></i>`));
     etMaj(true); };
