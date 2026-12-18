@@ -1714,7 +1714,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 05888bc560'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 0c6a3276ad'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1791,10 +1791,11 @@ function rowHTML(tr, list, i, numbered, grip) {
   const chP = L.startsWith('chanter:') ? L.slice(8) : '';   // 05/12 (demande du user) : page d'un chantre : étiquettes de période, son nom n'est pas répété
   const etq = (!numbered || chP) && !/^(litv|period|col):/.test(L);   // dans une période ou une collection, la pastille serait la même pour tous ; Liturgie a la sienne (litRow)
   const autres = chP ? [tr.ch, tr.ch2, tr.ch3].filter(k => CH[k] && k !== chP).map(k => CH[k].name) : [];   // page d'un chantre : seulement ceux qui chantent avec lui
-  const sub = etq ? (perTags(tr) + tra) : [tra, nom].filter(Boolean).join(' · ');
+  const etu = L.startsWith('etudes:') && tr.col === 'etudes', parEt = etu && (tr.ti.match(/\s*\(([^)]+)\)$/) || [])[1];   // 18/12 (user) : liste des études : ni « Étude biblique » ni Abouna Abraham à chaque ligne ; seul un autre orateur (Anba Louka) est nommé
+  const sub = etu ? esc(parEt || '') : etq ? (perTags(tr) + tra) : [tra, nom].filter(Boolean).join(' · ');
   const t3 = chP ? (autres.length ? `<div class="t3 ell">avec ${esc(autres.join(' et '))}</div>` : '') : etq && nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : '';
   return `<div class="row${cur ? ' is-cur' : ''}" data-act="play" data-list="${list}" data-i="${i}" role="button" tabindex="0">
-    ${lead}<div class="meta"><div class="t1 ell">${titleTop(tr)}${audioTag(tr)}</div><div class="t2 ell">${sub}</div>${t3}</div>
+    ${lead}<div class="meta"><div class="t1 ell">${parEt ? esc(tr.ti.replace(/\s*\([^)]+\)$/, '')) : titleTop(tr)}${audioTag(tr)}</div>${etu && !sub ? '' : `<div class="t2 ell">${sub}</div>`}${t3}</div>
     ${durHTML(tr)}
     <button class="fav${isFav(tr.id) ? ' on' : ''}" data-act="fav" data-id="${tr.id}" aria-label="${isFav(tr.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${ic(isFav(tr.id) ? 'heartf' : 'heart', 18)}</button>${grip ? gripHTML : ''}
   </div>`;
