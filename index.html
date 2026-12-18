@@ -1684,7 +1684,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 6ade1ec728'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · a90b659f8c'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4436,18 +4436,44 @@ renderEtudes = function () {
 };
 let ETIDX = null;
 const etIndex = () => ETIDX || (ETIDX = Promise.all(listIds('etudes:tout').map(id => fetch('paroles/' + encodeURIComponent(id) + '.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => ({ id, v: d ? d.v || [] : [] })))));
+// 18/12 : recherche « à peu près » : tous les mots tapés, dans le désordre, avec des mots d'écart, sur une phrase ou deux qui se suivent ;
+// un mot trouve aussi ses variantes (combattu → combattre, combat) ; les passages les plus proches de ce qui est tapé d'abord.
+const ET_VIDES = new Set('le la les l de du des d un une et a au aux en est ce c ca qui que qu il elle ils elles on se s y ne n pas pour par sur dans avec mais ou donc je j tu nous vous me m te t lui leur son sa ses mon ma mes ton ta tes'.split(' '));
+const etMots = s => norm(s).replace(/[’']/g, ' ').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const etRac = m => m.length > 5 ? m.slice(0, Math.max(5, m.length - 3)) : m;
+const etVa = (w, tok) => w === tok || w.startsWith(etRac(tok)) || (tok.length >= 3 && w.startsWith(tok));
+function etScore(mots, toks) {   // plus petit écart qui contient tous les mots tapés, ou null
+  const pos = []; for (let p = 0; p < mots.length; p++) toks.forEach((t, k) => { if (etVa(mots[p], t)) pos.push([p, k]); });
+  if (new Set(pos.map(x => x[1])).size < toks.length) return null;
+  let best = 1e9, a = 0; const cnt = new Map();
+  for (let b = 0; b < pos.length; b++) { cnt.set(pos[b][1], (cnt.get(pos[b][1]) || 0) + 1);
+    while (cnt.size === toks.length) { best = Math.min(best, pos[b][0] - pos[a][0] + 1); const k = pos[a][1]; cnt.set(k, cnt.get(k) - 1); if (!cnt.get(k)) cnt.delete(k); a++; } }
+  return best;
+}
 async function etChercher(q) {
   const box = $('#etr'), acc = $('#etAcc'); if (!box) return; q = String(q || '').trim();
   if (q.length < 2) { box.innerHTML = ''; if (acc) acc.hidden = false; return; }
   if (acc) acc.hidden = true; box.innerHTML = `<p class="eth-h">Recherche dans les transcriptions…</p>`;
   const I = await etIndex(); if (($('#etq')?.value || '').trim() !== q) return;
-  const nq = norm(q), all = listIds('etudes:tout'), hits = [], par = [];
-  I.forEach(({ id, v }) => { let k = 0; v.forEach(x => { if (x.fr && norm(x.fr).includes(nq)) { k++; if (hits.length < 40) hits.push({ id, t: x.t, fr: x.fr }); } }); if (k) par.push({ id, k }); });
-  par.sort((a, b) => b.k - a.k);
-  if (!par.length) { box.innerHTML = `<p class="eth-h">« ${esc(q)} » n’est dit dans aucune étude. Essaie un autre mot : un personnage, un lieu, un thème.</p>`; return; }
-  const re = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'ig'), tot = par.reduce((a, b) => a + b.k, 0);
-  box.innerHTML = `<div class="sh"><h2>Passages</h2><span class="eth-n">${tot}</span></div><div class="etcards">${hits.slice(0, 12).map(h => `<button class="etc" data-act="play" data-list="etudes:tout" data-i="${all.indexOf(h.id)}" data-t="${Math.max(0, h.t - 1)}"><span class="etc-t">${titleTop(TR[h.id])}</span><q>${esc(h.fr).replace(re, '<mark>$1</mark>')}</q><span class="etc-g">${ic('play', 13)} Écouter à ${fmt(h.t)}</span></button>`).join('')}</div><p class="eth-h">Touche une case : l’étude démarre à cette phrase.</p>
-    <div class="sh"><h2>Études</h2><span class="eth-n">${par.length}</span></div>${par.map(p => { const first = hits.find(h => h.id === p.id) || { t: (I.find(x => x.id === p.id).v.find(x => x.fr && norm(x.fr).includes(nq)) || { t: 0 }).t };
+  const nq = norm(q), all = listIds('etudes:tout'), tous = etMots(q), sig0 = tous.filter(m => !ET_VIDES.has(m) && m.length > 1), toks = sig0.length ? sig0 : tous, hits = [], par = [];
+  if (!toks.length) { box.innerHTML = ''; return; }
+  I.forEach(({ id, v }, n) => { let k = 0, top = -1e9;
+    v.forEach(x => { if (x.fr && !x._m) x._m = etMots(x.fr); });
+    for (let i = 0; i < v.length; i++) { const x = v[i]; if (!x.fr) continue;
+      let sp = etScore(x._m, toks), fr = x.fr, deux = false;
+      if (sp == null && toks.length > 1 && v[i + 1] && v[i + 1].fr && etScore(v[i + 1]._m, toks) == null) { sp = etScore(x._m.concat(v[i + 1]._m), toks); if (sp != null) { fr = x.fr + ' ' + v[i + 1].fr; deux = true; } }
+      if (sp == null && toks.length === 1 && norm(x.fr).includes(nq)) sp = 1;
+      if (sp == null) continue;
+      const sc = (norm(fr).includes(nq) ? 40 : 0) - sp * 1.5 - (deux ? 6 : 0) + tous.filter(m => fr && etMots(fr).some(w => etVa(w, m))).length;
+      k++; top = Math.max(top, sc); hits.push({ id, t: x.t, fr, sc, n, i }); if (deux) i++; }
+    if (k) par.push({ id, k, top }); });
+  if (!par.length) { box.innerHTML = `<p class="eth-h">Rien de proche de « ${esc(q)} » dans les études. Essaie moins de mots, ou d’autres : un personnage, un lieu, un thème.</p>`; return; }
+  hits.sort((a, b) => b.sc - a.sc || a.n - b.n || a.i - b.i);
+  par.sort((a, b) => toks.length > 1 ? b.top - a.top || b.k - a.k : b.k - a.k);
+  const marquer = txt => String(txt).split(/([\p{L}\p{N}’']+)/u).map(m => { const w = norm(m).replace(/[’']/g, ''); return w && toks.some(t => etVa(w, t) || (toks.length === 1 && w.includes(norm(q)))) ? `<mark>${esc(m)}</mark>` : esc(m); }).join('');
+  const tot = hits.length, plus = toks.length > 1;
+  box.innerHTML = `<div class="sh"><h2>Passages</h2><span class="eth-n">${tot}</span></div><div class="etcards">${hits.slice(0, 12).map(h => `<button class="etc" data-act="play" data-list="etudes:tout" data-i="${all.indexOf(h.id)}" data-t="${Math.max(0, h.t - 1)}"><span class="etc-t">${titleTop(TR[h.id])}</span><q style="quotes:none">«&nbsp;${marquer(h.fr.trim().replace(/[,;:]$/, '')).replace(/ ([^ ]*)$/, '&nbsp;$1')}&nbsp;»</q><span class="etc-g">${ic('play', 13)} Écouter à ${fmt(h.t)}</span></button>`).join('')}</div><p class="eth-h">Touche une case : l’étude démarre à cette phrase.${plus ? ' Les mots peuvent être dans un autre ordre ou un peu éloignés.' : ''}</p>
+    <div class="sh"><h2>Études</h2><span class="eth-n">${par.length}</span></div>${par.map(p => { const first = hits.find(h => h.id === p.id);
       return `<button class="row etr-row" data-act="play" data-list="etudes:tout" data-i="${all.indexOf(p.id)}" data-t="${Math.max(0, first.t - 1)}">${trArt(TR[p.id], 'xs')}<div class="meta"><div class="t1 ell">${titleTop(TR[p.id])}</div><div class="t2 ell">« ${esc(q)} »</div></div><span class="etnb"><b>${p.k}</b>fois</span></button>`; }).join('')}`;
 }
 let etqT;
