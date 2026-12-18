@@ -714,9 +714,12 @@ body.dk-big .p-queue,body.dk-big .p-find{padding-top:40px}
 .part-min{margin-top:14px;text-align:left}
 .part-b{display:flex;justify-content:space-around;margin-top:16px}.part-b button{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:var(--ivory)}.part-b span{width:54px;height:54px;border-radius:50%;background:rgba(var(--wash),.1);display:grid;place-items:center}
 .prog{padding:2px 2px 8px}.prog .grp-f{margin:0 0 6px}.prog textarea{width:100%;margin-top:12px;border-radius:12px;background:rgba(var(--wash),.08);color:var(--ivory);border:0;padding:10px;font:14px ui-monospace,monospace}
-.chhero{position:relative;margin:calc(-1 * env(safe-area-inset-top,0px) - 12px) -16px 0;min-height:430px;display:flex;flex-direction:column;justify-content:space-between;background:center 18%/cover no-repeat,var(--raised)}
-.chhero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 55%,var(--night) 100%);pointer-events:none}
-.chhero .bar{position:relative;z-index:1;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 0}.chhero .backb{color:#fffaf0}
+.chhero{position:relative;margin:calc(-1 * env(safe-area-inset-top,0px) - 12px) -16px 0;min-height:430px;display:flex;flex-direction:column;justify-content:flex-end;background:center 18%/cover no-repeat,var(--raised)}
+.chhero:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 50%,var(--tnt) 100%);pointer-events:none}
+/* 18/12 (user) : la teinte de la photo descend sur la page ; plus de bandeau noir « Retour » au-dessus de la photo */
+.chtop{--tnt:color-mix(in srgb,var(--cht,var(--raised)) 60%,var(--night));margin:0 -16px;padding:0 16px 4px;background:linear-gradient(var(--tnt),var(--night))}
+.chtop .chhero{margin-left:-16px;margin-right:-16px}
+.chhero .perbk{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .chhero.sans{min-height:200px}
 .chh-in{position:relative;z-index:1;display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:0 16px 14px}
 .chh-in h1{margin:0;font-size:40px;line-height:1.05;color:#fffaf0;text-shadow:0 2px 12px rgba(0,0,0,.45)}
@@ -767,13 +770,17 @@ body:not(.am-col) .am-lp{opacity:1;pointer-events:auto;width:62px;height:62px;bo
 body.am-sea .am-lp{color:var(--gold)}
 .ppo-v{width:min(86vw,360px);margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.1);display:flex;flex-direction:column;gap:10px;color:#fffaf0;text-align:center}.ppo-v[hidden]{display:none}.ppo-v b{font-size:15px}.ppo-v small{font-size:12.5px;opacity:.75}.ppo-v i{display:block;height:6px;border-radius:3px;background:rgba(255,255,255,.22);overflow:hidden}.ppo-v u{display:block;height:100%;background:var(--gold);transition:width .2s linear}.ppo-v .btn{width:100%}
 /* 18/12 : page d'une période (choix du user) : grande pochette, puis le bandeau de chaque office (les mêmes qu'à l'accueil) */
-.perhero{position:relative;margin:calc(-10px - env(safe-area-inset-top,0px)) calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;height:min(86vw,360px);display:grid;place-items:center;overflow:hidden;color:var(--ink);background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c1) 85%,#fff 15%),transparent 60%),linear-gradient(160deg,var(--c1),var(--c2));-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.perhero{position:relative;margin:calc(-10px - env(safe-area-inset-top,0px)) calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;height:min(86vw,360px);display:grid;place-items:center;overflow:hidden;color:var(--ink);background:radial-gradient(120% 90% at 20% 10%,color-mix(in srgb,var(--c1) 85%,#fff 15%),transparent 60%),linear-gradient(160deg,var(--c1),var(--c2))}
+/* 18/12 (user) : la couleur de la période descend sur la page (et non le noir qui remonte sur la pochette) */
+.perhero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(transparent,var(--tnt))}
+.perhead{--tnt:color-mix(in srgb,var(--c2) 60%,var(--night))}
+.perhead .perhtx{margin:-56px calc(-1 * max(16px,env(safe-area-inset-left,0px))) 0;padding:0 max(22px,calc(env(safe-area-inset-left,0px) + 6px)) 22px;background:linear-gradient(transparent 56px,var(--tnt) 56px,var(--night))}
 .perhero .gl{font-family:var(--f-lettrine);font-size:min(50vw,210px);line-height:1;text-shadow:0 6px 40px rgba(0,0,0,.3);position:relative;z-index:1}
 .perhero .xc{position:absolute;inset:0;width:100%;height:100%;opacity:.16;color:var(--ink)}
 .perhero .perbk{position:absolute;left:14px;top:calc(env(safe-area-inset-top,0px) + 14px);z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.28);color:#fff;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .perhtx{text-align:center;margin-top:-56px;position:relative;z-index:1;padding:0 6px 6px}
 .perhtx .pw{font-family:var(--f-cop);color:var(--gold);font-size:17px;letter-spacing:.04em}
-.perhtx h1{font-size:34px;margin:2px 0 6px}.perhtx p{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.4}.perhtx small{color:var(--faint);font-size:13px}
+.perhtx h1{font-size:34px;margin:2px 0 6px}.perhtx p{margin:0 0 6px;color:var(--muted);font-size:15px;line-height:1.4}.perhtx small{color:var(--faint);font-size:13px}.perhead .perhtx p{color:color-mix(in srgb,var(--ivory) 78%,transparent)}.perhead .perhtx small{color:color-mix(in srgb,var(--ivory) 58%,transparent)}
 .perhtx .h-actions{margin-top:16px}
 .stepcard.perbd{margin:22px 0 6px;padding:14px 14px 14px 16px}.stepcard.perbd .eyebrow,.stepcard.perbd .sc-n,.stepcard.perbd .sc-d{color:#fffaf0;text-shadow:0 1px 2px rgba(30,15,10,.55),0 0 14px rgba(30,15,10,.4)}.stepcard.perbd .sc-n{font-size:21px}.stepcard.perbd .lt{font-size:96px;top:-18px}
 /* 18/12 : lecteur d'étude (choix du user) : phrase en cours sous la pochette (toucher = paroles), chapitres à toucher */
@@ -1710,7 +1717,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 5a6c12088b'; // remplacé par tools/build.sh
+const APP_VERSION = '18.12.2026 · 5eb3992fa4'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4336,10 +4343,21 @@ renderDetail = function (it) { const h = _detailCh(it); if (it.type !== 'chanter
   const top = ids.filter(id => n[id]).sort((x, y) => n[y] - n[x]).slice(0, 4);
   const img = c.img ? `url(chantres/grand/${it.id}.jpg), url(${c.img})` : '';
   const i0 = h.indexOf('<div class="hero">'), i1 = h.indexOf('\n  <div', i0);
-  return `<div class="chhero${img ? '' : ' sans'}" style="${img ? `background-image:${img}` : ''}"><div class="bar"><button class="backb" data-act="back">${ic('back')}Retour</button></div>
+  return `<div class="chtop" data-ch="${it.id}"><div class="chhero${img ? '' : ' sans'}" style="${img ? `background-image:${img}` : ''}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button>
       <div class="chh-in"><h1>${esc(c.name)}</h1><button class="chh-play" data-act="play" data-list="chanter:${it.id}" data-i="0" aria-label="Lecture">${ic('play', 26)}</button></div></div>
-    <div class="chchips"><span>${ids.length} chant${ids.length > 1 ? 's' : ''}</span>${dur >= 0.1 ? `<span>${num(dur.toFixed(1))} h</span>` : ''}<button data-act="shufplay" data-list="chanter:${it.id}">${ic('shuffle', 14)}Aléatoire</button><button class="${on ? 'on' : ''}" data-act="chfav" data-id="${it.id}">${ic(on ? 'heartf' : 'heart', 14)}${on ? 'Favori' : 'Favori'}</button></div>
+    <div class="chchips"><span>${ids.length} chant${ids.length > 1 ? 's' : ''}</span><button data-act="shufplay" data-list="chanter:${it.id}">${ic('shuffle', 14)}Aléatoire</button><button class="${on ? 'on' : ''}" data-act="chfav" data-id="${it.id}">${ic(on ? 'heartf' : 'heart', 14)}${on ? 'Favori' : 'Favori'}</button></div></div>
     ${top.length ? `<div class="sh"><h2>Les plus écoutés</h2></div>${top.map(id => rowHTML(TR[id], 'chanter:' + it.id, ids.indexOf(id), false)).join('')}<div class="sh"><h2>Tous ses chants</h2></div>` : ''}` + h.slice(i1 > 0 ? i1 : h.length); };
+
+// 18/12 : teinte de la page du chantre = couleur moyenne du bas de sa photo
+const CH_TEINTE = {};
+function chTeinter() { const el = document.querySelector('.chtop[data-ch]'); if (!el) return; const k = el.dataset.ch, c = CH[k]; if (!c || !c.img) return;
+  const poser = v => { const e = document.querySelector(`.chtop[data-ch="${k}"]`); if (e && v) e.style.setProperty('--cht', v); };
+  if (CH_TEINTE[k]) return poser(CH_TEINTE[k]);
+  const im = new Image(); im.onload = () => { try { const W = 40, H = 40, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); g.drawImage(im, 0, 0, W, H);
+    const d = g.getImageData(0, H * .6 | 0, W, H - (H * .6 | 0)).data; let r = 0, v = 0, b = 0, n = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; v += d[i + 1]; b += d[i + 2]; n++; }
+    r /= n; v /= n; b /= n; const m = Math.max(r, v, b), f = m > 150 ? 150 / m : 1;   // assez sombre pour garder le texte lisible
+    poser(CH_TEINTE[k] = `rgb(${r * f | 0},${v * f | 0},${b * f | 0})`); } catch (e) {} }; im.src = c.img; }
+render = (o => function (keep) { o(keep); chTeinter(); })(render);
 
 // Retrouver sa progression sur un autre téléphone : un code à copier, sans compte
 const PROG = ['fav', 'playlists', 'chFav', 'etPos', 'etFini', 'recent', 'theme', 'accent'];
@@ -4538,13 +4556,20 @@ renderEtLivre = function (k) {
     const vv = window.visualViewport, ae = document.activeElement;
     // clavier ouvert : la barre reste en bas de l'écran (derrière le clavier), elle ne monte pas avec lui
     if ((ae && ae.matches && ae.matches('input,textarea,[contenteditable]')) || (vv && vv.height < innerHeight * .8)) { if (dy) { dy = 0; dock.style.transform = ''; } return; }
+    // 18/12 (user : « elle monte quand je coulisse ») : jamais pendant un défilement ou un rebond, iOS y donne des mesures fausses
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (touche || scrollY < 0 || scrollY > max + 1) return attendre();
     const bas = vv ? vv.offsetTop + vv.height : innerHeight, r = dock.getBoundingClientRect().bottom;
-    const d = Math.round(bas - r); if (Math.abs(d) < 2) return; dy += d; if (Math.abs(dy) < 2) dy = 0;
+    const d = Math.round(bas - r); if (Math.abs(d) < 2) return; dy += d; if (Math.abs(dy) < 2 || Math.abs(dy) > 120) dy = 0;
     dock.style.transform = dy ? `translate3d(0,${dy}px,0)` : ''; };
+  let touche = false, tm = 0;
   const plus_tard = () => { if (!raf) raf = requestAnimationFrame(dockRecoller); };
-  ['scroll', 'resize', 'orientationchange', 'pageshow', 'focusin', 'focusout', 'touchend', 'scrollend'].forEach(ev => addEventListener(ev, () => { plus_tard(); setTimeout(plus_tard, 350); }, { passive: true }));
-  if (window.visualViewport) { visualViewport.addEventListener('resize', plus_tard); visualViewport.addEventListener('scroll', plus_tard); }
-  document.addEventListener('visibilitychange', plus_tard);
+  const attendre = () => { clearTimeout(tm); tm = setTimeout(() => { plus_tard(); setTimeout(plus_tard, 400); }, 250); };   // une fois l'écran immobile
+  addEventListener('touchstart', () => { touche = true; }, { passive: true });
+  ['touchend', 'touchcancel'].forEach(ev => addEventListener(ev, () => { touche = false; attendre(); }, { passive: true }));
+  ['scroll', 'scrollend', 'resize', 'orientationchange', 'pageshow', 'focusin', 'focusout'].forEach(ev => addEventListener(ev, attendre, { passive: true }));
+  if (window.visualViewport) { visualViewport.addEventListener('resize', attendre); visualViewport.addEventListener('scroll', attendre); }
+  document.addEventListener('visibilitychange', attendre);
 })();
 
 
@@ -4605,13 +4630,13 @@ async function storyPassage(x, u) {
       vepres: ['Vêpres', g(P.c), 'Ⲃ'], chants: ['Hymnes', g(P.c), LT_LAT[P.name[0]] || 'Ϩ'] };
     const parts = [];
     ids.forEach((id, i) => { const n = perPartie(id); let q = parts.find(x => x.n === n); if (!q) parts.push(q = { n, l: [] }); q.l.push([id, i]); });
-    const hero = `<div class="perhero" style="--c1:${P.c[0]};--c2:${P.c[1]};--ink:${P.ink || '#f6ecd9'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button><span class="gl">${graph(P.word)[0]}</span><svg class="xc" aria-hidden="true"><use href="#xc"/></svg></div>
+    const hero = `<div class="perhero" style="--c1:${P.c[0]};--c2:${P.c[1]};--ink:${P.ink || '#f6ecd9'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button><span class="gl">${graph(P.word)[0]}</span></div>
       <div class="perhtx"><div class="pw">${esc(P.word)}</div><h1>${P.name}</h1>${P.desc ? `<p>${P.desc}</p>` : ''}<small>${rangeText(it.id)} · ${ids.length} chant${ids.length > 1 ? 's' : ''} · ${perDuree(ids)}</small>
       <div class="h-actions"><button class="btn pri" data-act="play" data-list="${list}" data-i="0">${ic('play', 18)}Lecture</button><button class="btn" data-act="shufplay" data-list="${list}">${ic('shuffle', 18)}Aléatoire</button></div></div>`;
     const corps = parts.map(q => { const [nom, bg, lt] = B[q.n];
-      return `<div class="stepcard perbd" style="background:${bg}"><span class="lt">${lt}</span><div><div class="sc-n">${ltTas(nom)}</div></div><button class="sc-p" data-act="play" data-list="${list}" data-i="${q.l[0][1]}" aria-label="Écouter : ${nom}">${ic('play', 20)}</button></div>`
+      return `<div class="sh"><h2>${nom}</h2></div>`
         + q.l.map(([id, i]) => rowHTML(TR[id], list, i, true)).join(''); }).join('');
-    return hero + `<div>${corps}</div>`;
+    return `<div class="perhead" style="--c1:${P.c[0]};--c2:${P.c[1]}">${hero}</div><div>${corps}</div>`;
   };
 }
 
