@@ -813,6 +813,7 @@ body.am-sea .am-lp{color:var(--gold)}
 .entc.open .ent-chev{transform:rotate(90deg)}
 .rart{position:relative;display:block}.rmed{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.5)}.rtag{position:absolute;left:8px;top:8px;white-space:nowrap}.rtag.rtb{top:auto;bottom:4px}.rart.has2 .rmed{bottom:24px}.rtag .tg{font-size:9.5px;padding:0 5px;margin-right:0;box-shadow:0 1px 6px rgba(0,0,0,.35)}   /* 16/12 : pochettes de « Reprendre » */
 .tg{font-style:normal;font-size:10.5px;font-weight:650;padding:0 6px;border-radius:99px;margin-right:5px;vertical-align:1px;display:inline-block;line-height:1.6;font-family:-apple-system,system-ui,sans-serif}.tg.pr{color:#fff;background:color-mix(in srgb,var(--c1) 70%,#000)}
+.tg.tsb{color:#fffaf0;background:linear-gradient(160deg,var(--c1),var(--c2))}   /* 21/12 : place dans la Louange de Minuit, même dégradé que les ronds du fil */
 .art .lvc{position:absolute;right:3px;bottom:3px;width:18px;height:18px;border-radius:50%;font-style:normal;display:block;text-align:center;font-family:var(--f-cop);font-size:12px;font-weight:600;line-height:0;color:#fff;background:linear-gradient(160deg,var(--c1),var(--c2));box-shadow:0 0 0 1.5px rgba(0,0,0,.55);z-index:3}.art .lvc[data-l="gregoire"]{color:#2a2010}.art .lvc::before{content:"";display:inline-block;width:0;height:calc(50% + .39em);vertical-align:baseline}
 .t3{font-size:13px;color:color-mix(in srgb,currentColor 75%,transparent);margin-top:3px}.t3 .chp{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:6px;display:inline-block}.t3 .chi{font-style:normal;font-size:11px;font-weight:700;text-align:center;line-height:22px;overflow:hidden;background:var(--glass)}
 .t3 .chs{display:inline-flex;vertical-align:-6px;margin-right:7px}.t3 .chs>*{width:22px;height:22px;border-radius:50%;object-fit:cover;flex:none;display:block;font-style:normal;font-size:10px;font-weight:700;text-align:center;line-height:22px;background:var(--glass);box-shadow:0 0 0 1.5px var(--night)}.t3 .chs>*+*{margin-left:-8px}.t3 .chs>:nth-child(1){z-index:3}.t3 .chs>:nth-child(2){z-index:2}
@@ -1715,7 +1716,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '21.12.2026 · 8ae54f922c'; // remplacé par tools/build.sh
+const APP_VERSION = '21.12.2026 · f9d222c73d'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1785,6 +1786,19 @@ function perTags(tr) {
   if (tr.p === 'annuel') return `<i class="tg pr" style="--c1:${PERIODS.annuel.c[0]}">Annuel</i>`;
   return '';
 }
+// 21/12 (user) : cantiques de Kiahk : à côté de la pastille Kiahk, une étiquette de leur place dans la Louange de Minuit,
+// du dégradé de l'étape dans le fil (tasFil) ; seulement là où rien n'est coupé (« Tes compassions » : non, il coupait le titre)
+const TAS_ETQ = new Set(['madih-al-sougoud', 'madih-al-sougoud-discoros', 'madih-trinite-draveil', 'madih-trois-jeunes-gens', 'madih-trois-jeunes-draveil',
+  'ya-mariam-antonios', 'amdah-fiki-antonios', 'amdah-fiki-youhanna-nassif', 'amdah-fil-batoul-discoros', 'madih-olleika-antonios']);
+function tasTag(id) {
+  const n = TASS.length;
+  for (let i = 0; i < n; i++) {
+    const s = TASS[i], D = s[1] === 'psa' ? PSA : s[1] === 'the' ? THE : null;
+    const j = D ? Object.keys(D).find(k => D[k].includes(id)) : '', lab = D ? (j && s[2] + (j === 'fete' ? ' des fêtes' : ' du ' + JOURS.find(x => x[0] === j)[2].toLowerCase())) : s[5].includes(id) && s[2];
+    if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab.replace(/^(\d)e /, '$1ᵉ '))}</i>`; }
+  }
+  return '';
+}
 function rowHTML(tr, list, i, numbered, grip) {
   const cur = S.cur === tr.id;
   const lead = numbered ? `<span class="num">${cur ? eq() : i + 1}</span>` : trArt(tr, 'sm');
@@ -1793,7 +1807,7 @@ function rowHTML(tr, list, i, numbered, grip) {
   const etq = (!numbered || chP) && !/^(litv|period|col):/.test(L);   // dans une période ou une collection, la pastille serait la même pour tous ; Liturgie a la sienne (litRow)
   const autres = chP ? [tr.ch, tr.ch2, tr.ch3].filter(k => CH[k] && k !== chP).map(k => CH[k].name) : [];   // page d'un chantre : seulement ceux qui chantent avec lui
   const etu = L.startsWith('etudes:') && tr.col === 'etudes', parEt = etu && (tr.ti.match(/\s*\(([^)]+)\)$/) || [])[1];   // 18/12 (user) : liste des études : ni « Étude biblique » ni Abouna Abraham à chaque ligne ; seul un autre orateur (Anba Louka) est nommé
-  const sub = etu ? esc(parEt || '') : etq ? (perTags(tr) + tra) : [tra, nom].filter(Boolean).join(' · ');
+  const sub = etu ? esc(parEt || '') : etq ? (perTags(tr) + (TAS_ETQ.has(tr.id) ? tasTag(tr.id) : tra)) : [tra, nom].filter(Boolean).join(' · ');
   const t3 = chP ? (autres.length ? `<div class="t3 ell">avec ${esc(autres.join(' et '))}</div>` : '') : etq && nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : '';
   return `<div class="row${cur ? ' is-cur' : ''}" data-act="play" data-list="${list}" data-i="${i}" role="button" tabindex="0">
     ${lead}<div class="meta"><div class="t1 ell">${parEt ? esc(tr.ti.replace(/\s*\([^)]+\)$/, '')) : titleTop(tr)}${audioTag(tr)}</div>${etu && !sub ? '' : `<div class="t2 ell">${sub}</div>`}${t3}</div>
