@@ -349,29 +349,34 @@ body.dk .pl-acts{max-width:420px}
 #dock{position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto;z-index:30;display:flex;flex-direction:column;gap:8px;pointer-events:none;
   padding:0 max(14px,env(safe-area-inset-right,0px)) max(8px,calc(env(safe-area-inset-bottom,0px) - 6px)) max(14px,env(safe-area-inset-left,0px))}
 #dock > *{pointer-events:auto}
-#mini{height:58px;border-radius:29px;display:flex;align-items:center;gap:10px;padding:0 6px 0 9px;cursor:pointer;position:relative;overflow:hidden}
-#mini .art{width:40px;height:40px;border-radius:9px}
-#mini .meta{flex:1;min-width:0}
-#mini .t1{font-size:14.5px;font-weight:600}
-#mini .t2{font-size:12.5px}
+/* 21/12 (user) : mesures d'Apple Music (iOS 26) relevées sur sa capture à ×3 : mini-lecteur 48 pt, pochette 30 pt à 16,7 pt du bord,
+   texte à 9 pt de la pochette (13 pt), boutons de 44 pt (suivant centré à 36 pt du bord droit) ; barre 62 pt, loupe 62 pt, écart 8 pt,
+   marges 21 pt sur les côtés et en bas, 8,67 pt entre mini-lecteur et barre ; onglet choisi 74 × 54 pt ; icônes ~24 pt, libellés 10 pt. */
+#mini{height:48px;border-radius:24px;display:flex;align-items:center;gap:0;padding:0 14px 0 16.67px;cursor:pointer;position:relative;overflow:hidden}
+#mini .art{width:30px;height:30px;border-radius:6px}
+#mini .meta{flex:1;min-width:0;margin-left:9px}
+#mini .t1{font-size:13px;font-weight:600}
+#mini .t2{font-size:13px}
 .mprog{position:absolute;left:24px;right:24px;bottom:0;height:2px;border-radius:2px;background:rgba(var(--wash),.08);overflow:hidden}
 .mprog i{display:block;height:100%;width:0;background:var(--gold)}
-.mbtn{width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:50%}
+.mbtn{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:50%}
 .mbtn:active{background:rgba(var(--wash),.1)}
 .tabrow{display:flex;gap:10px;align-items:center}
 .tabcap{flex:1;display:grid;grid-template-columns:repeat(5,1fr);height:62px;border-radius:31px;padding:4px}
-.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--ivory);border-radius:27px;transition:background .25s,color .25s}
-.tab.on{color:var(--gold);background:rgba(var(--wash),.1)}
+.tab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:10px;line-height:12px;font-weight:600;color:var(--ivory);border-radius:27px;transition:background .25s,color .25s}
+.tab.on{color:var(--gold)}
+.tab.on::before{content:"";position:absolute;inset:0 -1.75px;border-radius:27px;background:rgba(var(--wash),.1);z-index:-1}   /* 74 pt de large, comme Apple Music */
+body.am-col .tab::before{display:none}
 .srch{width:62px;height:62px;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--ivory)}
 .srch.on{color:var(--gold)}
 /* 26/11 : barre façon Apple Music (sans verre liquide) : en descendant elle se replie (onglet en rond · mini-lecteur · loupe),
    en remontant elle se rouvre. Ordre des onglets : Accueil à gauche, Périodes au centre de l'écran. */
-#dock{--pl:max(14px,env(safe-area-inset-left,0px));--pr:max(14px,env(safe-area-inset-right,0px));--pb:max(8px,calc(env(safe-area-inset-bottom,0px) - 6px));
-  --ease:cubic-bezier(.25,1,.3,1);--dur:.34s;display:block;height:calc(var(--pb) + 128px);padding:0}
+#dock{--pl:max(21px,env(safe-area-inset-left,0px));--pr:max(21px,env(safe-area-inset-right,0px));--pb:max(8px,calc(env(safe-area-inset-bottom,0px) - 13px));
+  --ease:cubic-bezier(.25,1,.3,1);--dur:.34s;display:block;height:calc(var(--pb) + 118.67px);padding:0}
 #dock .tabrow{display:contents}
 #mini,.tabcap,.am-lp{position:absolute;margin:0;
   transition:left var(--dur) var(--ease),right var(--dur) var(--ease),bottom var(--dur) var(--ease),width var(--dur) var(--ease),height var(--dur) var(--ease),border-radius var(--dur) var(--ease),padding var(--dur) var(--ease),opacity .25s}
-#mini{left:var(--pl);right:var(--pr);bottom:calc(var(--pb) + 70px)}
+#mini{left:var(--pl);right:var(--pr);bottom:calc(var(--pb) + 70.67px)}
 .tabcap{left:var(--pl);bottom:var(--pb);width:calc(100% - var(--pl) - var(--pr));overflow:hidden}
 .tab{position:relative;transition:background .25s,color .25s,opacity .2s;-webkit-tap-highlight-color:transparent}
 .am-lp{right:var(--pr);bottom:var(--pb);width:52px;height:52px;border-radius:26px;display:grid;place-items:center;color:var(--ivory);opacity:0;pointer-events:none}
@@ -773,7 +778,7 @@ body.dk-big .p-queue,body.dk-big .p-find{padding-top:40px}
 .ech.now .t1{font-weight:700;font-size:16.5px}.ech.now .t2{color:var(--gold)}
 .ech .meta{flex:1;min-width:0;border-bottom:1px solid rgba(var(--wash),.07);padding:10px 0}
 /* Loupe dans un rond à part (Apple Music, iOS 26), choix du 18/12 */
-body:not(.am-col) .tabcap{width:calc(100% - var(--pl) - var(--pr) - 72px);grid-template-columns:repeat(4,1fr)}
+body:not(.am-col) .tabcap{width:calc(100% - var(--pl) - var(--pr) - 70px);grid-template-columns:repeat(4,1fr)}
 body:not(.am-col) #tab-search{display:none}
 body:not(.am-col) .am-lp{opacity:1;pointer-events:auto;width:62px;height:62px;border-radius:31px}
 body.am-sea .am-lp{color:var(--gold)}
@@ -1723,7 +1728,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '21.12.2026 · 5794451982'; // remplacé par tools/build.sh
+const APP_VERSION = '21.12.2026 · 5b34a85c80'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -3312,8 +3317,8 @@ function updateUI() {
   pl.style.setProperty('--trs', (TRSIZES[c.trSize] || 17) + 'px');
   $('#cPlay').innerHTML = ic(S.playing ? 'pause' : 'play', 50);
   $('#cPlay').setAttribute('aria-label', S.playing ? 'Pause' : 'Lecture');
-  $('#mPlay').innerHTML = ic(S.playing ? 'pause' : 'play', 26);
-  $('#mNext').innerHTML = ic('next', 24);
+  $('#mPlay').innerHTML = ic(S.playing ? 'pause' : 'play', 24);
+  $('#mNext').innerHTML = ic('next', 27);
   $('#cPrev').innerHTML = ic('prev', 38);
   $('#cNext').innerHTML = ic('next', 38);
   $('#bLyr').innerHTML = ic('lyrics', 24); $('#bLyr').classList.toggle('on', S.pview === 'lyrics');
@@ -4125,16 +4130,16 @@ $('#dtop').addEventListener('click', e => {   // clic sur la barre de progressio
 DESK.addEventListener('change', () => { syncDesk(); render(true); updateUI(); if (S.full) renderPBody(); });
 
 /* ---------- Démarrage ---------- */
-$('#tab-home').innerHTML = ic('home') + 'Accueil';
-$('#tab-periods').innerHTML = ic('periods') + 'Périodes';
-$('#tab-etudes').innerHTML = ic('etudes') + 'Études';
-$('#tab-library').innerHTML = ic('library') + 'Bibliothèque';
+$('#tab-home').innerHTML = ic('home', 28) + 'Accueil';   // 21/12 : icônes ~24 pt comme Apple Music
+$('#tab-periods').innerHTML = ic('periods', 28) + 'Périodes';
+$('#tab-etudes').innerHTML = ic('etudes', 28) + 'Études';
+$('#tab-library').innerHTML = ic('library', 28) + 'Bibliothèque';
 $('#tab-search').innerHTML = ic('search') + 'Recherche';   // 22/11 : dans la barre, plus de bouton rond à part
 
 /* 26/11 : la barre se replie quand on descend, se rouvre quand on remonte (façon Apple Music) */
 let AM_COL = false;
 const amLp = document.createElement('button');
-amLp.className = 'am-lp glass'; amLp.dataset.act = 'tab'; amLp.dataset.tab = 'search'; amLp.setAttribute('aria-label', 'Recherche'); amLp.innerHTML = ic('search', 22);
+amLp.className = 'am-lp glass'; amLp.dataset.act = 'tab'; amLp.dataset.tab = 'search'; amLp.setAttribute('aria-label', 'Recherche'); amLp.innerHTML = ic('search', 32);
 $('#dock').append(amLp);
 function amCollapse(on) { if (on === AM_COL) return; AM_COL = on; document.body.classList.toggle('am-col', on); }
 function amSync() {   // l'onglet montré dans le rond quand la barre est repliée
