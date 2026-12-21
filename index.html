@@ -213,6 +213,13 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 /* 16/12 (choix du user, essai E4) : plus de grand titre (le nom est sur l'étiquette) ; la couleur de la rubrique part de son étiquette ;
    en descendant, la barre de pastilles garde la couleur de la rubrique */
 #screen{position:relative}
+/* 21/12 : ouverture et retour des pages façon Apple Music (zoom d'iOS, glisser pour revenir), voir nvOuvrir */
+.nv-lay{position:fixed;inset:0;overflow:hidden;pointer-events:none;background:var(--night)}
+.nv-lay.sous{z-index:20}
+.nv-lay.sur{z-index:25;will-change:transform;box-shadow:0 0 40px rgba(0,0,0,.35)}
+.nv-dim{position:fixed;inset:0;z-index:21;background:#000;pointer-events:none}
+#screen.nv-on{z-index:22;background:var(--night);min-height:100vh;will-change:transform}
+.nv-card{position:fixed!important;z-index:23;margin:0!important;pointer-events:none;transform-origin:0 0;box-sizing:border-box}
 h1.uh1{height:0;margin:0;overflow:hidden}
 h1.uh1 + .ubande:not(.st){margin-top:14px}
 .ubande:not(.st){background:transparent;box-shadow:none}
@@ -1716,7 +1723,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '21.12.2026 · f9d222c73d'; // remplacé par tools/build.sh
+const APP_VERSION = '21.12.2026 · 5794451982'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -3892,7 +3899,7 @@ document.addEventListener('click', e => {
       if (dbl && S.univ !== 'chants') { S.univ = 'chants'; store.set('univ', S.univ); }
       S.route = { tab: el.dataset.tab, stack: [] }; render(); break;
     }
-    case 'open': S.route.stack.push({ type: el.dataset.type, id: el.dataset.id }); render(); break;
+    case 'open': nvOuvrir({ type: el.dataset.type, id: el.dataset.id }, el); break;
     case 'ver': {   // 5 touches de suite : cet iPhone est celui du propriétaire (ses écoutes sont comptées à part)
       const n = Date.now(); S.verTaps = (n - (S.verAt || 0) < 1500 ? (S.verTaps || 0) : 0) + 1; S.verAt = n;
       if (S.verTaps >= 5) { S.verTaps = 0; S.cfg.moi = !S.cfg.moi; if (S.cfg.moi) S.cfg.aide = false; store.set('cfg', S.cfg); toast(S.cfg.moi ? 'Mode propriétaire : import et modification ouverts' : 'Mode propriétaire désactivé'); render(true); if (Object.values(TR).some(t => t.prive)) setTimeout(() => location.reload(), 1200); }   // chants privés : affichés ou cachés au rechargement
@@ -3901,7 +3908,7 @@ document.addEventListener('click', e => {
       const n = Date.now(); S.aideTaps = (n - (S.aideAt || 0) < 1500 ? (S.aideTaps || 0) : 0) + 1; S.aideAt = n;
       if (S.aideTaps >= 5) { S.aideTaps = 0; S.cfg.aide = !S.cfg.aide; if (S.cfg.aide) S.cfg.moi = false; store.set('cfg', S.cfg); toast(S.cfg.aide ? 'Mode aide : import et modification ouverts' : 'Mode aide désactivé'); render(true); }
       break; }
-    case 'back': S.route.stack.pop(); S.plEdit = null; render(); break;
+    case 'back': nvRetour(); break;
     case 'goto': if (desk()) { if (S.big) { S.big = false; syncDesk(); renderPBody(); updateUI(); } } else closePlayer(); if (el.dataset.type !== 'settings') S.route = { tab: 'periods', stack: [] }; S.route.stack.push({ type: el.dataset.type, id: el.dataset.id }); render(); break;
     case 'play': playList(el.dataset.list, +el.dataset.i || 0, false); if (el.dataset.t) seekWhenReady(+el.dataset.t); break;
     case 'lfind': S.pview = S.pview === 'find' ? 'lyrics' : 'find'; renderPlayer(); pokeControls(); break;
@@ -4243,11 +4250,184 @@ document.addEventListener('click', e => {
   if (t && S.route.stack.length) { e.stopPropagation(); e.preventDefault(); S.route.stack = []; render(); scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const go = e.target.closest('[data-act="goto"]');
   if (go && go.dataset.type && go.dataset.type !== 'settings' && !desk()) { e.stopPropagation(); e.preventDefault(); closeSheet(); if (S.full) closePlayer();
-    S.route.stack.push({ type: go.dataset.type, id: go.dataset.id }); render(); }
+    nvOuvrir({ type: go.dataset.type, id: go.dataset.id }, go.closest('#screen') ? go : null); }
 }, true);
 let navBord = null;
-addEventListener('pointerdown', e => { navBord = e.clientX < 24 && S.route.stack.length && !S.full && $('#sheet').hidden ? { x: e.clientX, y: e.clientY } : null; });
+addEventListener('pointerdown', e => { navBord = e.pointerType !== 'touch' && e.clientX < 24 && S.route.stack.length && !S.full && $('#sheet').hidden ? { x: e.clientX, y: e.clientY } : null; });
 addEventListener('pointerup', e => { if (navBord && e.clientX - navBord.x > 70 && Math.abs(e.clientY - navBord.y) < 60) { S.route.stack.pop(); S.plEdit = null; render(); } navBord = null; });
+
+// 21/12 (demande du user, vidéos d'Apple Music) : ouverture des pages façon iOS. Depuis une vignette (rubrique, chantre, période…),
+// la page grandit à partir de la vignette (« zoom ») ; depuis une ligne ou un bouton, elle glisse de la droite. Retour : la page
+// rentre dans sa vignette (ou glisse à droite). Glisser le doigt vers la droite (n'importe où) ou vers le bas (en haut de page,
+// pages ouvertes en zoom) : la page rétrécit en carte qui suit le doigt ; lâchée, elle va se ranger dans sa vignette.
+const NVMODE = new Map();   // page (JSON de l'entrée de la pile) → 'z' (zoom) ou 'g' (glisse)
+const NV = { fins: [] };
+const nvRessort = (k, c) => { const m = 1, dt = 1 / 240; let x = 1, v = 0, t = 0; const pts = [];
+  while (t < 2 && !(t > .15 && Math.abs(x) < 1e-3 && Math.abs(v) < 1e-2)) { const a = (-k * x - c * v) / m; v += a * dt; x += v * dt; t += dt; pts.push([t, 1 - x]); }
+  const dur = t, n = 40, out = []; for (let i = 1; i <= n; i++) { const tt = dur * i / n, p = pts.find(q => q[0] >= tt) || pts[pts.length - 1]; out.push(p[1].toFixed(4) + ' ' + (i / n * 100).toFixed(1) + '%'); }
+  return { dur: Math.round(dur * 1000), ease: CSS.supports('transition-timing-function', 'linear(0, 1)') ? `linear(0 0%, ${out.join(', ')})` : 'cubic-bezier(.22,1,.36,1)' }; };
+const NV_ZOOM = nvRessort(170, 23), NV_GLISSE = nvRessort(200, 28.3);   // zoom : petit rebond ; glisse : sans rebond (iOS)
+const nvSans = () => desk() || reduced;
+function nvFin() { const f = NV.fins.splice(0); f.forEach(g => g()); }
+function nvGarder(A, fin) { const g = () => { const i = NV.fins.indexOf(g); if (i >= 0) NV.fins.splice(i, 1); fin(); }; NV.fins.push(g); A[0].finished.then(g, () => {}); }
+function nvCouche(cls) {   // copie figée de l'écran, à la même position de défilement
+  const lay = document.createElement('div'); lay.className = 'nv-lay ' + cls;
+  const c = $('#screen').cloneNode(true); c.classList.remove('nv-on'); c.style.cssText = '';
+  c.querySelectorAll('[id]').forEach(n => n.removeAttribute('id'));
+  c.querySelectorAll('video,audio,iframe').forEach(n => n.remove());
+  lay.appendChild(c); document.body.appendChild(lay); lay.scrollTop = scrollY;
+  return lay;
+}
+function nvVoile(o) { const d = document.createElement('div'); d.className = 'nv-dim'; d.style.opacity = o; document.body.appendChild(d); return d; }
+function nvRayon(el, r) { const b = getComputedStyle(el).borderTopLeftRadius; return b.endsWith('%') ? Math.min(r.width, r.height) * parseFloat(b) / 100 : (parseFloat(b) || 12); }
+function nvVisuel(el) {   // la vignette à faire grandir : l'image du bouton s'il en a une, sinon le bouton s'il est assez grand
+  if (!el || !el.isConnected) return null;
+  const H = innerHeight, ok = e => { const r = e.getBoundingClientRect(); return r.width >= 56 && r.height >= 56 && r.width < r.height * 3 && r.bottom > 0 && r.top < H; };   // une ligne de liste glisse, comme dans Apple Music
+  const v = el.querySelector('.av, .art'); if (v && ok(v)) return v;
+  return ok(el) ? el : null;
+}
+function nvCible(it) {   // la vignette de cette page dans l'écran revenu
+  const H = innerHeight;
+  const b = $$('#screen [data-act="open"], #screen [data-act="goto"]').find(e => e.dataset.type === it.type && e.dataset.id === it.id && (() => { const r = e.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < H; })());
+  return b ? nvVisuel(b) : null;
+}
+const nvClip = (sr, top, h, rad) => `inset(${top}px ${Math.max(0, sr.width - (innerWidth - sr.left))}px ${Math.max(0, sr.height - top - h)}px ${-sr.left}px round ${rad}px)`;
+
+function nvOuvrir(it, src) {
+  nvFin();
+  const key = JSON.stringify(it);
+  if (nvSans()) { S.route.stack.push(it); render(); return; }
+  const W = innerWidth, vis = nvVisuel(src), r = vis && vis.getBoundingClientRect();
+  if (vis) vis.dataset.nvSrc = '1';
+  const sous = nvCouche('sous'); if (vis) { delete vis.dataset.nvSrc; const s2 = sous.querySelector('[data-nv-src]'); if (s2) s2.style.visibility = 'hidden'; }
+  const carte = vis ? vis.cloneNode(true) : null, rad = vis ? nvRayon(vis, r) : 0;
+  NVMODE.set(key, vis ? 'z' : 'g');
+  S.route.stack.push(it); render();
+  const sc = $('#screen'); sc.classList.add('nv-on');
+  const dim = nvVoile(0), A = [];
+  if (vis) {
+    const sr = sc.getBoundingClientRect(), s = r.width / W, H = innerHeight;
+    const tx = r.left - sr.left * (1 - s), ty = r.top - sr.top * (1 - s);
+    sc.style.transformOrigin = '0 0';
+    A.push(sc.animate([{ transform: `translate(${tx}px,${ty}px) scale(${s})`, clipPath: nvClip(sr, -sr.top, r.height / s, rad / s) },
+      { transform: 'none', clipPath: nvClip(sr, -sr.top, H, 0) }], { duration: NV_ZOOM.dur, easing: NV_ZOOM.ease }));
+    carte.classList.add('nv-card'); carte.removeAttribute('id'); carte.removeAttribute('data-act');
+    Object.assign(carte.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+    document.body.appendChild(carte);
+    A.push(carte.animate([{ transform: 'none' }, { transform: `translate(${-r.left}px,${-r.top}px) scale(${1 / s})` }], { duration: NV_ZOOM.dur, easing: NV_ZOOM.ease, fill: 'forwards' }));
+    A.push(carte.animate([{ opacity: 1 }, { opacity: 0 }], { duration: NV_ZOOM.dur * .32, easing: 'ease-in', fill: 'forwards' }));
+    A.push(dim.animate([{ opacity: 0 }, { opacity: .3 }], { duration: 300, fill: 'forwards' }));
+  } else {
+    A.push(sc.animate([{ transform: `translateX(${W}px)` }, { transform: 'none' }], { duration: NV_GLISSE.dur, easing: NV_GLISSE.ease }));
+    A.push(sous.animate([{ transform: 'none' }, { transform: `translateX(${-W * .3}px)` }], { duration: NV_GLISSE.dur, easing: NV_GLISSE.ease, fill: 'forwards' }));
+    A.push(dim.animate([{ opacity: 0 }, { opacity: .25 }], { duration: NV_GLISSE.dur, fill: 'forwards' }));
+  }
+  let fait = false;
+  const fin = () => { if (fait) return; fait = true; A.forEach(a => a.cancel()); sous.remove(); dim.remove(); if (carte) carte.remove(); sc.classList.remove('nv-on'); sc.style.transformOrigin = ''; };
+  nvGarder(A, fin);
+}
+
+// Retour. d (facultatif) : la page déjà détachée par le doigt ({ lay, dim, mode, it, cible, t }) ; sinon on la détache ici
+function nvDetacher() {
+  const it = S.route.stack[S.route.stack.length - 1]; if (!it) return null;
+  const mode = NVMODE.get(JSON.stringify(it)) || 'g';
+  const lay = nvCouche('sur'); lay.style.transformOrigin = '0 0';
+  S.route.stack.pop(); S.plEdit = null; render();
+  const cible = mode === 'z' ? nvCible(it) : null; if (cible) cible.style.visibility = 'hidden';
+  const sc = $('#screen'); sc.classList.add('nv-on');
+  const dim = nvVoile(mode === 'z' ? .3 : .25); dim.style.zIndex = 23;
+  return { lay, dim, mode, it, cible, sc, t: { x: 0, y: 0, s: 1, R: 0 } };
+}
+function nvNettoyer(d) { d.lay.remove(); d.dim.remove(); if (d.cible) d.cible.style.visibility = ''; d.sc.classList.remove('nv-on'); d.sc.style.transform = ''; }
+function nvRetour(d) {
+  nvFin();
+  if (!d && nvSans()) { S.route.stack.pop(); S.plEdit = null; render(); return; }
+  d = d || nvDetacher(); if (!d) return;
+  const W = innerWidth, H = innerHeight, { lay, dim, sc, t } = d, A = [];
+  const de = `translate(${t.x}px,${t.y}px) scale(${t.s})`, clipDe = `inset(0px 0px 0px 0px round ${t.R / t.s}px)`;
+  if (d.mode === 'z' && d.cible) {
+    const r = d.cible.getBoundingClientRect(), s = r.width / W, rad = nvRayon(d.cible, r);
+    A.push(lay.animate([{ transform: de, clipPath: clipDe }, { transform: `translate(${r.left}px,${r.top}px) scale(${s})`, clipPath: `inset(0px 0px ${Math.max(0, H - r.height / s)}px 0px round ${rad / s}px)` }],
+      { duration: NV_ZOOM.dur, easing: NV_ZOOM.ease, fill: 'forwards' }));
+    A.push(lay.animate([{ opacity: 1 }, { opacity: 0 }], { duration: NV_ZOOM.dur * .3, delay: NV_ZOOM.dur * .38, fill: 'forwards' }));
+    A.push(dim.animate([{ opacity: dim.style.opacity }, { opacity: 0 }], { duration: NV_ZOOM.dur * .6, fill: 'forwards' }));
+    setTimeout(() => { if (d.cible) d.cible.style.visibility = ''; }, NV_ZOOM.dur * .4);
+  } else if (d.mode === 'z') {   // vignette hors de l'écran : la carte s'efface sur place
+    A.push(lay.animate([{ transform: de, clipPath: clipDe, opacity: 1 }, { transform: `translate(${t.x + W * (1 - t.s * .8) / 2}px,${t.y + H * (1 - t.s * .8) / 2}px) scale(${t.s * .8})`, clipPath: `inset(0px round ${40 / t.s}px)`, opacity: 0 }],
+      { duration: 320, easing: 'cubic-bezier(.3,0,.2,1)', fill: 'forwards' }));
+    A.push(dim.animate([{ opacity: dim.style.opacity }, { opacity: 0 }], { duration: 320, fill: 'forwards' }));
+  } else {
+    const p = Math.min(1, t.x / W), D = NV_GLISSE.dur;
+    A.push(lay.animate([{ transform: `translateX(${t.x}px)` }, { transform: `translateX(${W}px)` }], { duration: D, easing: NV_GLISSE.ease, fill: 'forwards' }));
+    A.push(sc.animate([{ transform: `translateX(${-W * .3 * (1 - p)}px)` }, { transform: 'none' }], { duration: D, easing: NV_GLISSE.ease }));
+    A.push(dim.animate([{ opacity: dim.style.opacity }, { opacity: 0 }], { duration: D, fill: 'forwards' }));
+  }
+  let fait = false;
+  const fin = () => { if (fait) return; fait = true; A.forEach(a => a.cancel()); nvNettoyer(d); };
+  nvGarder(A, fin);
+}
+function nvAnnuler(d) {   // doigt revenu : la page reprend toute la place
+  const W = innerWidth, { lay, dim, sc, t } = d;
+  S.route.stack.push(d.it); render();   // la vraie page revient sous sa copie (défilement gardé)
+  if (d.cible) d.cible.style.visibility = '';
+  const A = [];
+  if (d.mode === 'z') A.push(lay.animate([{ transform: `translate(${t.x}px,${t.y}px) scale(${t.s})`, clipPath: `inset(0px round ${t.R / t.s}px)` }, { transform: 'none', clipPath: 'inset(0px round 0px)' }], { duration: NV_ZOOM.dur, easing: NV_ZOOM.ease, fill: 'forwards' }));
+  else A.push(lay.animate([{ transform: `translateX(${t.x}px)` }, { transform: 'none' }], { duration: NV_GLISSE.dur, easing: NV_GLISSE.ease, fill: 'forwards' }));
+  A.push(dim.animate([{ opacity: dim.style.opacity }, { opacity: 0 }], { duration: 250, fill: 'forwards' }));
+  sc.style.transform = '';
+  let fait = false;
+  const fin = () => { if (fait) return; fait = true; A.forEach(a => a.cancel()); d.cible = null; nvNettoyer(d); };
+  nvGarder(A, fin);
+}
+
+// Le doigt : vers la droite n'importe où (sauf dans ce qui défile de côté), ou vers le bas en haut d'une page ouverte en zoom
+let nvT = null;
+addEventListener('touchstart', e => {
+  nvT = null;
+  if (e.touches.length !== 1 || !S.route.stack.length || S.full || !$('#sheet').hidden || nvSans() || NV.fins.length) return;
+  const el = e.target; if (!el.closest || !el.closest('#screen') || el.closest('input, textarea, select, [data-reorder], .nv-non')) return;
+  for (let n = el; n && n.id !== 'screen'; n = n.parentElement) if (n.scrollWidth > n.clientWidth + 2 && /auto|scroll/.test(getComputedStyle(n).overflowX)) return;   // ce qui défile de côté garde son geste
+  const t = e.touches[0]; nvT = { x0: t.clientX, y0: t.clientY, px: t.clientX, py: t.clientY, pt: e.timeStamp, vx: 0, vy: 0, d: null, el };
+  // la page touchée est remplacée pendant le geste : la suite du doigt arrive à l'élément d'origine, détaché ; on l'écoute là
+  el.addEventListener('touchmove', nvBouge, { passive: false }); el.addEventListener('touchend', nvLacher); el.addEventListener('touchcancel', nvLacher);
+}, { passive: true });
+function nvBouge(e) {
+  if (!nvT || nvT.el !== e.currentTarget) return;
+  const t = e.touches[0], dx = t.clientX - nvT.x0, dy = t.clientY - nvT.y0;
+  if (!nvT.d) {
+    const mode = NVMODE.get(JSON.stringify(S.route.stack[S.route.stack.length - 1])) || 'g';
+    const droite = dx > 0 && dx > Math.abs(dy) * 1.2, bas = mode === 'z' && scrollY <= 0 && dy > 0 && dy > Math.abs(dx) * 1.2;
+    if (!droite && !bas) { if (Math.hypot(dx, dy) > 6) nvT = null; return; }
+    if (e.cancelable) e.preventDefault();
+    if (Math.hypot(dx, dy) < 10) return;
+    nvT.d = nvDetacher(); if (!nvT.d) { nvT = null; return; }
+    nvT.x0 = t.clientX; nvT.y0 = t.clientY; nvT.ox = dx; nvT.oy = dy;
+  }
+  if (e.cancelable) e.preventDefault();
+  const dt = Math.max(1, e.timeStamp - nvT.pt); nvT.vx = (t.clientX - nvT.px) / dt; nvT.vy = (t.clientY - nvT.py) / dt; nvT.px = t.clientX; nvT.py = t.clientY; nvT.pt = e.timeStamp;
+  const d = nvT.d, W = innerWidth, X = t.clientX - nvT.x0 + nvT.ox, Y = t.clientY - nvT.y0 + nvT.oy;
+  if (d.mode === 'z') {
+    const dist = Math.hypot(X, Y), s = Math.max(.42, 1 - dist / (W * 1.05)), R = 44;
+    const ax = nvT.x0 - nvT.ox, ay = nvT.y0 - nvT.oy;   // le point touché reste sous le doigt
+    d.t = { x: ax + X - ax * s, y: ay + Y - ay * s, s, R };
+    d.lay.style.transform = `translate(${d.t.x}px,${d.t.y}px) scale(${s})`; d.lay.style.clipPath = `inset(0px round ${R / s}px)`;
+    d.dim.style.opacity = (.3 * Math.max(0, 1 - dist / W)).toFixed(3);
+  } else {
+    const x = Math.max(0, X), p = Math.min(1, x / W);
+    d.t = { x, y: 0, s: 1, R: 0 };
+    d.lay.style.transform = `translateX(${x}px)`; d.sc.style.transform = `translateX(${-W * .3 * (1 - p)}px)`;
+    d.dim.style.opacity = (.25 * (1 - p)).toFixed(3);
+  }
+}
+function nvLacher(e) {
+  const el = e && e.currentTarget; if (el && el.removeEventListener) { el.removeEventListener('touchmove', nvBouge); el.removeEventListener('touchend', nvLacher); el.removeEventListener('touchcancel', nvLacher); }
+  const g = nvT; nvT = null; if (!g || !g.d) return;
+  const d = g.d, W = innerWidth, { x, y, s } = d.t;
+  const va = performance.now() - g.pt > 120 ? 0 : 1;   // doigt arrêté avant de lâcher : pas d'élan
+  const part = d.mode === 'z' ? (W * (1 - s) > 40 || (g.vx * va > .35) || (g.vy * va > .35)) && !(g.vx * va < -.3)
+    : x > W * .35 || g.vx * va > .35;
+  if (part) nvRetour(d); else nvAnnuler(d);
+}
 
 // Paroles façon Apple Music : chaque ligne glisse avec un ressort (comme leur défilement), en vague (50 ms de décalage par ligne),
 // lignes voisines floues et un peu plus petites, élan au lâcher avec le freinage d'iOS, bord élastique
