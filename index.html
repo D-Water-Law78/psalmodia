@@ -151,6 +151,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .card{flex:none;width:140px;display:flex;flex-direction:column;gap:6px;scroll-snap-align:start;min-width:0}
 .card .c1{font-size:14px;font-weight:550}
 .card .c2{font-size:12.5px;color:var(--muted)}
+.card .rch2{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;white-space:normal;line-height:1.25;text-align:left}   /* 21/12 : nom du chantre sur 2 lignes dans Reprendre */
 /* Page « Chantres » : tous les chantres d'un coup, en grille (au lieu du défilement de l'accueil) */
 .chtri{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 14px}.chtri button{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:99px;background:var(--raised);color:var(--ivory);font-size:13.5px;font-weight:600}.chtri button.on{background:var(--gold);color:var(--on-gold)}
 .chfav{margin:10px auto 0;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;background:var(--raised);color:var(--ivory);font-size:13.5px;font-weight:600}.chfav.on{color:var(--gold)}
@@ -1148,7 +1149,7 @@ const TRACKS = [
   {id:'amdah-fiki-youhanna-nassif',dur:1019,ti:"Je te louerai, ô Élue",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'youhannanassif',yt:'sc:tasbeha/amda7-fiki-ya-mokhtara'},
   {id:'theotokia-jeudi',dur:1019,ti:"Théotokie du jeudi",cop:'Ϯⲑⲉⲟ̀ⲧⲟⲕⲓⲁ̀ ⲙ̀Ⲡ̀ⲓⲧ̀ⲓⲟⲩ',note:"En arabe",p:'kiahk',of:'tasbeha',ch:'raphael',yt:'aEmIjwxhskg'},
   {id:'marahimak-ya-ilahi',dur:399,ti:"Tes compassions, mon Dieu",cop:'Ⲛⲉⲕⲛⲁⲓ ⲱ̀ Ⲡⲁⲛⲟⲩϯ',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antoniosayad',yt:'YPA72w29Pq0'},
-  {id:'madih-al-sougoud',dur:429,ti:"Cantique de la Sainte Trinité",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antonios',yt:'PODUiMJvoWY'},
+  {id:'madih-al-sougoud',dur:429,ti:"Cantique de la Sainte Trinité",cop:'',note:"En arabe",p:'kiahk',of:'tasbeha',ch:'antonios',yt:'PODUiMJvoWY'},
   {id:'afeen-pi-archi-erefs',dur:538,ti:"Ils comparèrent le Grand-prêtre",cop:'Ⲁⲩⲉⲛ ⲡⲓⲁⲣⲭⲏⲉ̀ⲣⲉⲩⲥ',note:"Théotokie du dimanche",p:'annuel',of:'tasbeha',ch:'raphael',yt:'YAo36h0lJnU'},
   {id:'pek-laos-gar',dur:681,ti:"Ton peuple et Ton Église",cop:'Ⲡⲉⲕⲗⲁⲟⲥ ⲅⲁⲣ',p:'annuel',of:'liturgie',ch:'philopater',yt:'XcZB2zWNxBE'},
   {id:'fraction-careme',dur:324,ti:"Fraction du Grand Carême",cop:'',note:"En arabe",p:'careme',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'6o1Kcw_uqW4'},
@@ -1227,7 +1228,7 @@ const TRACKS = [
   {id:'epiclese-antonios',dur:145,ti:"Épiclèse",cop:'Ⲟⲩⲟϩ ⲡⲁⲓⲱⲓⲕ ⲙⲉⲛ',note:"Liturgie de saint Basile · arabe puis copte",p:'annuel',of:'liturgie',col:'messe',m:'epiclese',ch:'antonios',yt:'sc:maryazer3/epiclesis-h-e-anba-antonious'},
   {id:'tino-oun-mettias',dur:655,ti:"Maintenant, ô Dieu, le Père Tout-Puissant",cop:'Ϯⲛⲟⲩ ⲟⲩⲛ Ⲫ̀ϯ ⲫ̀ⲓⲱⲧ',note:"Liturgie de saint Cyrille, en copte",p:'annuel',of:'liturgie',col:'messe',m:'epiclese',ch:'mettias',yt:'sc:sotem-efnoti/tino-oon-efnoti-therefore-now-o-god-st-cyril-liturgy-abouna-mettias-nasr'},
   {id:'zaka-emad-asadha-commemoration',dur:956,ti:"Oraison des fruits et commémoration des saints",cop:'Ⲁⲛⲓⲧⲟⲩ ⲉ̀ⲡ̀ϣⲱⲓ',note:"Liturgie de saint Basile · copte et arabe",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'zakaemad',yt:'sc:michael-fahmy-asaad/sgtf1qj0qeqn'},
-  {id:'naam-nasaloka-antonios-2',dur:136,ti:"Oui, nous T’implorons, ô Christ",cop:'',note:"Liturgie de saint Grégoire, en arabe · autre enregistrement",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'antonios',yt:'sc:maryazer3/na3am-nasalak-yes-we-ask-h-e'},
+  {id:'naam-nasaloka-antonios-2',dur:136,ti:"Oui, nous T’implorons, ô Christ",cop:'',note:"Liturgie de saint Grégoire, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'antonios',yt:'sc:maryazer3/na3am-nasalak-yes-we-ask-h-e'},
   {id:'introduction-fraction-antonios',dur:93,ti:"Introduction à la fraction",cop:'Ⲡⲓⲥⲱⲙⲁ ⲉⲑⲟⲩⲁⲃ',note:"En copte",p:'annuel',of:'liturgie',col:'messe',m:'intro',ch:'antonios',yt:'sc:maryazer3/h-e-metropolitan-antonious-of'},
   {id:'fraction-abakir',dur:571,ti:"Ô Maître, Seigneur notre Dieu",cop:'Ⲫ̀ⲛⲏⲃ Ⲡ̀Ϭⲟⲓⲥ ⲡⲉⲛⲛⲟⲩϯ',note:"Fraction de saint Basile · copte et arabe",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'abakir',yt:'sc:john-mankarious/fraction-anba-abakir'},
   {id:'fraction-fils-polikarpos',dur:834,ti:"Ô Fils unique, Dieu le Verbe, qui nous a aimés",cop:'',note:"Fraction pour le Fils, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'polikarpos',yt:'sc:girgisg/abouna-polikarpos-el-syrian-coptic-fraction-to-the-son'},
@@ -1294,7 +1295,7 @@ const TRACKS = [
   {id:'psali-adam-nayrouz-philopater',dur:517,ti:"Je me prosterne vers Toi",cop:'Ϯⲛⲁⲟⲩⲱϣⲧ ⲙ̀ⲙⲟⲕ',note:"Psalie Adam du Nayrouz",p:'nayrouz',of:'tasbeha',ch:'philopater',yt:'sc:sotem-efnoti/7z7hhptfhvmd'},
   {id:'amdah-fiki-antonios',dur:857,ti:"Je te louerai, ô Élue",cop:'',note:"Madih en arabe",p:'kiahk',of:'tasbeha',ch:'antonios',yt:'sc:sotem-efnoti/rmfkxrbbsq0h'},
   {id:'fraction-apotres-antonios',dur:476,ti:"Ô Dieu, Père céleste, Tout-Puissant",cop:'',note:"Fraction des Apôtres, en arabe",p:'apotres',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'sc:sotem-efnoti/apostles-fast-fraction-i-h-e'},
-  {id:'fraction-apotres-antonios-2',dur:331,ti:"Ô Dieu, Père céleste, Tout-Puissant",cop:'',note:"Fraction des Apôtres, en arabe · autre enregistrement",p:'apotres',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'Yk_1of41sg4'},
+  {id:'fraction-apotres-antonios-2',dur:331,ti:"Ô Dieu, Père céleste, Tout-Puissant",cop:'',note:"Fraction des Apôtres, en arabe",p:'apotres',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'Yk_1of41sg4'},
   {id:'fraction-vierge-antonios',dur:330,ti:"Ô Dieu, Père de notre Seigneur",cop:'',note:"Fraction du jeûne et des fêtes de la Vierge, en arabe",p:'assomption',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'qj-kP8kVUkw'},
   {id:'fraction-nativite-antonios',dur:921,ti:"Ô Dieu qui pourvoit tout à chacun",cop:'',note:"Introduction et fraction de la Nativité et des fêtes du Seigneur, en arabe",p:'annuel',p2:'nativite',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'8G51k4JPXA0'},
   {id:'fraction-jerusalem-antonios',dur:347,ti:"Toi qui as pleuré sur Jérusalem",cop:'',note:"Fraction, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'0cq0ZF0k38s'},
@@ -1562,14 +1563,14 @@ const TRACKS = [
   {id:'evol-hiten-zosima',dur:440,ti:"Par Marie, fille de Joachim",cop:'Ⲉ̀ⲃⲟⲗϩⲓⲧⲉⲛ Ⲙⲁⲣⲓⲁ̀',note:"Fin de la théotokie du dimanche, air long · avec les diacres de Saint-Athanase",p:'annuel',of:'tasbeha',ch:'zosima',yt:'sc:sotem-efnoti/evol-hiten-melismatic-hg-anba-zosima-athansius-deacons'},
   {id:'axion-arsanios',dur:210,ti:"Cela est digne et juste",cop:'Ⲁⲝⲓⲟⲛ ⲕⲉ ⲇⲓⲕⲉⲟⲛ',note:"Liturgie de saint Basile, en copte et en arabe",p:'annuel',of:'liturgie',col:'messe',m:'anaphore',ch:'arsanios',yt:'sc:mina-hanna-349962373/axion-ke-dikeon-fr-arsenious'},
   {id:'aripmeyi-gregorien-arsanios',dur:344,ti:"Souviens-Toi, Seigneur, des autres fidèles",cop:'Ⲁⲣⲓⲫ̀ⲙⲉⲩⲓ̀ Ⲡⲟ̅ⲥ̅',note:"Liturgie de saint Grégoire, en copte et en arabe",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'arsanios',yt:'sc:sotem-efnoti/gregorian-liturgy-excerpt-i'},
-  {id:'erhamna-ya-allah-morcos-antony',dur:176.24,ti:"Ton peuple et Ton Église",cop:'Ⲡⲉⲕⲗⲁⲟⲥ ⲅⲁⲣ',note:"Liturgie de saint Grégoire, en arabe · autre enregistrement",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'morcosantony',yt:'AiSFMFuCDTY'},
+  {id:'erhamna-ya-allah-morcos-antony',dur:176.24,ti:"Ton peuple et Ton Église",cop:'Ⲡⲉⲕⲗⲁⲟⲥ ⲅⲁⲣ',note:"Liturgie de saint Grégoire, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'oraisons',ch:'morcosantony',yt:'AiSFMFuCDTY'},
   {id:'introduction-fraction-gregorienne-arsanios',dur:425,ti:"Introduction à la fraction",cop:'',note:"Liturgie de saint Grégoire, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'intro',ch:'arsanios',yt:'sc:sotem-efnoti/gregorian-introduction-to-1'},
   {id:'enta-ya-sayedi-antoniosayad',dur:582,ti:"C’est Toi, Seigneur, qui as transformé ma punition en salut",cop:'Ⲛ̀ⲑⲟⲕ ⲡⲁⲛⲏⲃ',note:"Liturgie de saint Grégoire, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'agios',ch:'antoniosayad',yt:'sc:user-634717051-223333173/you-o-my-master-fr-antonious'},
   {id:'apenchois-careme-abraham',dur:145,ti:"Notre Seigneur Jésus-Christ a jeûné pour nous",cop:'ⲀⲡⲉⲛϬⲟⲓⲥ',note:"Canon final du Carême",p:'careme',of:'liturgie',col:'messe',m:'fin',ch:'abraham',yt:'sc:copticorigins/gj-great-lent-apenchois-abouna'},
   {id:'psaume-150-resurrection-ayad',dur:410,ti:"Louez Dieu en Son sanctuaire",cop:'Ⲥ̀ⲙⲟⲩ ⲉ̀Ⲫ̀ⲛⲟⲩϯ',note:"Psaume 150 de la communion, grand air joyeux · avec le chœur",p:'resurrection',of:'liturgie',col:'messe',m:'communion',ch:'ayad',yt:'sc:mohebshehata/resurrection-psalm-150-ibrahim'},
   {id:'onemnai-ayad',dur:586,ti:"Quelle harmonieuse symphonie · Vous tous les chœurs célestes",cop:'Ⲱ̀ ⲛⲓⲙ ⲛⲁⲓ',note:"Temps de la Résurrection, en copte puis en arabe · avec le chœur",p:'resurrection',of:'liturgie',col:'messe',m:'communion',ch:'ayad',yt:'sc:bbwas/onemnai-ya-kol-el-sefouf'},
   {id:'fraction-pere-abraham',dur:258,ti:"Ô Dieu, Père de la lumière",cop:'',note:"Introduction à la fraction en français, puis fraction au Père en arabe",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'abraham',yt:'sc:d-maksimous/fraction-of-the-father-abouna'},
-  {id:'psaume-entree-vierge-temple-villejuif',dur:279.41,ti:"Les filles de Tyr l’adoreront",cop:'Ⲉⲩⲉ̀ⲟⲩⲱϣⲧ ⲙ̀ⲙⲟϥ',note:"Psaume de la liturgie du 3 Kiahk, Entrée de la Vierge au Temple, puis répons en présence d’un père évêque · en copte, liturgie présidée par Anba Marc (12/12/2026)",p:'kiahk',of:'liturgie',col:'messe',m:'parole',ch:'villejuif',yt:'bxOHMI_pdBc'},
+  {id:'psaume-entree-vierge-temple-villejuif',dur:279.41,ti:"Psaume",cop:'Ⲉⲩⲉ̀ⲟⲩⲱϣⲧ ⲙ̀ⲙⲟϥ',note:"Psaume de la liturgie du 3 Kiahk, Entrée de la Vierge au Temple, puis répons en présence d’un père évêque · en copte, liturgie présidée par Anba Marc (12/12/2026)",p:'kiahk',of:'liturgie',col:'messe',m:'parole',ch:'villejuif',yt:'bxOHMI_pdBc'},
 {id:'fraction-kiahk-boktor',dur:478,ti:"Ô Dieu, Père de notre Seigneur, qui as révélé ce mystère par Isaïe",cop:'',note:"Fraction de Kiahk, en arabe, répons en copte",p:'kiahk',of:'liturgie',col:'messe',m:'fraction',ch:'boktor',yt:'sc:d-maksimous/fraction-de-kiahk-abouna'},
   {id:'shere-ne-maria-arabe',dur:117,ti:"Salut à toi, Marie",cop:'Ⲭⲉⲣⲉ ⲛⲉ Ⲙⲁⲣⲓⲁ̀',note:"Théotokie du dimanche, en arabe",p:'annuel',of:'tasbeha',yt:'sc:shehata88/sherenemariaarabic'},
   {id:'enta-ya-sayedi-antonios',dur:458,ti:"C’est Toi, Seigneur, qui as transformé ma punition en salut",cop:'Ⲛ̀ⲑⲟⲕ ⲡⲁⲛⲏⲃ',note:"Liturgie de saint Grégoire, en arabe",p:'annuel',of:'liturgie',col:'messe',m:'agios',ch:'antonios',yt:'sc:user-634717051-223333173/you-o-my-master-anba-antonious'},
@@ -1606,7 +1607,7 @@ const TRACKS = [
   {id:'avec-david-draveil',dur:392.9,ti:'Avec David chantez',cop:'',note:"Cantique du 2e Hos · en arabe, en français et en copte",p:'kiahk',of:'tasbeha',ch:'draveil',ch2:'anbamarc',ch3:'abraham',yt:'JfAHUHYTNXM'},
   {id:'avec-david-antonios-ayad',dur:255,ti:'Avec David chantez',cop:'',note:"Cantique du 2e Hos · en arabe, refrain en copte · chœur du Séminaire",p:'kiahk',of:'tasbeha',ch:'antoniosayad',ch2:'seminaire',yt:'p6OHuqMuyXk'},
   {id:'madih-trinite-draveil',dur:498.95,ti:"Cantique de la Sainte Trinité",cop:'',note:"Cantique · en arabe et en français",p:'kiahk',of:'tasbeha',ch:'draveil',ch2:'anbamarc',ch3:'abraham',yt:'JfAHUHYTNXM'},
-  {id:'madih-al-sougoud-discoros',dur:539.61,ti:"Cantique de la Sainte Trinité",cop:'',note:"Madih en arabe · autre enregistrement",p:'kiahk',of:'tasbeha',ch:'discoros',yt:'yPGmWp1gcp0'},
+  {id:'madih-al-sougoud-discoros',dur:539.61,ti:"Cantique de la Sainte Trinité",cop:'',note:"En arabe",p:'kiahk',of:'tasbeha',ch:'discoros',yt:'yPGmWp1gcp0'},
   {id:'madih-trois-jeunes-draveil',dur:606.64,ti:"Dieu éternel, avant les siècles",cop:'',note:"Cantique des trois jeunes saints · en arabe, en français et en copte",p:'kiahk',of:'tasbeha',ch:'draveil',ch2:'anbamarc',ch3:'abraham',yt:'JfAHUHYTNXM'},
   {id:'eparthenos-seminaire',dur:114.31,ti:"Aujourd'hui la Vierge",cop:'Ⲏ̀ ⲡⲁⲣⲑⲉⲛⲟⲥ',note:"Hymne de la Nativité, en copte · chœur du Séminaire",p:'nativite',of:'liturgie',ch:'seminaire',ch2:'ayad',yt:'sc:hoserof/hymn-e-parthenos-eklirekia'},
   {id:'atayta-ila-dhabh-kamal',dur:197.67,ti:"Comme un agneau Tu as été au sacrifice",cop:'Ⲁⲕⲓ̀ ⲉ̀ⲡ̀ϧⲟⲗϧⲉⲗ',note:"Liturgie de saint Grégoire, jusqu’au début du récit de l’institution · en arabe",p:'annuel',of:'liturgie',col:'messe',m:'institution',ch:'philopater',yt:'sc:andrew-labeeb-4/du33r8ybnobz'},
@@ -1714,7 +1715,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '18.12.2026 · 0c6a3276ad'; // remplacé par tools/build.sh
+const APP_VERSION = '21.12.2026 · c43857491a'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2157,7 +2158,7 @@ function renderHome() {
   ${dlHTML()}
   <div class="sh"><button class="shl" data-act="open" data-type="recent" data-id="all"><h2>Reprendre</h2>${ic('chev', 18)}</button><button data-act="open" data-type="recent" data-id="all">Tout voir</button></div>
   <div class="hscroll">${recentIds().map((id, i) => { const t = TR[id], c = CH[t.ch];   // 16/12 (essai 24 choisi) : période en pastille, photo du chantre dans le coin, chantre en dessous
-    return `<button class="card repc" data-act="play" data-list="recent" data-i="${i}">${(T => `<span class="rart${T.length > 1 ? ' has2' : ''}">${trArt(t, 'md')}${c && c.img && t.col !== 'etudes' ? `<img class="rmed" src="${c.img}" alt="">` : ''}<span class="rtag">${T[0] || ''}</span>${T.length > 1 ? `<span class="rtag rtb">${T.slice(1).join('')}</span>` : ''}</span>`)(perTagsL(t))}<div class="c1 ell">${titleTop(t)}</div><div class="c2 ell">${esc(chName(t)) || titleSub(t)}</div></button>`; }).join('')}</div>
+    return `<button class="card repc" data-act="play" data-list="recent" data-i="${i}">${(T => `<span class="rart${T.length > 1 ? ' has2' : ''}">${trArt(t, 'md')}${c && c.img && t.col !== 'etudes' ? `<img class="rmed" src="${c.img}" alt="">` : ''}<span class="rtag">${T[0] || ''}</span>${T.length > 1 ? `<span class="rtag rtb">${T.slice(1).join('')}</span>` : ''}</span>`)(perTagsL(t))}<div class="c1 ell">${titleTop(t)}</div><div class="c2 rch2">${esc(chName(t)) || titleSub(t)}</div></button>`; }).join('')}</div>
   <div class="sh"><button class="shl" data-act="open" data-type="chanters" data-id="all"><h2>Retrouvez :</h2>${ic('chev', 18)}</button><button data-act="open" data-type="chanters" data-id="all">Tout voir</button></div>
   <div class="hscroll">${chOrdre().map(([id, c]) => `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span></button>`).join('')}</div>
   <div class="sh"><h2>Offices et collections</h2></div>
