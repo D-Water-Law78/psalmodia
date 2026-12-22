@@ -1789,7 +1789,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · 9c05edc6a5'; // remplacé par tools/build.sh
+const APP_VERSION = '22.12.2026 · 18f3528d81'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1860,15 +1860,14 @@ function perTags(tr) {
   return '';
 }
 // 21/12 (user) : à côté de la période, une étiquette de la place dans la Louange de Minuit, du dégradé de l'étape dans le fil (tasFil).
-// 22/12 (user) : sur tous les chants de la tasbeha, plus seulement 10 cantiques de Kiahk ; pas quand le titre la dit déjà
-// (« Lobsh du 1er Hos », « Théotokie du jeudi », « Doxologies… »). Titre copte : la traduction passe sur sa propre ligne, jamais coupée par l'étiquette.
+// 22/12 (user) : sur tous les chants de la tasbeha, sans exception. Titre copte : la traduction passe sur sa propre ligne, jamais coupée par l'étiquette.
 function tasTag(id) {
   const n = TASS.length;
   for (let i = 0; i < n; i++) {
     const s = TASS[i], D = s[1] === 'psa' ? PSA : s[1] === 'the' ? THE : null;
-    const j = D ? Object.keys(D).find(k => D[k].includes(id)) : '', lab = D ? (j && s[2] + (j === 'fete' ? '' : ' du ' + JOURS.find(x => x[0] === j)[2].toLowerCase())) : s[5].includes(id) && (s[1] === 'ouv' ? 'Ouverture' : s[2]);
-    if (lab && TR[id].ti.toLowerCase().includes(lab.toLowerCase())) return '';
-    if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab.replace(/^1er /, '1ᵉʳ ').replace(/^(\d)e /, '$1ᵉ '))}</i>`; }
+    const j = D ? Object.keys(D).find(k => D[k].includes(id)) : '', lab0 = D ? (j && s[2] + (j === 'fete' ? '' : ' du ' + JOURS.find(x => x[0] === j)[2].toLowerCase())) : s[5].includes(id) && (s[1] === 'ouv' ? 'Ouverture' : s[2]);
+    const tr = TR[id], genre = !/Hos$/.test(lab0 || '') ? '' : /^Lobsh/.test(tr.ti) ? 'Lobsh du ' : /^Psalie/.test(tr.note || '') ? 'Psalie du ' : /^Cantique/.test(tr.note || '') && !/^Cantique/.test(tr.ti) ? 'Cantique du ' : '', lab = lab0 && genre + lab0;   // 22/12 (user) : « Lobsh », « Psalie » et « Cantique » écrits dans l'étiquette, rien en gris à côté
+    if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab.replace(/\b1er /, '1ᵉʳ ').replace(/\b(\d)e /, '$1ᵉ '))}</i>`; }
   }
   return '';
 }
@@ -1880,12 +1879,12 @@ function rowHTML(tr, list, i, numbered, grip) {
   const etq = (!numbered || chP) && !/^(litv|period|col):/.test(L);   // dans une période ou une collection, la pastille serait la même pour tous ; Liturgie a la sienne (litRow)
   const autres = chP ? [tr.ch, tr.ch2, tr.ch3].filter(k => CH[k] && k !== chP).map(k => CH[k].name) : [];   // page d'un chantre : seulement ceux qui chantent avec lui
   const etu = L.startsWith('etudes:') && tr.col === 'etudes', parEt = etu && ((tr.ti.match(/\s*\(([^)]+)\)$/) || [])[1] || (tr.ch !== ETUDES_PAR && CH[tr.ch] && CH[tr.ch].name));   // 18/12 (user) : liste des études : ni « Étude biblique » ni Abouna Abraham à chaque ligne ; seul un autre orateur (Anba Louka) est nommé
-  const tas = etq ? tasTag(tr.id) : '', ligneE = tas && tr.cop ? `<div class="t2 etl">${perTags(tr)}${tas}</div>` : '';
-  const cant = /^Cantique/.test(tr.note || '') && !/^Cantique/.test(tr.ti) ? 'Cantique' : '';   // « Cantique » reste écrit, sa place est dans l'étiquette
-  const sub = etu ? esc(parEt || '') : ligneE ? tra : etq ? (perTags(tr) + (tas ? tas + cant : tra)) : [tra, nom].filter(Boolean).join(' · ');
+  const tas = etq ? tasTag(tr.id) : '', dit = tas && tr.ti.includes(tas.replace(/<[^>]+>/g, '').replace('1ᵉʳ', '1er').replace('ᵉ', 'e'));   // « Théotokie du jeudi », « Lobsh du 1er Hos », « Doxologies… » : le titre devient l'étiquette, rien n'est écrit deux fois
+  const ligneE = tas && tr.cop ? `<div class="t2 etl">${perTags(tr)}${tas}</div>` : '';
+  const sub = etu ? esc(parEt || '') : ligneE ? tra : etq ? (perTags(tr) + (tas || tra)) : [tra, nom].filter(Boolean).join(' · ');
   const t3 = chP ? (autres.length ? `<div class="t3 ell">avec ${esc(autres.join(' et '))}</div>` : '') : etq && nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : '';
   return `<div class="row${cur ? ' is-cur' : ''}" data-act="play" data-list="${list}" data-i="${i}" role="button" tabindex="0">
-    ${lead}<div class="meta"><div class="t1 ell">${parEt ? esc(tr.ti.replace(/\s*\([^)]+\)$/, '')) : titleTop(tr)}${audioTag(tr)}</div>${ligneE}${etu && !sub ? '' : `<div class="t2 ell">${sub}</div>`}${t3}</div>
+    ${lead}<div class="meta"><div class="t1 ell">${parEt ? esc(tr.ti.replace(/\s*\([^)]+\)$/, '')) : titleTop(tr)}${audioTag(tr)}</div>${ligneE}${etu && !sub || ligneE && dit ? '' : `<div class="t2 ell">${sub}</div>`}${t3}</div>
     ${durHTML(tr)}
     <button class="fav${isFav(tr.id) ? ' on' : ''}" data-act="fav" data-id="${tr.id}" aria-label="${isFav(tr.id) ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${ic(isFav(tr.id) ? 'heartf' : 'heart', 18)}</button>${grip ? gripHTML : ''}
   </div>`;
