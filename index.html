@@ -1789,7 +1789,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · e4267dad6b'; // remplacé par tools/build.sh
+const APP_VERSION = '22.12.2026 · 2acd5fa532'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1861,15 +1861,12 @@ function perTags(tr) {
 }
 // 21/12 (user) : à côté de la période, une étiquette de la place dans la Louange de Minuit, du dégradé de l'étape dans le fil (tasFil).
 // 22/12 (user) : sur tous les chants de la tasbeha, sans exception. Titre copte : la traduction passe sur sa propre ligne, jamais coupée par l'étiquette.
-// 22/12 (user : « laisse comme le PPT ») : chants que le PPT appelle « Cantique » (Psalmodie_Kiahk 72, 2132, 2159, 2235 ; Ⲧⲉⲛⲟⲩⲉϩ ⲛ̀ⲥⲱⲕ 476 : « Cantique watos »)
-const TAS_CANT = new Set(['agios-kiahk-draveil', 'ya-mariam-antonios', 'amdah-fil-batoul-discoros', 'marahimak-ya-ilahi',
-  'ten-oueh-ensok', 'ten-oueh-ensok-kiahk-ayad', 'ten-oueh-ensok-kiahk-raphael', 'ten-oueh-ensok-kiahk-abraham', 'ten-oueh-ensok-draveil']);
 function tasTag(id) {
   const n = TASS.length;
   for (let i = 0; i < n; i++) {
     const s = TASS[i], D = s[1] === 'psa' ? PSA : s[1] === 'the' ? THE : null;
     const j = D ? Object.keys(D).find(k => D[k].includes(id)) : '', lab0 = D ? (j && s[2] + (j === 'fete' ? '' : ' du ' + JOURS.find(x => x[0] === j)[2].toLowerCase())) : s[5].includes(id) && (s[1] === 'ouv' ? 'Ouverture' : s[2]);
-    const tr = TR[id], genre = !/Hos$/.test(lab0 || '') ? '' : TAS_CANT.has(id) ? 'Cantique du ' : /^Lobsh/.test(tr.ti) ? 'Lobsh du ' : /^Psalie/.test(tr.note || '') ? 'Psalie du ' : /^Cantique/.test(tr.note || '') && !/^Cantique/.test(tr.ti) ? 'Cantique du ' : '', lab = lab0 && (TAS_CANT.has(id) && !genre ? 'Cantique' : genre + lab0);   // 22/12 (user) : « Lobsh », « Psalie » et « Cantique » écrits dans l'étiquette, rien en gris à côté
+    const tr = TR[id], genre = !/Hos$/.test(lab0 || '') ? '' : /^Lobsh/.test(tr.ti) ? 'Lobsh du ' : /^Psalie/.test(tr.note || '') ? 'Psalie du ' : /^Cantique/.test(tr.note || '') && !/^Cantique/.test(tr.ti) ? 'Cantique du ' : '', lab = lab0 && genre + lab0;   // 22/12 (user) : « Lobsh », « Psalie » et « Cantique » écrits dans l'étiquette, rien en gris à côté
     if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab.replace(/\b1er /, '1ᵉʳ ').replace(/\b(\d)e /, '$1ᵉ '))}</i>`; }
   }
   return '';
