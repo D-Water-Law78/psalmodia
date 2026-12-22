@@ -229,7 +229,7 @@ h1.uh1 + .ubande:not(.st){margin-top:14px}
 .cjours{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:7px 0 2px}.cjours button{display:flex;align-items:center;justify-content:center;height:27px;border-radius:9px;font-size:12px;font-weight:600;color:var(--muted);background:var(--raised)}.cjours button.on{background:var(--gold);color:var(--on-gold)}.cjours button.auj:not(.on){box-shadow:inset 0 0 0 1.5px var(--gold);color:var(--ivory)}.cjours button.vide:not(.on){opacity:.38}.cjours button.vide.on{opacity:.6}
 .tfil .nd{width:auto;min-width:74px;padding:0 7px}.tfil .nd.avenir .dot{background:linear-gradient(160deg,color-mix(in srgb,var(--c1) 42%,var(--night)),color-mix(in srgb,var(--c2) 42%,var(--night)));color:color-mix(in srgb,var(--ink) 50%,transparent)}.tfil .nd.avenir .nl{opacity:.6}.tfil .nd .dot,.stepcard.tcard .sc-n{text-shadow:0 1px 2px rgba(10,10,40,.6),0 0 10px rgba(10,10,40,.45)}
 .tvide{color:var(--faint);font-size:13.5px;margin:14px 2px}
-.season.evh{min-height:0;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;color:#f6ecd9;background:linear-gradient(0deg,rgba(18,11,6,.96) 0%,rgba(18,11,6,.8) 34%,rgba(18,11,6,0) 58%),url(evangiles/christ-cercle-329ee9.jpg) 50% 0%/100% auto no-repeat,#120b06}   /* bords de la carte = bord extérieur du cercle rouge */
+.season.evh{min-height:0;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;color:#f6ecd9;background:linear-gradient(0deg,rgba(18,11,6,.96) 0%,rgba(18,11,6,.8) 34%,rgba(18,11,6,0) 58%),url(evangiles/christ-cercle-4ebc56.jpg) 50% 0%/100% auto no-repeat,#120b06}   /* bords de la carte = bord extérieur du cercle rouge */
 .evh .cop-t{font-family:var(--f-cop);font-size:40px;line-height:1;color:var(--gold);text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .evh .s-name{font-size:24px;margin-top:6px}
 .evg2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -640,7 +640,7 @@ body.dk-big.locked{overflow:hidden}
 body.dk .bar{top:var(--dtop)}
 body.dk .hscroll{margin-inline:0;padding-inline:0;scroll-padding-left:0;scrollbar-width:thin}
 body.dk .pgrid,body.dk .evg2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-body.dk .season.evh{aspect-ratio:auto;min-height:340px;background:linear-gradient(90deg,#120b06 calc(100% - 340px),rgba(18,11,6,0) calc(100% - 285px)),url(evangiles/christ-cercle-329ee9.jpg) 100% 0/340px auto no-repeat,#120b06}   /* texte à gauche, icône entière à droite */
+body.dk .season.evh{aspect-ratio:auto;min-height:340px;background:linear-gradient(90deg,#120b06 calc(100% - 340px),rgba(18,11,6,0) calc(100% - 285px)),url(evangiles/christ-cercle-4ebc56.jpg) 100% 0/340px auto no-repeat,#120b06}   /* texte à gauche, icône entière à droite */
 body.dk .season.evh .s-actions{max-width:min(440px,calc(100% - 330px))}
 body.dk .hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr;column-gap:32px;justify-items:start;text-align:left;padding:18px 0 22px}
 body.dk .hero > :first-child{grid-column:1;grid-row:1 / span 6;align-self:end}
@@ -1788,7 +1788,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · ebb6ed1067'; // remplacé par tools/build.sh
+const APP_VERSION = '22.12.2026 · 4a88813421'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2187,7 +2187,7 @@ function segHTML() {
   const P = PERIODS[SEASON_NOW] || PERIODS.annuel, g = c => `linear-gradient(150deg,${c[0]},${c[1]})`;
   const E = {chants: [g(P.c), LT_LAT[P.name[0]] || 'Ϩ'], liturgie: ['linear-gradient(115deg,#b8860b 0%,#f5c542 24%,#fff8e7 50%,#d62839 76%,#8b0d1c 100%)', 'Ⲗ'],
     tasbeha: [`linear-gradient(115deg,${tasPt(0)},${tasPt(.5)},${tasPt(1)})`, 'Ⲧ'], psaumes: [g(TEINTES.psaumes.c), 'Ⲯ', 'fond'],
-    lectures: ['url(evangiles/christ-cercle-329ee9.jpg) 50% 50%/109%,#120b06', '', 'img'], taranim: [g(TEINTES.taranim.c), 'Ϩ', 'fond']};
+    lectures: ['url(evangiles/christ-cercle-4ebc56.jpg) 50% 50%/109%,#120b06', '', 'img'], taranim: [g(TEINTES.taranim.c), 'Ϩ', 'fond']};
   const A = E[S.univ] || E.chants, rub = A[2] === 'img' ? 'linear-gradient(150deg,#e0b04a,#8a4a12)' : A[0];
   return `<nav class="ubande" style="--rub:${rub}">${UNIVS.filter(([k]) => E[k]).map(([k, n]) => { const [bg, lt, x = ''] = E[k];
     return `<button class="${S.univ === k ? 'on' : ''}" data-act="univ" data-u="${k}"><span class="ui ${x}" style="background:${bg}">${lt ? `<span class="${x === 'fond' ? 'ug u-' + k : 'ul'}">${lt}</span>` : ''}</span><b>${n}</b></button>`; }).join('')}</nav>`;
