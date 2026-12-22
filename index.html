@@ -618,12 +618,29 @@ body.dk{--dside:248px;--dtop:64px;--dpan:min(440px,34vw);--dright:0px}
 body.dk-panel{--dright:var(--dpan)}
 body.dk #dock,body.dk .dock-fade{display:none}
 body.dk #screen{max-width:none;margin:0 var(--dright) 0 var(--dside);padding:calc(var(--dtop) + 14px) max(36px,calc((100vw - var(--dside) - var(--dright) - 980px) / 2)) 70px}
+/* 22/12 : mise à niveau de la version ordinateur (rubriques, fil des étapes, périodes, chantres, Évangiles) */
+body.dk .top .brand{display:none}   /* le nom est déjà en haut de la barre latérale */
+body.dk .top{align-items:center;padding-top:0}
+body.dk .ubande{top:var(--dtop)}
+body.dk .ubande.st{margin-inline:0;justify-content:center;border-radius:0 0 16px 16px}
+body.dk .fil{margin-inline:0;padding-inline:0;scrollbar-width:thin}
+body.dk .fil-in{min-width:100%}
+body.dk .fil .pgrp{flex:var(--n,1) 0 auto}
+body.dk .fil .nd{flex:1 0 auto}
+body.dk .qc.mini .chan{width:124px}
+body.dk .perhero,body.dk .chtop{margin:0}
+body.dk .perhero{height:316px;border-radius:22px 22px 0 0}
+body.dk .perhero .gl{font-size:132px;align-self:start;margin-top:48px}
+body.dk .perhead .perhtx{margin-inline:0;border-radius:0 0 22px 22px}
+body.dk .perhtx .h-actions{max-width:460px;margin-inline:auto}
+body.dk .chtop{border-radius:22px 22px 0 0;overflow:hidden}
 body.dk.locked{overflow:visible}
 body.dk-big.locked{overflow:hidden}
 body.dk .bar{top:var(--dtop)}
 body.dk .hscroll{margin-inline:0;padding-inline:0;scroll-padding-left:0;scrollbar-width:thin}
 body.dk .pgrid,body.dk .evg2{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-body.dk .season.evh{aspect-ratio:auto;min-height:360px;background-size:auto 150%,auto 150%;background-position:0 0,50% 0}
+body.dk .season.evh{aspect-ratio:auto;min-height:340px;background:linear-gradient(90deg,#120b06 calc(100% - 340px),rgba(18,11,6,0) calc(100% - 285px)),url(evangiles/christ-cercle-329ee9.jpg) 100% 0/340px auto no-repeat,#120b06}   /* texte à gauche, icône entière à droite */
+body.dk .season.evh .s-actions{max-width:min(440px,calc(100% - 330px))}
 body.dk .hero{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:1fr;column-gap:32px;justify-items:start;text-align:left;padding:18px 0 22px}
 body.dk .hero > :first-child{grid-column:1;grid-row:1 / span 6;align-self:end}
 body.dk .hero > :not(:first-child){grid-column:2}
@@ -638,16 +655,18 @@ body.dk #toast{top:calc(var(--dtop) + 12px)}
 /* Barre latérale */
 body.dk #dside{display:flex;flex-direction:column;position:fixed;left:0;top:0;bottom:0;width:var(--dside);overflow-y:auto;z-index:35;
   padding:18px 12px 28px;background:var(--surface);border-right:1px solid var(--line);scrollbar-width:thin}
-.ds-brand{font-family:var(--f-display);color:var(--gold);font-size:25px;letter-spacing:.02em;padding:4px 10px 16px}
+.ds-brand{font-family:var(--f-cop);color:var(--gold);font-size:25px;letter-spacing:.02em;padding:4px 10px 16px}
 .ds-srch{display:flex;align-items:center;gap:8px;height:34px;padding:0 10px;border-radius:9px;background:var(--raised);color:var(--faint);font-size:14px;margin-bottom:10px;width:100%}
 .ds-nav,.ds-per,.ds-ch{display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;border-radius:8px;width:100%;flex:none;font-size:14.5px;color:var(--ivory)}
 .ds-nav{font-weight:500}
-.ds-nav .ic{color:var(--gold)}
+.ds-nav .ic{width:22px;height:22px;flex:none}
+.ds-nav.on,.ds-nav.on:hover{color:var(--gold)}   /* comme la barre du bas : icônes pleines, colorées sur l'onglet choisi */
 .ds-per,.ds-ch{color:var(--muted);font-size:14px}
 .ds-per i{width:12px;height:12px;border-radius:4px;flex:none}
 .ds-ch .av{width:26px;height:26px;font-size:10px;box-shadow:none}
 .ds-nav:hover,.ds-per:hover,.ds-ch:hover,.ds-srch:hover{background:rgba(var(--wash),.06)}
-.ds-nav.on,.ds-per.on,.ds-ch.on,.ds-srch.on{background:rgba(var(--wash),.1);color:var(--ivory)}
+.ds-nav.on,.ds-per.on,.ds-ch.on,.ds-srch.on{background:rgba(var(--wash),.1)}
+.ds-per.on,.ds-ch.on,.ds-srch.on{color:var(--ivory)}
 .ds-h{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);padding:20px 10px 6px}
 
 /* Barre de lecture en haut */
@@ -678,6 +697,17 @@ body.dk #player{inset:var(--dtop) 0 0 auto;width:var(--dpan);max-width:none;marg
   padding:16px 26px 14px;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s linear .45s;z-index:34}
 body.dk #player.open{transform:none;transition:transform .45s cubic-bezier(.32,.72,0,1),visibility 0s}
 body.dk-panel .p-grab,body.dk-panel #pCtl{display:none}
+/* les commandes ne passent jamais sur les paroles : elles restent lisibles jusqu'en bas */
+body.dk #player .lyr,body.dk #player.player-etchap:not(.ctl-hidden):not(.syncing) .lyr{-webkit-mask-image:linear-gradient(transparent 0,#000 5%,#000 88%,transparent);mask-image:linear-gradient(transparent 0,#000 5%,#000 88%,transparent)}
+/* 22/12 : épisodes d'une étude en liste numérotée, toujours visibles (panneau de droite et plein écran) */
+body.dk-panel #player.player-etchap[data-view="lyrics"] #pCtl{display:block;order:1;position:static;opacity:1;transform:none;pointer-events:auto}
+body.dk-panel #player.player-etchap[data-view="lyrics"] #pCtl > :not(.etchp){display:none}
+body.dk .etchp{flex-direction:column;gap:1px;margin:0 0 12px;padding:5px;max-height:min(232px,30vh);overflow:hidden auto;overscroll-behavior:contain;border-radius:14px;background:rgba(0,0,0,.2);counter-reset:ep;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+body.dk .etchp button{counter-increment:ep;flex-direction:row;align-items:center;gap:10px;width:100%;min-height:36px;padding:6px 10px;border-radius:10px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.dk .etchp button::before{content:counter(ep);flex:none;width:20px;text-align:right;font-size:12.5px;opacity:.6;font-variant-numeric:tabular-nums}
+body.dk .etchp button b{flex:1;min-width:0;white-space:normal;line-height:1.25}
+body.dk .etchp button:hover{background:rgba(255,255,255,.1)}
+body.dk .etchp button.on{background:#fffaf0}
 body.dk-panel #pTop .art{width:52px;height:52px}
 body.dk .ln:hover{cursor:pointer}
 
@@ -688,7 +718,14 @@ body.dk-big .p-grab{display:none}
 body.dk-big .p-dclose{display:grid;position:absolute;top:22px;left:24px;z-index:3;width:36px;height:36px;border-radius:50%;place-items:center;color:#fff;background:rgba(255,255,255,.12)}
 body.dk-big .p-dclose:hover{background:rgba(255,255,255,.22)}
 body.dk-big #pTop{display:grid!important;grid-column:1;grid-row:2;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px 10px;width:min(100%,50vh,480px);justify-self:center;padding:0}
-body.dk-big #pTop .art{grid-column:1 / -1;width:100%;height:auto;aspect-ratio:1;border-radius:14px;margin-bottom:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.dk-art{display:none}
+body.dk-big #pTop .dk-art{display:block;grid-column:1 / -1;width:min(100%,calc(100vh - 410px));margin-inline:auto}   /* 22/12 : la pochette laisse toujours la place des commandes, même dans une fenêtre basse */
+body.dk-big #pTop > .art,body.dk-big #pTop > .pv-w{display:none}
+body.dk-big{--epl:clamp(120px,calc(100vh - 668px),232px)}
+body.dk-big .etchp{max-height:var(--epl)}
+body.dk-big #player.player-etchap #pTop .dk-art{width:min(100%,calc(100vh - 405px - var(--epl)))}
+body.dk-big .rpband{position:absolute;top:14px;left:72px;margin:0}
+body.dk-big #pTop .art{width:100%;height:auto;aspect-ratio:1;border-radius:14px;margin-bottom:18px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
 body.dk-big #pTop .tt1{font-size:21px}
 body.dk-big #pTop .tt2{font-size:17px}
 body.dk-big #pCtl{grid-column:1;grid-row:3;position:static!important;width:min(100%,50vh,480px);justify-self:center;margin-top:6px}
@@ -1750,7 +1787,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · f966231d79'; // remplacé par tools/build.sh
+const APP_VERSION = '22.12.2026 · df2dc8dfcb'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2029,7 +2066,7 @@ function renderLiturgie() {
   if (!vis.some(s => s[1] === litStep) && vis.length) litStep = vis[0][1];
   let k = 0;
   const nV = vis.length, tOf = i => nV > 1 ? i / (nV - 1) : 0, ndSt = i => { const t = tOf(i), h = nV > 1 ? .5 / (nV - 1) : 0; return `--c1:${litPoint(t)};--c2:${litPoint(t, .22)};--ink:${litInk(t)};--fa:${litPoint(t - h)};--fb:${litPoint(t + h)}`; };
-  const fil = `<div class="fil"><div class="fil-in">${LITP.map(([pk, pn]) => { const ss = vis.filter(s => s[0] === pk); if (!ss.length) return ''; const k0 = k; return `<div class="pgrp" style="--c1:${litPoint(tOf(k0 + (ss.length - 1) / 2))}"><div class="pgh">${pn}</div><div class="pgb">${ss.map(s => { const n = ids0.filter(id => litStepOf(id) === s[1]).length, i = k++; return `<button class="nd${s[1] === litStep ? ' on' : ''}" data-litst="${s[1]}" style="${ndSt(i)}"><span class="fl${i ? '' : ' first'}${i === vis.length - 1 ? ' last' : ''}"></span><span class="dot">${s[3]}</span><span class="nl">${copH(s[2])}</span><span class="nn">${n} chant${n > 1 ? 's' : ''}</span></button>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
+  const fil = `<div class="fil"><div class="fil-in">${LITP.map(([pk, pn]) => { const ss = vis.filter(s => s[0] === pk); if (!ss.length) return ''; const k0 = k; return `<div class="pgrp" style="--n:${ss.length};--c1:${litPoint(tOf(k0 + (ss.length - 1) / 2))}"><div class="pgh">${pn}</div><div class="pgb">${ss.map(s => { const n = ids0.filter(id => litStepOf(id) === s[1]).length, i = k++; return `<button class="nd${s[1] === litStep ? ' on' : ''}" data-litst="${s[1]}" style="${ndSt(i)}"><span class="fl${i ? '' : ' first'}${i === vis.length - 1 ? ' last' : ''}"></span><span class="dot">${s[3]}</span><span class="nl">${copH(s[2])}</span><span class="nn">${n} chant${n > 1 ? 's' : ''}</span></button>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
   const S = vis.find(s => s[1] === litStep), list = 'litv:' + litStep, ids = listIds(list);
   let card = '', rows = '';
   if (S) {
@@ -2095,7 +2132,7 @@ function tasCarteNuit() {   // « Cette nuit » : la louange du jour en entier ;
 function tasFil() {
   const n = TASS.length; let k = 0;
   const st = i => { const t = i / (n - 1), h = .5 / (n - 1); return `--c1:${tasPt(t)};--c2:${tasPt(t, .3)};--ink:#fffaf0;--fa:${tasPt(t - h)};--fb:${tasPt(t + h)}`; };
-  return `<div class="fil tfil"><div class="fil-in">${TASP.map(([pk, pn]) => { const ss = TASS.filter(s => s[0] === pk), k0 = k; return `<div class="pgrp" style="--c1:${tasPt((k0 + (ss.length - 1) / 2) / (n - 1))}"><div class="pgh">${pn}</div><div class="pgb">${ss.map(s => { const c = tasAll(s).length, i = k++; return `<button class="nd${s[1] === tasStep ? ' on' : ''}${c ? '' : ' avenir'}" data-tst="${s[1]}" style="${st(i)}"><span class="fl${i ? '' : ' first'}${i === n - 1 ? ' last' : ''}"></span><span class="dot">${s[3]}</span><span class="nl">${copH(s[2])}</span><span class="nn">${c ? c + ' chant' + (c > 1 ? 's' : '') : 'à venir'}</span></button>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
+  return `<div class="fil tfil"><div class="fil-in">${TASP.map(([pk, pn]) => { const ss = TASS.filter(s => s[0] === pk), k0 = k; return `<div class="pgrp" style="--n:${ss.length};--c1:${tasPt((k0 + (ss.length - 1) / 2) / (n - 1))}"><div class="pgh">${pn}</div><div class="pgb">${ss.map(s => { const c = tasAll(s).length, i = k++; return `<button class="nd${s[1] === tasStep ? ' on' : ''}${c ? '' : ' avenir'}" data-tst="${s[1]}" style="${st(i)}"><span class="fl${i ? '' : ' first'}${i === n - 1 ? ' last' : ''}"></span><span class="dot">${s[3]}</span><span class="nl">${copH(s[2])}</span><span class="nn">${c ? c + ' chant' + (c > 1 ? 's' : '') : 'à venir'}</span></button>`; }).join('')}</div></div>`; }).join('')}</div></div>`;
 }
 function tasQui(ids) {   // comme « Célébrant de cette étape » de la Liturgie, sans les sceaux des trois messes
   const cnt = {}; ids.forEach(id => { const t = TR[id]; [t.ch, t.ch2, t.ch3].filter(k => CH[k]).forEach(k => cnt[k] = (cnt[k] || 0) + 1); });
@@ -2141,7 +2178,7 @@ function ubLueur() {
   d.className = 'ulueur'; Object.assign(d.style, {background: a.closest('nav').style.getPropertyValue('--rub'), WebkitMaskImage: m, maskImage: m}); sc.prepend(d);
 }
 function ubSerre() { const n = document.querySelector('#screen .ubande'), t = document.querySelector('#screen h1'); if (!n || !t) return;
-  const st = t.getBoundingClientRect().bottom < 0; if (st === n.classList.contains('st')) return; n.classList.toggle('st', st);
+  const st = t.getBoundingClientRect().bottom < (desk() ? 64 : 0); if (st === n.classList.contains('st')) return; n.classList.toggle('st', st);
   const on = st && n.querySelector('.on'); if (on) n.scrollLeft = Math.max(0, on.offsetLeft + on.offsetWidth - n.clientWidth + 16); }   // 16/12 : pastille choisie toujours à l'écran
 addEventListener('scroll', ubSerre, {passive: true});
 function segHTML() {
@@ -2278,7 +2315,7 @@ function renderLibrary() {
   <button class="lrow" data-act="open" data-type="fav" data-id="fav">${ic('heart')}Favoris<span class="cnt">${listIds('fav').length}</span></button>
   <button class="lrow" data-act="open" data-type="all" data-id="all">${ic('list')}Tous les chants<span class="cnt">${TRACKS.length}</span></button>
   <button class="lrow" data-act="open" data-type="chanters" data-id="all">${ic('person')}Chantres<span class="cnt">${Object.keys(CH).length}</span></button>
-  ${imp.length || droits() ? `<button class="lrow" data-act="open" data-type="imported" data-id="imp">${ic('offline')}Sur cet iPhone<span class="cnt">${imp.length}</span></button>` : ''}
+  ${imp.length || droits() ? `<button class="lrow" data-act="open" data-type="imported" data-id="imp">${ic('offline')}Sur cet ${desk() ? 'ordinateur' : 'iPhone'}<span class="cnt">${imp.length}</span></button>` : ''}
   ${droits() ? `<button class="lrow" data-act="import">${ic('import')}Importer des fichiers audio<span class="cnt">MP3, M4A</span></button>` : ''}
   <button class="lrow" data-act="open" data-type="settings" data-id="s">${ic('gear')}Réglages</button>
   <div class="sh"><h2>Mes playlists</h2></div>
@@ -2617,7 +2654,7 @@ function renderDetail(it) {
     list = 'recents'; title = 'Reprendre'; sub = `${ids0('recents')} chant${ids0('recents') > 1 ? 's' : ''} écouté${ids0('recents') > 1 ? 's' : ''}`;
     head = artHTML('nativite', '↺', 'xl');
   } else if (it.type === 'imported') {
-    list = 'imported'; title = 'Sur cet iPhone'; sub = 'Chants avec leur fichier audio';
+    list = 'imported'; title = `Sur cet ${desk() ? 'ordinateur' : 'iPhone'}`; sub = 'Chants avec leur fichier audio';
     head = artHTML('theophanie', 'Ⲯ', 'xl');
   } else {
     list = 'all'; title = 'Tous les chants'; sub = `${TRACKS.length} chants`;
@@ -3024,7 +3061,7 @@ function renderPlayer() {
   const btns = `<button class="gbtn${fav ? ' on' : ''}" data-act="fav" data-id="${tr.id}" aria-label="${fav ? 'Retirer des favoris' : 'Ajouter aux favoris'}">${ic(fav ? 'starf' : 'star', 18)}</button><button class="gbtn" data-act="menu" aria-label="Plus d’options">${ic('more', 18)}</button>`;
   const findB = tr.L ? `<button class="gbtn gfind${S.pview === 'find' ? ' on' : ''}" data-act="lfind" aria-label="Chercher dans ce chant">${ic('search', 18)}</button>` : '';
   const qui = chName(tr) ? esc(chName(tr)) : sub, pts = versPoints(tr);   // 26/11 : le chantre sous le titre, pour tous les chants
-  $('#pTop').innerHTML = `${chRond(tr)}<div class="tt"><div class="tt1 ell">${titleTop(tr)}</div><div class="tt2 ell">${qui}</div>${pts}</div>${findB}${btns}`;
+  $('#pTop').innerHTML = `${chRond(tr)}${desk() ? `<span class="dk-art">${trArt(tr, 'big')}</span>` : ''}<div class="tt"><div class="tt1 ell">${titleTop(tr)}</div><div class="tt2 ell">${qui}</div>${pts}</div>${findB}${btns}`;
   $('#pTitle').innerHTML = `<div class="tt"><div class="tt1 ell">${titleTop(tr)}</div><div class="tt2 ell">${qui}</div>${pts}</div>${btns}`;
   $('#mArt').innerHTML = trArt(tr, 'xs');
   $('#mT1').innerHTML = titleTop(tr);
@@ -3727,7 +3764,7 @@ document.addEventListener('submit', e => {
 let toastT;
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600); }
 function openPlayer() { if (!S.cur) return; if (desk() && !S.big && S.pview === 'art') S.pview = 'lyrics'; S.full = true; syncDesk(); $('#player').classList.add('open'); document.body.classList.add('locked'); renderPBody(); updateUI(); pokeControls(); }
-function closePlayer() { S.full = false; S.big = false; $('#player').classList.remove('open', 'ctl-hidden'); document.body.classList.remove('locked'); syncDesk(); }
+function closePlayer() { S.full = false; S.big = false; $('#player').classList.remove('open', 'ctl-hidden'); document.body.classList.remove('locked'); syncDesk(); if (desk()) renderTop(); }
 function setFav(id) {
   if (S.fav.has(id)) { S.fav.delete(id); toast('Retiré des favoris'); } else { S.fav.add(id); toast('Ajouté aux favoris'); }
   store.set('fav', [...S.fav]); render(true); if (S.cur) { const v = S.pview; renderPlayer(); S.pview = v; }
@@ -4112,13 +4149,13 @@ function renderSide() {
   const r = S.route, top = r.stack[r.stack.length - 1], y = el.scrollTop;
   const on = k => !top && r.tab === k ? ' on' : '';
   const sel = (type, id) => top && r.stack.length === 1 && top.type === type && top.id === id ? ' on' : '';
-  el.innerHTML = `<div class="ds-brand">Psalmodia</div>
+  el.innerHTML = `<div class="ds-brand" lang="cop" aria-label="Psalmodia">Ⲯⲁⲗⲙⲱⲇⲓⲁ</div>
     <button class="ds-srch${on('search')}" data-act="tab" data-tab="search">${ic('search', 16)}Rechercher</button>
-    ${[['home', 'Accueil'], ['periods', 'Périodes'], ['etudes', 'Études'], ['library', 'Bibliothèque']].map(([k, n]) => `<button class="ds-nav${on(k)}" data-act="tab" data-tab="${k}">${ic(k, 19)}${n}</button>`).join('')}
+    ${[['home', 'Accueil'], ['library', 'Bibliothèque'], ['periods', 'Périodes'], ['etudes', 'Études']].map(([k, n]) => `<button class="ds-nav${on(k)}" data-act="tab" data-tab="${k}">${TABIC[k].replace(/mkT/g, 'mkD')}${n}</button>`).join('')}
     <div class="ds-h">Périodes</div>
     ${PERIOD_ORDER.map(k => `<button class="ds-per${sel('period', k)}" data-act="dgo" data-type="period" data-id="${k}"><i style="background:${PERIODS[k].c[0]}"></i><span class="ell">${PERIODS[k].name}</span></button>`).join('')}
     ${S.pl.length ? `<div class="ds-h">Mes playlists</div>${S.pl.map(p => `<button class="ds-per${sel('pl', p.id)}" data-act="dgo" data-type="pl" data-id="${p.id}"><i style="background:${plTeinte(p).c[0]}"></i><span class="ell">${esc(p.name)}</span></button>`).join('')}` : ''}
-    <div class="ds-h">Chantres</div>
+    <div class="ds-h">Retrouvez :</div>
     ${chOrdre().map(([id, c]) => `<button class="ds-ch${sel('chanter', id)}" data-act="dgo" data-type="chanter" data-id="${id}">${avHTML(c)}<span class="ell">${esc(c.name)}</span></button>`).join('')}`;
   el.scrollTop = y;
 }
@@ -4149,7 +4186,7 @@ $('#dtop').addEventListener('click', e => {   // clic sur la barre de progressio
   const p = e.target.closest('#dProg'), tr = curTrack(); if (!p || !tr) return;
   const r = p.getBoundingClientRect(); seek(clamp01((e.clientX - r.left) / r.width) * (tr.dur || 0));
 });
-DESK.addEventListener('change', () => { syncDesk(); render(true); updateUI(); if (S.full) renderPBody(); });
+DESK.addEventListener('change', () => { syncDesk(); render(true); renderPlayer(); });
 
 /* ---------- Démarrage ---------- */
 // 21/12 (user) : icônes de la barre comme Apple Music : toujours pleines, colorées sur l'onglet choisi (22/12 ; versions en contour gardées dans maquettes/barre-apple-music/icones.js) ; croix tréflée (son modèle)
@@ -4766,7 +4803,7 @@ const ET_CHAP = {
   const chIdx = (C, t) => { let k = 0; C.forEach((c, i) => { if (c[0] <= t + .2) k = i; }); return k; };
   const ligneA = (tr, t) => { const L = activeL(tr); if (!L || !L.v) return ''; let v = null; for (const x of L.v) { if ((x.t ?? 0) <= t + .1) v = x; else if (v) break; } return (v || L.v[0] || {}).fr || ''; };
   const _rpb = renderPBody;
-  renderPBody = function () { _rpb(); const tr = curTrack(); if (!tr || !isEtude(tr.id)) return;
+  renderPBody = function () { _rpb(); const tr = curTrack(); if (!tr || !isEtude(tr.id)) return; if (desk()) etMaj(true);
     if (S.pview === 'lyrics' && chOf(tr.id)) { const L = activeL(tr), C = chOf(tr.id); if (L && L.v) {   // titres des chapitres dans la transcription (choix du user, 18/12)
       const items = lyricItems(L, tr.dur || 1), lines = $$('#lyr .ln[data-ii]');
       C.forEach((c, i) => { const el = lines.find(l => { const it = items[+l.dataset.ii], v = it && it.vi != null && L.v[it.vi]; return v && (v.t ?? 0) >= c[0] - .5; });
@@ -4785,7 +4822,9 @@ const ET_CHAP = {
     const C = chOf(tr.id), box = $('#etchp'); if (!C || !box) return; const k = chIdx(C, t); if (k === etK && !force && box.dataset.vu === '1') return; etK = k;
     $$('button', box).forEach((b, i) => { b.classList.toggle('on', i === k); b.classList.toggle('fait', i < k); });
     const on = box.children[k]; if (on) requestAnimationFrame(() => { if (!box.clientWidth) return; box.dataset.vu = '1';   // chapitre en cours toujours à l'écran (une fois le lecteur ouvert)
-      const x = box.scrollLeft + on.getBoundingClientRect().left - box.getBoundingClientRect().left - 24; box.scrollTo({ left: Math.max(0, x), behavior: force ? 'auto' : 'smooth' }); }); }
+      const ro = on.getBoundingClientRect(), rb = box.getBoundingClientRect(), behavior = force ? 'auto' : 'smooth';
+      if (desk()) return box.scrollTo({ top: Math.max(0, box.scrollTop + ro.top - rb.top - (box.clientHeight - ro.height) / 2), behavior });   // ordinateur : liste verticale
+      box.scrollTo({ left: Math.max(0, box.scrollLeft + ro.left - rb.left - 24), behavior }); }); }
   const _opP = openPlayer; openPlayer = function () { _opP.apply(this, arguments); etMaj(true); };
   A.addEventListener('timeupdate', () => etMaj());
   document.addEventListener('click', e => { const b = e.target.closest('[data-act="etchap"]'); if (!b) return; e.stopPropagation(); e.preventDefault();
