@@ -1047,7 +1047,7 @@ const EVANG = {mt:{cop:'Ⲙⲁⲧⲑⲉⲟⲥ',fr:'Matthieu',l:'Ⲙ',img:'evangi
 const UNIVS = [['chants','Hymnes'],['liturgie','Liturgie'],['tasbeha','Louange de Minuit'],['psaumes','Psaumes'],['lectures','Évangiles'],['taranim','Chant']];
 const horsChants = t => t.col === 'psaumes' || t.col === 'lectures' || t.col === 'taranim' || t.col === 'etudes';
 // 22/11 : études bibliques (onglet Études) : livres étudiés, dans l'ordre de la Bible ; liv = livre, n = numéro de l'étude dans le livre
-const ETUDES = {'1s':{fr:'1 Samuel',t:'Premier livre de Samuel',l:'Ⲥ',num:'1',c:['#22336f','#060a1c'],img:'etudes/rdv-biblique.jpg'}, '2s':{fr:'2 Samuel',t:'Deuxième livre de Samuel',l:'Ⲥ',num:'2',c:['#22336f','#060a1c'],img:'etudes/rdv-biblique.jpg'}, job:{fr:'Job',t:'Livre de Job',l:'Ⲓ',num:'',c:['#22336f','#060a1c'],img:'etudes/job.jpg'}};   // affiche « RDV Biblique » à la place de l’icône de Samuel (user, 27/11 ; icône gardée : etudes/samuel.jpg)   // bleu nuit, lettrine blanche, pas de doré (choix du user, 22/11)
+const ETUDES = {'1s':{fr:'1 Samuel',t:'Premier livre de Samuel',l:'Ⲥ',num:'1',c:['#22336f','#060a1c'],img:'etudes/rdv-biblique.jpg'}, '2s':{fr:'2 Samuel',t:'Deuxième livre de Samuel',l:'Ⲥ',num:'2',c:['#22336f','#060a1c'],img:'etudes/rdv-biblique.jpg'}, job:{fr:'Job',t:'Livre de Job',l:'Ⲓ',num:'',c:['#22336f','#060a1c'],img:'etudes/job-entier.jpg'}};   // affiche « RDV Biblique » à la place de l’icône de Samuel (user, 27/11 ; icône gardée : etudes/samuel.jpg)   // bleu nuit, lettrine blanche, pas de doré (choix du user, 22/11)
 const ETUDES_PAR = 'abraham';   // celui qui donne les études
 const OFFICES = {vepres:'Vêpres',tasbeha:'Tasbeha',matines:'Matines',liturgie:'Liturgie',mariage:'Mariage',bapteme:'Baptême',funerailles:'Funérailles'};
 const initials = n => String(n).split(/\s+/).filter(Boolean).map(w => w[0]).join('').slice(0, 2).toUpperCase();
@@ -1732,7 +1732,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · 3ec05ffb68'; // remplacé par tools/build.sh
+const APP_VERSION = '22.12.2026 · eee3ccc3ce'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
