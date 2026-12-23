@@ -1806,7 +1806,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '23.12.2026 · afbbc5923b'; // remplacé par tools/build.sh
+const APP_VERSION = '23.12.2026 · 1201f85fc9'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1859,6 +1859,7 @@ const LANGM = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglai
 const noteVue = tr => { if (!tr.note) return ''; const P = pastilles(tr), cites = [...tr.note.toLowerCase().matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => LANGM[x[1]]);
   return esc(tr.ch === 'draveil' || (P.length && cites.length && cites.every(k => P.includes(k))) ? sansLangue(tr.note) : tr.note); };
 const durHTML = tr => { const L = pastilles(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
+    if (L.length > 3) return [['cop', 'ar'], ['fr', 'gr', 'en']].map(g => g.filter(k => L.includes(k)).map(k => `<small>${LANGN[k]}</small>`).join(''));   // 23/12 (user) : quatre langues = COPTE AR / FR GREC, deux par ligne (trois de front poussaient l'étiquette sous la période)
     const p = k => `<small>${LANGN[k]}</small>`, longs = L.filter(k => k === 'cop' || k === 'gr'), courts = L.filter(k => !longs.includes(k));
     let lg = longs.map(k => [k]); if (courts.length) lg.push(courts);
     if (lg.length > 2) { const g = lg.find(x => x[0] === 'gr'); lg = lg.filter(x => x !== g); lg[lg.length - 1] = [...lg[lg.length - 1], ...g]; }
