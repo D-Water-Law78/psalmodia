@@ -1242,7 +1242,7 @@ const TRACKS = [
   {id:'agios-hazayni',dur:956,ti:'Agios de deuil, air de la Crucifixion',cop:'Ⲁ̀ⲅⲓⲟⲥ',p:PS,sec:['Vendredi saint','Funérailles générales'],ch:M,col:AP,yt:'DSK2n8w3mBM'},
   {id:'pek-thronos',dur:1226,ti:'Ton trône, ô Dieu',cop:'Ⲡⲉⲕⲑ̀ⲣⲟⲛⲟⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'lxmzBD30ZNM'},
   {id:'omonogenis',dur:976,ti:'Ô Fils unique',cop:'Ⲟ̀ ⲙⲟⲛⲟⲅⲉⲛⲏⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'ROqXsyCfDSY'},
-  {id:'ti-epistoli',dur:677,ti:"L’Épître, air de deuil de la sixième heure",cop:'Ϯⲉ̀ⲡⲓⲥⲧⲟⲗⲏ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'Re1uaMd3dAw'},
+  {id:'ti-epistoli',dur:677,ti:"L’Épître, air de deuil de la 6e heure",cop:'Ϯⲉ̀ⲡⲓⲥⲧⲟⲗⲏ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'Re1uaMd3dAw'},
   {id:'amanat-al-less',dur:1755,ti:'La foi du bon larron',cop:'',note:'En arabe',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'2_kzAPL8F3Q'},
   {id:'lamentations-jeremie-2024',dur:1000,ti:'Lamentations de Jérémie, Vendredi saint 2024',cop:'',note:'En arabe',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'DyGLgZ3bC4w'},
   {id:'lamentations-jeremie-3',dur:895,ti:'Lamentations de Jérémie, chapitre 3',cop:'',note:'En arabe · 12e heure du Vendredi saint',p:PS,sec:'Vendredi saint',ch:'markmoheb',yt:'0x-9Zh46QeY'},
@@ -1806,7 +1806,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '23.12.2026 · bf3e9c48c6'; // remplacé par tools/build.sh
+const APP_VERSION = '23.12.2026 · afbbc5923b'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
