@@ -855,6 +855,7 @@ body.am-sea .am-lp{color:var(--gold)}
 .ent-chev{position:relative;flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(0,0,0,.25);color:#fffaf0;transform:rotate(-90deg);transition:transform .3s}
 .entc.open .ent-chev{transform:rotate(90deg)}
 .rart{position:relative;display:block}.rmed{position:absolute;right:8px;bottom:8px;width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2.5px rgba(0,0,0,.55),0 3px 10px rgba(0,0,0,.5)}.rtag{position:absolute;left:8px;top:8px;white-space:nowrap}.rtag.rtb{top:auto;bottom:4px}.rart.has2 .rmed{bottom:24px}.rtag .tg{font-size:9.5px;padding:0 5px;margin-right:0;box-shadow:0 1px 6px rgba(0,0,0,.35)}   /* 16/12 : pochettes de « Reprendre » */
+sup.ord{font-size:.66em;line-height:0;vertical-align:baseline;position:relative;top:-.44em;letter-spacing:0;font-variant:normal;text-transform:none}.lt1.n+sup.ord{margin-left:.36em}   /* 23/12 : 1er, 2e, 12e… : le même exposant partout (voir ORD) */
 .tg{font-style:normal;font-size:10.5px;font-weight:650;padding:0 6px;border-radius:99px;margin-right:5px;vertical-align:1px;display:inline-block;line-height:1.6;font-family:-apple-system,system-ui,sans-serif}.tg.pr{color:#fff;background:color-mix(in srgb,var(--c1) 70%,#000)}
 .t2.etl{display:flex;flex-wrap:wrap;gap:2px 4px}.t2.etl .tg{margin-right:0}
 .tg.tsb{color:#fffaf0;background:linear-gradient(160deg,var(--c1),var(--c2))}   /* 21/12 : place dans la Louange de Minuit, même dégradé que les ronds du fil */
@@ -944,6 +945,22 @@ body.am-sea .am-lp{color:var(--gold)}
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 23/12 (demande du user) : une seule façon d'écrire 1er, 2e, 12e… dans toute l'appli : la fin en exposant. Dans les données on écrit toujours « 1er », « 2e », « 1re » ;
+   l'affichage s'en charge ici, partout (titres, notes, étiquettes, boutons, messages, études), y compris pour les chants ajoutés plus tard. Le texte lu (recherche, copie) reste « 1er ».
+   <ord-t> garde les espaces quand le parent est en flex. Pas de lookbehind : l'appli ne s'ouvrirait plus sur les vieux iPhone. */
+const ORD = /(^|[^\p{L}\d.,])(?:(\d{1,3})(ers?|[eè]?res?|i?èmes?|es?)|([IVX]{1,5})(er|i?ème|e))(?![\p{L}\d])/gu;
+const ordFin = x => x.replace(/^i?ème/, 'e').replace(/^[eè]re/, 're');
+const ordHTML = h => String(h).replace(ORD, (m, a, n, x, r, y) => `${a}${n || r}<sup class="ord">${ordFin(x || y)}</sup>`);   // texte déjà échappé, sans balise
+const ordU = t => String(t ?? '').replace(ORD, (m, a, n, x, r, y) => a + (n || r) + [...ordFin(x || y)].map(c => ({ e: 'ᵉ', r: 'ʳ', s: 'ˢ' }[c])).join(''));   // écran verrouillé, partage, images : pas de balise possible
+const ordNon = 'sup,ord-t,svg,script,style,textarea,select,[contenteditable]';
+function ordPose(n) {
+  if (n.nodeType === 3) { const t = n.data, p = n.parentElement; if (!/[\dIVX][erèi]/.test(t) || !p || p.closest(ordNon)) return;
+    const h = ordHTML(esc(t)); if (!h.includes('<sup')) return; const o = document.createElement('ord-t'); o.innerHTML = h; n.replaceWith(o); return; }
+  if (n.nodeType !== 1 || n.closest(ordNon)) return;
+  const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (/[\dIVX][erèi]/.test(w.currentNode.data)) L.push(w.currentNode);
+  L.forEach(ordPose);
+}
+ordPose(document.body); new MutationObserver(M => M.forEach(m => m.addedNodes.forEach(n => { if (n.isConnected) ordPose(n); }))).observe(document.body, { childList: true, subtree: true });
 const graph = s => String(s).match(/\P{M}\p{M}*/gu) || [];
 const fmt = s => { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
 const clamp01 = x => Math.max(0, Math.min(1, x || 0));
@@ -1057,25 +1074,25 @@ const RANGES = (() => {
   }
   return out;
 })();
-const rangeText = id => { const r = RANGES[id]; if (!r) return ''; return r.a <= TODAY ? `En cours · jusqu'au ${fmtD(r.b)}` : (r.a === r.b ? fmtD(r.a) : `${fmtD(r.a)} → ${fmtD(r.b)}`); };
+const rangeText = id => { const r = RANGES[id]; if (!r) return ''; return r.a <= TODAY ? `En cours · jusqu’au ${fmtD(r.b)}` : (r.a === r.b ? fmtD(r.a) : `${fmtD(r.a)} → ${fmtD(r.b)}`); };
 const SEASON_NOW = season(TODAY);
 const NEXT = (() => { for (let k = 1; k < 420; k++) { const s = season(TODAY + k); if (s !== SEASON_NOW) return { id: s, days: k }; } return null; })();
 
 /* ---------- Données (démo) ---------- */
 const PERIODS = {
-  annuel:{name:'Temps annuel',word:'Ⲣⲟⲙⲡⲓ',c:['#2f7d6d','#0f2d28'],desc:"Les airs de l'année, Adam et Watos."},
-  nayrouz:{name:'Nayrouz et la Croix',word:'Ⲡⲓⲥ̀ⲧⲁⲩⲣⲟⲥ',c:['#b23a3a','#3b0f12'],desc:"Le Nouvel An copte, jusqu'à la fête de la Croix."},
+  annuel:{name:'Temps annuel',word:'Ⲣⲟⲙⲡⲓ',c:['#2f7d6d','#0f2d28'],desc:"Les airs de l’année, Adam et Watos."},
+  nayrouz:{name:'Nayrouz et la Croix',word:'Ⲡⲓⲥ̀ⲧⲁⲩⲣⲟⲥ',c:['#b23a3a','#3b0f12'],desc:"Le Nouvel An copte, jusqu’à la fête de la Croix."},
   kiahk:{name:'Kiahk',word:'Ⲭⲟⲓⲁⲕ',c:['#d1a043','#22305e'],desc:"Le mois marial avant la Nativité, avec sa Psalmodie propre."},
   nativite:{name:'Nativité',word:'Ⲡⲓⲙⲓⲥⲓ',c:['#e6c27a','#6b3414'],desc:"De la Nativité à la Circoncision."},
   theophanie:{name:'Théophanie',word:'Ⲑⲉⲟⲫⲁⲛⲓⲁ',c:['#5aaed0','#0f3550'],desc:"Paramoun et Ghtas, le Baptême du Christ."},
   ninive:{name:'Jeûne de Ninive',word:'Ⲓⲱⲛⲁⲥ',c:['#4d6ea3','#141d36'],desc:"Trois jours de jeûne, deux semaines avant le Carême."},
   careme:{name:'Grand Carême',word:'Ϯⲛⲏⲥⲧⲓⲁ',c:['#6b4699','#1d1230'],desc:"Les 55 jours de jeûne avant Pâques, avec leurs airs propres."},
   rameaux:{name:'Rameaux',word:'Ⲱⲥⲁⲛⲛⲁ',c:['#6f9a3d','#1c2d10'],desc:"Samedi de Lazare et dimanche des Rameaux."},
-  pascha:{name:'Semaine Sainte',word:'Ⲡⲁⲥⲭⲁ',c:['#5a1a22','#0b0808'],desc:"La semaine de la Pâque, jusqu'au Samedi de la Joie."},
-  resurrection:{name:'Résurrection',word:'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',c:['#f1d898','#a8731f'],ink:'#3a2608',light:true,desc:"Les jours joyeux après Pâques, jusqu'à l'Ascension."},
-  pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],desc:"De l'Ascension à la descente de l'Esprit Saint."},
+  pascha:{name:'Semaine Sainte',word:'Ⲡⲁⲥⲭⲁ',c:['#5a1a22','#0b0808'],desc:"La semaine de la Pâque, jusqu’au Samedi de la Joie."},
+  resurrection:{name:'Résurrection',word:'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',c:['#f1d898','#a8731f'],ink:'#3a2608',light:true,desc:"Les jours joyeux après Pâques, jusqu’à l’Ascension."},
+  pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],desc:"De l’Ascension à la descente de l’Esprit Saint."},
   apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#3d8a95','#0f2a30'],tag:'#1f88c8',desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
-  assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#e6f2fb','#4a86c8'],ink:'#ffffff',tag:'#4a86c8',desc:"Quinze jours de jeûne jusqu'à l'Assomption."}
+  assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#e6f2fb','#4a86c8'],ink:'#ffffff',tag:'#4a86c8',desc:"Quinze jours de jeûne jusqu’à l’Assomption."}
 };
 const PERIOD_ORDER = ['annuel','nayrouz','kiahk','nativite','theophanie','ninive','careme','rameaux','pascha','resurrection','pentecote','apotres','assomption'];
 const COLS = {apprentissage:'Apprentissage', psaumes:'Psaumes', messe:'Extraits de messe', lectures:'Évangiles', taranim:'Chant', etudes:'Études bibliques'};
@@ -1199,33 +1216,33 @@ const TRACKS = [
   {id:'pek-laos-gar',dur:681,ti:"Ton peuple et Ton Église",cop:'Ⲡⲉⲕⲗⲁⲟⲥ ⲅⲁⲣ',p:'annuel',of:'liturgie',ch:'philopater',yt:'XcZB2zWNxBE'},
   {id:'fraction-careme',dur:324,ti:"Fraction du Grand Carême",cop:'',note:"En arabe",p:'careme',of:'liturgie',col:'messe',m:'fraction',ch:'antonios',yt:'6o1Kcw_uqW4'},
   {id:'evlogimenos',dur:385,ti:"Béni soit celui qui vient",cop:'Ⲉⲩⲗⲟⲅⲓⲙⲉⲛⲟⲥ',p:'rameaux',of:'liturgie',ch:'ayad',yt:'X8J9esmjKbI'},
-  {id:'ethve-ti-anastasis-2',dur:494,ti:"Au sujet de la Résurrection",cop:'Ⲉⲑⲃⲉ ϯⲁ̀ⲛⲁⲥⲧⲁⲥⲓⲥ',note:"Avant l'Épître, air de deuil",p:PS,sec:['Vendredi saint','Funérailles générales'],ch:'seminaire',yt:'6DwLGMO7-8g'},
+  {id:'ethve-ti-anastasis-2',dur:494,ti:"Au sujet de la Résurrection",cop:'Ⲉⲑⲃⲉ ϯⲁ̀ⲛⲁⲥⲧⲁⲥⲓⲥ',note:"Avant l’Épître, air de deuil",p:PS,sec:['Vendredi saint','Funérailles générales'],ch:'seminaire',yt:'6DwLGMO7-8g'},
   {id:'omonogenis-anton-ayad',dur:337,ti:"Ô Fils unique",cop:'Ⲟ̀ ⲙⲟⲛⲟⲅⲉⲛⲏⲥ',p:PS,sec:'Vendredi saint',ch:'antoniosayad',yt:'TYM5snYDfaw'},
   {id:'amanat-al-less-batanouny',dur:1116,ti:"La foi du bon larron",cop:'Ⲁ̀ⲣⲓⲡⲁⲙⲉⲩⲓ̀ ⲱ̀ Ⲡⲁϭⲟⲓⲥ',note:"En copte puis en arabe",p:PS,sec:'Vendredi saint',ch:'seminaire',yt:'W4KDcEC47wU'},
   {id:'ioudas-bakir-jeudi',dur:672,ti:"Judas, le transgresseur",cop:'Ⲓⲟⲩⲇⲁⲥ',note:"Aube du Jeudi saint, en grec puis en arabe",p:PS,sec:'Jeudi saint',ch:'seminaire',yt:'3xQKAUNWc2A'},
-  {id:'anok-pe-pikouji',dur:352,ti:"J'étais le plus petit de mes frères",cop:'Ⲁⲛⲟⲕ ⲡⲉ ⲡⲓⲕⲟⲩϫⲓ',note:"En arabe · Nuit de l'Apocalypse",p:PS,sec:'Samedi de la Joie',ch:'mounir',yt:'ZxoLbSmmLvc'},
-  {id:'psaume-151-villejuif',dur:291.15,ti:"J'étais le plus petit de mes frères",cop:'Ⲁⲛⲟⲕ ⲡⲉ ⲡⲓⲕⲟⲩϫⲓ',note:"En français, alléluias de la fin en copte · Nuit de l'Apocalypse 2026",p:PS,sec:'Samedi de la Joie',ch:'villejuif',yt:'rPJnM2gZQDQ'},
+  {id:'anok-pe-pikouji',dur:352,ti:"J’étais le plus petit de mes frères",cop:'Ⲁⲛⲟⲕ ⲡⲉ ⲡⲓⲕⲟⲩϫⲓ',note:"En arabe · Nuit de l’Apocalypse",p:PS,sec:'Samedi de la Joie',ch:'mounir',yt:'ZxoLbSmmLvc'},
+  {id:'psaume-151-villejuif',dur:291.15,ti:"J’étais le plus petit de mes frères",cop:'Ⲁⲛⲟⲕ ⲡⲉ ⲡⲓⲕⲟⲩϫⲓ',note:"En français, alléluias de la fin en copte · Nuit de l’Apocalypse 2026",p:PS,sec:'Samedi de la Joie',ch:'villejuif',yt:'rPJnM2gZQDQ'},
   {id:'ya-kol-al-soufouf',dur:656,ti:"Vous tous, chœurs célestes",cop:'Ⲛⲓⲭⲟⲣⲟⲥ ⲧⲏⲣⲟⲩ',note:"En arabe",p:'resurrection',of:'liturgie',ch:'seminaire',yt:'-eV4RWe0_Zw'},
   {id:'ya-kol-al-soufouf-seminaire',dur:450,ti:"Vous tous, chœurs célestes",cop:'Ⲛⲓⲭⲟⲣⲟⲥ ⲧⲏⲣⲟⲩ',note:"En arabe, les quinze premiers vers · chœur du Séminaire sous la direction d’Ibrahim Ayad (2015)",p:'resurrection',of:'liturgie',ch:'seminaire',ch2:'ayad',yt:'zoMLL5Abtew'},
   {id:'nakous-funerailles',dur:116,ti:'Versets du Nakous des funérailles générales',cop:'',p:PS,sec:'Funérailles générales',of:'funerailles',ch:M,col:AP,yt:'v0x2pLPDgGc'},
   {id:'ethve-ti-anastasis',dur:759,ti:'Au sujet de la Résurrection',cop:'Ⲉⲑⲃⲉ ϯⲁ̀ⲛⲁⲥⲧⲁⲥⲓⲥ',note:'Hymne paulinien de deuil',p:PS,sec:['Vendredi saint','Funérailles générales'],ch:M,col:AP,yt:'oGQeRhzAxMU'},
   {id:'thok-te-ti-gom',dur:817,ti:'À toi la puissance et la gloire',cop:'Ⲑⲱⲕ ⲧⲉ ϯϫⲟⲙ',note:'Louange de la Pâque',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'AVHCwOW8zD0'},
-  {id:'fai-etafenf',dur:549,ti:"Celui qui s'est offert",cop:'Ⲫⲁⲓ ⲉ̀ⲧⲁϥⲉⲛϥ',p:PS,sec:['Jeudi saint','Vendredi saint'],ch:M,col:AP,yt:'LMD_pStTPAw'},
+  {id:'fai-etafenf',dur:549,ti:"Celui qui s’est offert",cop:'Ⲫⲁⲓ ⲉ̀ⲧⲁϥⲉⲛϥ',p:PS,sec:['Jeudi saint','Vendredi saint'],ch:M,col:AP,yt:'LMD_pStTPAw'},
   {id:'tai-shouri',dur:713,ti:'Cet encensoir, air de deuil',cop:'Ⲧⲁⲓϣⲟⲩⲣⲓ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'w3Nrket1_e4'},
-  {id:'ti-shouri',dur:390,ti:"L'encensoir d'or, grand air de deuil",cop:'Ϯϣⲟⲩⲣⲓ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'vA2LNO8ag6A'},
+  {id:'ti-shouri',dur:390,ti:"L’encensoir d’or, grand air de deuil",cop:'Ϯϣⲟⲩⲣⲓ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'vA2LNO8ag6A'},
   {id:'ke-iperto-edribi',dur:704,ti:'Ke iperto, air Edribi',cop:'Ⲕⲉ ⲩ̀ⲡⲉⲣⲧⲟⲩ',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'RcPx7JXR9Xo'},
-  {id:'ke-iperto-oanagnosis',dur:174,ti:"Ke iperto et introduction de l'Évangile",cop:'Ⲕⲉ ⲩ̀ⲡⲉⲣⲧⲟⲩ · Ⲟ̀ⲁ̀ⲛⲁⲅⲛⲱⲥⲓⲥ',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'RnKTpDWVjMg'},
+  {id:'ke-iperto-oanagnosis',dur:174,ti:"Ke iperto et introduction de l’Évangile",cop:'Ⲕⲉ ⲩ̀ⲡⲉⲣⲧⲟⲩ · Ⲟ̀ⲁ̀ⲛⲁⲅⲛⲱⲥⲓⲥ',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'RnKTpDWVjMg'},
   {id:'trouhat-intro-conclusion',dur:416,ti:'Introduction et conclusion des commentaires (Tarh)',cop:'',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'9tqPloHro-8'},
   {id:'propheties-intro-conclusion',dur:267,ti:'Introduction et conclusion des prophéties',cop:'',note:'En copte',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'dWT23RlEYuQ'},
-  {id:'oukatikhisis',dur:677,ti:"Introduction et conclusion de l'homélie",cop:'Ⲟⲩⲕⲁⲧⲏⲭⲏⲥⲓⲥ',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'9yIgnZ2R7-s'},
-  {id:'lecture-evangile-copte',dur:1574,ti:"Apprendre à lire l'Évangile en copte",cop:'',note:'Air de deuil',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'yvZm_aPL6fs'},
+  {id:'oukatikhisis',dur:677,ti:"Introduction et conclusion de l’homélie",cop:'Ⲟⲩⲕⲁⲧⲏⲭⲏⲥⲓⲥ',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'9yIgnZ2R7-s'},
+  {id:'lecture-evangile-copte',dur:1574,ti:"Apprendre à lire l’Évangile en copte",cop:'',note:'Air de deuil',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'yvZm_aPL6fs'},
   {id:'ioudas',dur:462,ti:'Judas, pièce grecque',cop:'Ⲓⲟⲩⲇⲁⲥ',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'wX54I3GWFG0'},
   {id:'tou-dipnou',dur:246,ti:'À ta Cène mystique',cop:'Ⲧⲟⲩ ⲇⲓⲡⲛⲟⲩ',note:'En grec et en arabe',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'ePDGbPLFvXw'},
   {id:'tabkit-yahouza',dur:355,ti:'Reproches à Judas',cop:'',note:'En arabe',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'s62hdUonQ9w'},
   {id:'agios-hazayni',dur:956,ti:'Agios de deuil, air de la Crucifixion',cop:'Ⲁ̀ⲅⲓⲟⲥ',p:PS,sec:['Vendredi saint','Funérailles générales'],ch:M,col:AP,yt:'DSK2n8w3mBM'},
   {id:'pek-thronos',dur:1226,ti:'Ton trône, ô Dieu',cop:'Ⲡⲉⲕⲑ̀ⲣⲟⲛⲟⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'lxmzBD30ZNM'},
   {id:'omonogenis',dur:976,ti:'Ô Fils unique',cop:'Ⲟ̀ ⲙⲟⲛⲟⲅⲉⲛⲏⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'ROqXsyCfDSY'},
-  {id:'ti-epistoli',dur:677,ti:"L'Épître, air de deuil de la sixième heure",cop:'Ϯⲉ̀ⲡⲓⲥⲧⲟⲗⲏ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'Re1uaMd3dAw'},
+  {id:'ti-epistoli',dur:677,ti:"L’Épître, air de deuil de la sixième heure",cop:'Ϯⲉ̀ⲡⲓⲥⲧⲟⲗⲏ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'Re1uaMd3dAw'},
   {id:'amanat-al-less',dur:1755,ti:'La foi du bon larron',cop:'',note:'En arabe',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'2_kzAPL8F3Q'},
   {id:'lamentations-jeremie-2024',dur:1000,ti:'Lamentations de Jérémie, Vendredi saint 2024',cop:'',note:'En arabe',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'DyGLgZ3bC4w'},
   {id:'lamentations-jeremie-3',dur:895,ti:'Lamentations de Jérémie, chapitre 3',cop:'',note:'En arabe · 12e heure du Vendredi saint',p:PS,sec:'Vendredi saint',ch:'markmoheb',yt:'0x-9Zh46QeY'},
@@ -1361,7 +1378,7 @@ const TRACKS = [
   {id:'epiclese-basile-luka-maher',dur:363,ti:"Épiclèse et oraisons",cop:'Ⲧⲉⲛϩⲱⲥ ⲉ̀ⲣⲟⲕ',note:"Liturgie de saint Basile, jusqu’aux oblations · arabe et copte",p:'annuel',of:'liturgie',col:'messe',m:'epiclese',ch:'lukamaher',yt:'Jk6dFCP-ILY'},
   {id:'commemoration-basile-luka-maher',dur:549,ti:"Commémoration des saints et des défunts",cop:'Ⲉⲡⲓⲇⲏ ⲠϬⲟⲓⲥ',note:"Liturgie de saint Basile, jusqu’à l’action de grâce avant la fraction · copte et arabe",p:'annuel',of:'liturgie',col:'messe',m:'commemoration',ch:'lukamaher',yt:'Jk6dFCP-ILY'},
   {id:'fraction-basile-luka-maher',dur:468,ti:"Ô Maître, Seigneur notre Dieu",cop:'Ⲫ̀ⲛⲏⲃ Ⲡ̀Ϭⲟⲓⲥ ⲡⲉⲛⲛⲟⲩϯ',note:"Fraction de saint Basile, Notre Père et confession · arabe et copte",p:'annuel',of:'liturgie',col:'messe',m:'fraction',ch:'lukamaher',yt:'Jk6dFCP-ILY'},
-  {id:'lama-akoun-taaban',prive:1,dur:358.27,ti:"Jésus c'est Toi",cop:'',note:'En arabe · لما أكون تعبان',p:'annuel',col:'taranim',ch:null},
+  {id:'lama-akoun-taaban',prive:1,dur:358.27,ti:"Jésus c’est Toi",cop:'',note:'En arabe · لما أكون تعبان',p:'annuel',col:'taranim',ch:null},
   {id:'ma-main-prends-abraham',dur:193.79,ti:"Ma main prends dans la Tienne",cop:'',note:'En français',p:'annuel',col:'taranim',ch:'abraham'},
   {id:'comme-l-oiseau-abraham',dur:219.65,ti:"Comme l’oiseau",cop:'',note:'En français',p:'annuel',col:'taranim',ch:'abraham'},
   {id:'repentir-abraham',dur:197.29,ti:"Repentir",cop:'',note:'En français',p:'annuel',col:'taranim',ch:'abraham'},
@@ -1392,7 +1409,7 @@ const TRACKS = [
   {id:'ma-main-tienne-villejuif',dur:207.35,ti:"Ma main est dans la Tienne",cop:'',note:'En français',p:'annuel',col:'taranim',ch:null,yt:'xG3GE3q8nh8'},
   {id:'sept-fois-le-jour-villejuif',dur:392.51,ti:"Sept fois le jour",cop:'',note:'En français',p:'annuel',col:'taranim',ch:null,yt:'h5B0eiwT7GE'},
   {id:'etranger-dco',dur:293.18,ti:"Étranger",cop:'',note:'En français · poème du pape Shenouda III',p:'annuel',col:'taranim',ch:null,yt:'sc:dcoanbamarc/04-etranger'},
-  {id:'psaume-1',dur:90,ti:"Psaume 1 · Heureux l'homme",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'BOuxoTLWwFU'},
+  {id:'psaume-1',dur:90,ti:"Psaume 1 · Heureux l’homme",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'BOuxoTLWwFU'},
   {id:'psaume-2',dur:144,ti:"Psaume 2 · Pourquoi les nations ont-elles frémi",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'z9rztqaU4PU'},
   {id:'psaume-3',dur:102,ti:"Psaume 3 · Seigneur, pourquoi sont-ils si nombreux",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'IZypyiANZ_M'},
   {id:'psaume-4',dur:119,ti:"Psaume 4 · Lorsque je l’invoque",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/4-arabic-psalm-4'},
@@ -1411,7 +1428,7 @@ const TRACKS = [
   {id:'psaume-25',dur:135,ti:"Psaume 25 · Rends-moi justice, Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'Y6ZkjiS64Cs'},
   {id:'psaume-26',dur:274,ti:"Psaume 26 · Le Seigneur est ma lumière",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'OFtbjYr6T4Q'},
   {id:'psaume-28',dur:274,ti:"Psaume 28 · Apportez au Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'HBqgBeRLO3Y'},
-  {id:'psaume-29',dur:177,ti:"Psaume 29 · Je t'exalterai, Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'PRZjpLeW0Ew'},
+  {id:'psaume-29',dur:177,ti:"Psaume 29 · Je t’exalterai, Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'PRZjpLeW0Ew'},
   {id:'psaume-33',dur:289,ti:"Psaume 33 · Je bénirai le Seigneur en tout temps",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'WEwPn6jKKFg'},
   {id:'psaume-40',dur:160,ti:"Psaume 40 · Heureux celui qui comprend le pauvre",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'62ko-OlezEg'},
   {id:'psaume-42',dur:100,ti:"Psaume 42 · Rends-moi justice, Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/42-arabic-psalm-42'},
@@ -1422,7 +1439,7 @@ const TRACKS = [
   {id:'psaume-53',dur:70,ti:"Psaume 53 · Ô Dieu, en ton Nom, sauve-moi",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'pLRLrOJEAZY'},
   {id:'psaume-56',dur:149,ti:"Psaume 56 · Aie pitié de moi, ô Dieu, aie pitié de moi",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/56-arabic-psalm-56'},
   {id:'psaume-60',dur:106,ti:"Psaume 60 · Écoute, ô Dieu, ma supplication",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'vCUT1wzNC6U'},
-  {id:'psaume-62',dur:156,ti:"Psaume 62 · Dieu, mon Dieu, dès l'aurore",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'UcNk7sNwJwA'},
+  {id:'psaume-62',dur:156,ti:"Psaume 62 · Dieu, mon Dieu, dès l’aurore",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'UcNk7sNwJwA'},
   {id:'psaume-66',dur:95,ti:"Psaume 66 · Que Dieu ait compassion de nous",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/66-arabic-psalm-66'},
   {id:'psaume-69',dur:90,ti:"Psaume 69 · Ô Dieu, viens à mon secours",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'wx0sODC3-is'},
   {id:'psaume-83',dur:221,ti:"Psaume 83 · Que tes demeures sont aimées",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'ElNUmDaXYPo'},
@@ -1439,9 +1456,9 @@ const TRACKS = [
   {id:'psaume-100',dur:136,ti:"Psaume 100 · Je chanterai ta miséricorde et ta justice",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/100-arabic-psalm-100'},
   {id:'psaume-109',dur:116,ti:"Psaume 109 · Le Seigneur a dit à mon Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'CuTt_P1coTs'},
   {id:'psaume-110',dur:113,ti:"Psaume 110 · Je te confesserai, Seigneur, de tout mon cœur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/110-arabic-psalm-110'},
-  {id:'psaume-111',dur:124,ti:"Psaume 111 · Heureux l'homme qui craint le Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'HL_xjNEMITk'},
+  {id:'psaume-111',dur:124,ti:"Psaume 111 · Heureux l’homme qui craint le Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'HL_xjNEMITk'},
   {id:'psaume-112',dur:108,ti:"Psaume 112 · Enfants, louez le Seigneur",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'vCu3kIEqE7U'},
-  {id:'psaume-114',dur:110,ti:"Psaume 114 · J'ai aimé, car le Seigneur entend",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'-1whuUgb48A'},
+  {id:'psaume-114',dur:110,ti:"Psaume 114 · J’ai aimé, car le Seigneur entend",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'-1whuUgb48A'},
   {id:'psaume-115',dur:83,ti:"Psaume 115 · J’ai cru, c’est pourquoi j’ai parlé",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/115-arabic-psalm-115'},
   {id:'psaume-116',dur:33,ti:"Psaume 116 · Louez le Seigneur, toutes les nations",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/116-arabic-psalm-116'},
   {id:'psaume-117',dur:300,ti:"Psaume 117 · Confessez le Seigneur, car il est bon",cop:'',note:'En arabe',p:'annuel',col:'psaumes',ch:'seminaire',yt:'sc:powagih/117-arabic-psalm-117'},
@@ -1681,7 +1698,7 @@ const TRACKS = [
   {id:'madih-trinite-draveil',dur:498.95,ti:"Cantique de la Sainte Trinité",cop:'',note:"Psalie du 3e Hos · en arabe et en français",p:'kiahk',of:'tasbeha',ch:'draveil',ch2:'anbamarc',ch3:'abraham',yt:'JfAHUHYTNXM'},
   {id:'madih-al-sougoud-discoros',dur:539.61,ti:"Cantique de la Sainte Trinité",cop:'',note:"Psalie du 3e Hos · en arabe",p:'kiahk',of:'tasbeha',ch:'discoros',yt:'yPGmWp1gcp0'},
   {id:'madih-trois-jeunes-draveil',dur:606.64,ti:"Dieu éternel, avant les siècles",cop:'',note:"Cantique des trois jeunes saints · en arabe, en français et en copte",p:'kiahk',of:'tasbeha',ch:'draveil',ch2:'anbamarc',ch3:'abraham',yt:'JfAHUHYTNXM'},
-  {id:'eparthenos-seminaire',dur:114.31,ti:"Aujourd'hui la Vierge",cop:'Ⲏ̀ ⲡⲁⲣⲑⲉⲛⲟⲥ',note:"Hymne de la Nativité, en copte · chœur du Séminaire",p:'nativite',of:'liturgie',ch:'seminaire',ch2:'ayad',yt:'sc:hoserof/hymn-e-parthenos-eklirekia'},
+  {id:'eparthenos-seminaire',dur:114.31,ti:"Aujourd’hui la Vierge",cop:'Ⲏ̀ ⲡⲁⲣⲑⲉⲛⲟⲥ',note:"Hymne de la Nativité, en copte · chœur du Séminaire",p:'nativite',of:'liturgie',ch:'seminaire',ch2:'ayad',yt:'sc:hoserof/hymn-e-parthenos-eklirekia'},
   {id:'atayta-ila-dhabh-kamal',dur:197.67,ti:"Comme un agneau Tu as été au sacrifice",cop:'Ⲁⲕⲓ̀ ⲉ̀ⲡ̀ϧⲟⲗϧⲉⲗ',note:"Liturgie de saint Grégoire, jusqu’au début du récit de l’institution · en arabe",p:'annuel',of:'liturgie',col:'messe',m:'institution',ch:'philopater',yt:'sc:andrew-labeeb-4/du33r8ybnobz'},
   {id:'fraction-pere-vierge-arsanios',dur:271.14,ti:"Voici présent avec nous aujourd’hui",cop:'',note:"Fraction des fêtes de la Vierge et des anges, en arabe",p:'annuel',p2:'assomption',of:'liturgie',col:'messe',m:'fraction',ch:'arsanios',yt:'sc:jackoviic/stmary_feasts_fraction_frarsanios_elbaramousy'},
   {id:'intro-fraction-jeudi-saint-kamal',dur:692,ti:"Le sacrifice d’Isaac",cop:'',note:"Introduction à la fraction de saint Grégoire et fraction du Jeudi saint, en arabe",p:'annuel',p2:'pascha',sec:'Jeudi saint',of:'liturgie',col:'messe',m:'fraction',ch:'philopater',yt:'sc:andrew-labeeb-4/gregorian-intro-fraction-for-covenant-thursday-arabic-abouna-philopateir-kamal'},
@@ -1789,7 +1806,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '22.12.2026 · 2acd5fa532'; // remplacé par tools/build.sh
+const APP_VERSION = '23.12.2026 · bf3e9c48c6'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1867,7 +1884,7 @@ function tasTag(id) {
     const s = TASS[i], D = s[1] === 'psa' ? PSA : s[1] === 'the' ? THE : null;
     const j = D ? Object.keys(D).find(k => D[k].includes(id)) : '', lab0 = D ? (j && s[2] + (j === 'fete' ? '' : ' du ' + JOURS.find(x => x[0] === j)[2].toLowerCase())) : s[5].includes(id) && (s[1] === 'ouv' ? 'Ouverture' : s[2]);
     const tr = TR[id], genre = !/Hos$/.test(lab0 || '') ? '' : /^Lobsh/.test(tr.ti) ? 'Lobsh du ' : /^Psalie/.test(tr.note || '') ? 'Psalie du ' : /^Cantique/.test(tr.note || '') && !/^Cantique/.test(tr.ti) ? 'Cantique du ' : '', lab = lab0 && genre + lab0;   // 22/12 (user) : « Lobsh », « Psalie » et « Cantique » écrits dans l'étiquette, rien en gris à côté
-    if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab.replace(/\b1er /, '1ᵉʳ ').replace(/\b(\d)e /, '$1ᵉ '))}</i>`; }
+    if (lab) { const t = i / (n - 1); return `<i class="tg tsb" style="--c1:${tasPt(t)};--c2:${tasPt(t, .3)}">${esc(lab)}</i>`; }
   }
   return '';
 }
@@ -1879,7 +1896,7 @@ function rowHTML(tr, list, i, numbered, grip) {
   const etq = (!numbered || chP) && !/^(litv|period|col):/.test(L);   // dans une période ou une collection, la pastille serait la même pour tous ; Liturgie a la sienne (litRow)
   const autres = chP ? [tr.ch, tr.ch2, tr.ch3].filter(k => CH[k] && k !== chP).map(k => CH[k].name) : [];   // page d'un chantre : seulement ceux qui chantent avec lui
   const etu = L.startsWith('etudes:') && tr.col === 'etudes', parEt = etu && ((tr.ti.match(/\s*\(([^)]+)\)$/) || [])[1] || (tr.ch !== ETUDES_PAR && CH[tr.ch] && CH[tr.ch].name));   // 18/12 (user) : liste des études : ni « Étude biblique » ni Abouna Abraham à chaque ligne ; seul un autre orateur (Anba Louka) est nommé
-  const tas = etq ? tasTag(tr.id) : '', dit = tas && tr.ti.includes(tas.replace(/<[^>]+>/g, '').replace('1ᵉʳ', '1er').replace('ᵉ', 'e'));   // « Théotokie du jeudi », « Lobsh du 1er Hos », « Doxologies… » : le titre devient l'étiquette, rien n'est écrit deux fois
+  const tas = etq ? tasTag(tr.id) : '', dit = tas && tr.ti.includes(tas.replace(/<[^>]+>/g, ''));   // « Théotokie du jeudi », « Lobsh du 1er Hos », « Doxologies… » : le titre devient l'étiquette, rien n'est écrit deux fois
   const ligneE = tas && tr.cop ? `<div class="t2 etl">${perTags(tr)}${tas}</div>` : '';
   const sub = etu ? esc(parEt || '') : ligneE ? tra : etq ? (perTags(tr) + (tas || tra)) : [tra, nom].filter(Boolean).join(' · ');
   const t3 = chP ? (autres.length ? `<div class="t3 ell">avec ${esc(autres.join(' et '))}</div>` : '') : etq && nom ? `<div class="t3 ell">${chPics(tr)}${nom}</div>` : '';
@@ -2123,7 +2140,7 @@ const tasRGB = t => { t = Math.max(0, Math.min(1, t)); let k = 1; while (k < TAS
 const tasPt = (t, d = 0) => `rgb(${tasRGB(t).map(v => Math.round(v * (1 - d))).join(',')})`;
 // 1re lettre des étiquettes en Avva Marcos (comme ltEtape) ; chiffres 1-4 dessinés dans son style (tools/lettrines_chiffres.py)
 const LT_TAS = {'1': '1', '2': '2', '3': '3', '4': '4', A: 'Ⲁ', C: 'Ⲥ', D: 'Ⲇ', E: 'Ⲉ', H: 'Ⲏ', I: 'Ⲓ', K: 'Ⲕ', L: 'Ⲗ', M: 'Ⲙ', N: 'Ⲛ', O: 'Ⲟ', P: 'Ⲣ', T: 'Ⲧ', R: 'R', F: 'F', 'Ⲧ': 'Ⲧ'};
-const ltTas = n => LT_TAS[n[0]] ? `<span class="lt1${/\d/.test(n[0]) ? ' n' : ''}">${LT_TAS[n[0]]}</span>${copH(n.slice(1))}` : copH(n);   // 30/11 : le copte après la lettrine dans la police copte (comme les étiquettes)
+const ltTas = n => LT_TAS[n[0]] ? `<span class="lt1${/\d/.test(n[0]) ? ' n' : ''}">${LT_TAS[n[0]]}</span>${/\d/.test(n[0]) ? ordHTML(n).slice(1) : copH(n.slice(1))}` : copH(n);   // 30/11 : le copte après la lettrine dans la police copte (comme les étiquettes)
 function tasPeriodes() {
   return `<div class="tper">${[['annuel', 'Annuel'], ['kiahk', 'Kiahk']].map(([k, n]) => `<button class="${tasPer === k ? 'on' : ''}" data-tper="${k}" style="--pc:${PERIODS[k].c[0]};--pc2:${PERIODS[k].c[1]}"><i></i>${ltTas(n)}</button>`).join('')}</div>`;
 }
@@ -2251,9 +2268,9 @@ function renderHome() {
   <div class="hscroll">${chOrdre().map(([id, c]) => `<button class="chan" data-act="open" data-type="chanter" data-id="${id}">${avHTML(c)}<span>${esc(c.name)}</span></button>`).join('')}</div>
   <div class="sh"><h2>Offices et collections</h2></div>
   <div class="chips">${chipsHTML()}</div>
-  <div class="sh"><h2>L'année liturgique</h2><button data-act="tab" data-tab="periods">Tout voir</button></div>
+  <div class="sh"><h2>L’année liturgique</h2><button data-act="tab" data-tab="periods">Tout voir</button></div>
   <div class="pgrid">${[NEXT && NEXT.id, 'pascha', 'careme'].filter((v, i, a) => v && a.indexOf(v) === i && v !== SEASON_NOW).slice(0, 2).map(tileHTML).join('')}</div>
-  <p class="foot">Les nouveaux chants arrivent tout seuls avec les mises à jour de l'appli.</p>`;
+  <p class="foot">Les nouveaux chants arrivent tout seuls avec les mises à jour de l’appli.</p>`;
 }
 function chipsHTML() {
   // Pastilles à leur taille, dans un ordre qui remplit bien les lignes : apprentissage, offices dans l'ordre de la journée, messe, lectures, psaumes, chant (taranim), sacrements
@@ -2307,7 +2324,7 @@ function renderEtLivre(k) {
     ${ids.length ? ids.map((id, i) => rowHTML(TR[id], 'etudes:' + k, i, true)).join('') : '<p class="empty">Les études de ce livre arrivent bientôt.</p>'}`;
 }
 function renderPeriods() {
-  return `<h1>Périodes</h1><p class="lead">L'année liturgique copte. Les dates sont calculées pour cette année, Pâques comprise.</p>
+  return `<h1>Périodes</h1><p class="lead">L’année liturgique copte. Les dates sont calculées pour cette année, Pâques comprise.</p>
   <div class="pgrid">${PERIOD_ORDER.map(tileHTML).join('') + Object.keys(COL_TILES).map(colTileHTML).join('')}</div>
   <div class="sh"><h2>Offices et collections</h2></div>
   <div class="chips">${chipsHTML()}</div>`;
@@ -2554,7 +2571,7 @@ function noteHist(k, id) {
 function histHTML() {
   const h = histGet(); S.histIds = h.filter(x => x.k === 't').map(x => x.id); if (!h.length) return '';
   let n = 0;
-  const del = i => `<button class="hdel" data-act="hdel" data-i="${i}" aria-label="Retirer de l'historique">${ic('close', 16)}</button>`;
+  const del = i => `<button class="hdel" data-act="hdel" data-i="${i}" aria-label="Retirer de l’historique">${ic('close', 16)}</button>`;
   return `<div class="sh"><h2>Recherches récentes</h2><button data-act="hclr">Effacer</button></div>
   <div class="hist">${h.map((x, i) => {
     if (x.k === 't') return `<div class="hrow">${rowHTML(TR[x.id], 'hist', n++)}${del(i)}</div>`;
@@ -3527,7 +3544,7 @@ function setMediaSession(tr) {
   if (!('mediaSession' in navigator)) return;
   try {
     const ei = evImg(tr), src = ei ? new URL(ei, location.href).href : artData(tr);   // lecture : icône de l'évangéliste
-    navigator.mediaSession.metadata = new MediaMetadata({ title: tr.ti, artist: chName(tr), album: teinteDe(tr).name, artwork: src ? [ei ? { src, sizes: '520x667', type: 'image/jpeg' } : { src, sizes: '512x512', type: 'image/png' }] : [] });
+    navigator.mediaSession.metadata = new MediaMetadata({ title: ordU(tr.ti), artist: chName(tr), album: teinteDe(tr).name, artwork: src ? [ei ? { src, sizes: '520x667', type: 'image/jpeg' } : { src, sizes: '512x512', type: 'image/png' }] : [] });
     navigator.mediaSession.setActionHandler('play', play);
     navigator.mediaSession.setActionHandler('pause', pause);
     navigator.mediaSession.setActionHandler('nexttrack', () => next());
@@ -3676,7 +3693,7 @@ function progressHTML(done, total, pct, name) {
     <div class="pbar"><i style="width:${pct}%"></i></div>
     <div class="pinfo"><b>${pct} %</b><span>${done} / ${total}</span></div>
     <div class="pname ell">${esc(name)}</div>
-    <p class="grp-f">Garde l'appli ouverte pendant l'enregistrement.</p></div>`;
+    <p class="grp-f">Garde l’appli ouverte pendant l’enregistrement.</p></div>`;
 }
 async function importFiles(files) {
   importing = true;
@@ -3700,9 +3717,9 @@ async function importFiles(files) {
   attachTarget = null; importing = false;
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
   openSheet(`<div class="form center"><div class="okbig">${ic(ok.length ? 'check' : 'warn', 32)}</div>
-    <h3>${ok.length ? `${ok.length} chant${ok.length > 1 ? 's' : ''} enregistré${ok.length > 1 ? 's' : ''} dans l'appli` : 'Aucun chant enregistré'}</h3>
-    ${ok.length ? `<p class="grp-f">${mo(savedBytes)} copiés sur cet iPhone et vérifiés. Ils restent après la fermeture de l'appli, même sans connexion.</p>` : ''}
-    ${failed.length ? `<p class="warn">Pas pu enregistrer ${failed.length} fichier${failed.length > 1 ? 's' : ''} (espace plein ?) : ${failed.slice(0, 3).map(esc).join(', ')}${failed.length > 3 ? '…' : ''}. Ils se lisent jusqu'à la fermeture.</p>` : ''}
+    <h3>${ok.length ? `${ok.length} chant${ok.length > 1 ? 's' : ''} enregistré${ok.length > 1 ? 's' : ''} dans l’appli` : 'Aucun chant enregistré'}</h3>
+    ${ok.length ? `<p class="grp-f">${mo(savedBytes)} copiés sur cet iPhone et vérifiés. Ils restent après la fermeture de l’appli, même sans connexion.</p>` : ''}
+    ${failed.length ? `<p class="warn">Pas pu enregistrer ${failed.length} fichier${failed.length > 1 ? 's' : ''} (espace plein ?) : ${failed.slice(0, 3).map(esc).join(', ')}${failed.length > 3 ? '…' : ''}. Ils se lisent jusqu’à la fermeture.</p>` : ''}
     <button class="btn pri" data-act="closesheet">OK</button></div>`);
   render(true);
   loadStoredCount();
@@ -4384,10 +4401,10 @@ function partager(id, t) {
     ${S.part.t ? `<div class="gr part-min"><span>Commencer à ${fmt(S.part.t)}</span><button class="sw" role="switch" aria-checked="true" data-act="partmin" aria-label="Commencer à cette minute"></button></div>` : ''}
     <div class="part-b">${[['wa', 'WhatsApp', 'lyrics'], ['sms', 'Messages', 'lyrics'], ['copie', 'Copier', 'copy'], ['plus', 'Plus…', 'more']].map(([k, n, i]) => `<button data-act="partvia" data-v="${k}"><span>${ic(i, 22)}</span>${n}</button>`).join('')}</div></div>`);
 }
-function partVia(v) { const P = S.part; if (!P) return; const tr = TR[P.id], u = lienChant(P.id, P.avec ? P.t : 0), txt = `${tr.cop ? tr.cop + ' · ' : ''}${tr.ti}${chName(tr) ? ' — ' + chName(tr) : ''}`;
+function partVia(v) { const P = S.part; if (!P) return; const tr = TR[P.id], u = lienChant(P.id, P.avec ? P.t : 0), txt = `${tr.cop ? tr.cop + ' · ' : ''}${ordU(tr.ti)}${chName(tr) ? ' — ' + chName(tr) : ''}`;
   if (v === 'wa') location.href = 'https://wa.me/?text=' + encodeURIComponent(txt + '\n' + u);
   else if (v === 'sms') location.href = 'sms:&body=' + encodeURIComponent(txt + ' ' + u);
-  else if (v === 'plus' && navigator.share) navigator.share({ title: tr.ti, text: txt, url: u }).catch(() => {});
+  else if (v === 'plus' && navigator.share) navigator.share({ title: ordU(tr.ti), text: txt, url: u }).catch(() => {});
   else (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast(P.avec && P.t ? 'Lien copié : il ouvre le chant à ' + fmt(P.t) : 'Lien copié'), () => toast(u));
   closeSheet(); }
 { const q = new URLSearchParams(location.search), id = q.get('c');
@@ -4525,7 +4542,7 @@ async function dessinerCarte(x, style) {
   // en-tête : titre · minute, chantre
   g.fillStyle = couleurTxt; g.textBaseline = 'alphabetic';
   const hx = style === 'uni' ? 70 : 70, hy = style === 'photo' ? 90 : style === 'uni' ? 320 : 110;
-  { g.font = `600 38px ${fU}`; g.fillText(`${tr.ti} · ${fmt(x.t)}`, hx, style === 'uni' ? H - 330 : hy); g.globalAlpha = .75; g.font = `34px ${fU}`; g.fillText(chName(tr) || '', hx, (style === 'uni' ? H - 330 : hy) + 50); g.globalAlpha = 1; }
+  { g.font = `600 38px ${fU}`; g.fillText(`${ordU(tr.ti)} · ${fmt(x.t)}`, hx, style === 'uni' ? H - 330 : hy); g.globalAlpha = .75; g.font = `34px ${fU}`; g.fillText(chName(tr) || '', hx, (style === 'uni' ? H - 330 : hy) + 50); g.globalAlpha = 1; }
 
   // le passage
   const zoneB = style === 'uni' ? H - 420 : txtY1, maxW = W - 140; let fs = 72, L = [], haut = [];
@@ -4557,9 +4574,9 @@ document.addEventListener('click', e => { const el = e.target.closest('[data-act
   if (a === 'ppstyle') { S.pstyle = STYLES_P[(STYLES_P.indexOf(S.pstyle) + 1) % STYLES_P.length]; const im = el.querySelector('img'); im.style.opacity = .4; ppDessin().then(() => { im.style.opacity = 1; }); }
   if (a === 'ppvid') storyPassage(x, u);
   if (a === 'ppvidgo' && S.pvideo) { (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).catch(() => {});
-    navigator.share({ files: [S.pvideo], text: `${TR[x.id].ti} · ${fmt(x.t)} — ${u}` }).then(() => toast('Lien du passage copié'), () => {}); }
+    navigator.share({ files: [S.pvideo], text: `${ordU(TR[x.id].ti)} · ${fmt(x.t)} — ${u}` }).then(() => toast('Lien du passage copié'), () => {}); }
   if (a === 'ppgo') S.pcanvas.toBlob(b => { const f = new File([b], 'psalmodia-passage.jpg', { type: 'image/jpeg' }), tr = TR[x.id];
-    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: `${tr.ti} · ${fmt(x.t)} — ${u}` }).catch(() => {});
+    if (navigator.canShare && navigator.canShare({ files: [f] })) navigator.share({ files: [f], text: `${ordU(tr.ti)} · ${fmt(x.t)} — ${u}` }).catch(() => {});
     else { const a2 = document.createElement('a'); a2.href = URL.createObjectURL(b); a2.download = f.name; a2.click(); toast('Image enregistrée'); } }, 'image/jpeg', .92);
 }, true);
 
