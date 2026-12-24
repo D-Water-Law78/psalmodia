@@ -252,8 +252,10 @@ h1.uh1 + .ubande:not(.st){margin-top:14px}
 .row.is-cur .t1{color:var(--gold)}
 .num{width:24px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums;flex:none;display:grid;place-items:center}
 .dur{color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums}
-.dur.durl{display:flex;flex-direction:column;align-items:center;gap:0;line-height:1.12}.dur.durl .lgl{display:flex;gap:3px;margin-top:3px}   /* 27/11 : pastilles de langue (celles de la page d'essai), deux lignes au plus */
-.dur.durl small{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;line-height:1;padding:3px 4px;border-radius:4px;background:color-mix(in srgb,var(--gold) 18%,transparent);color:var(--gold);font-variant-numeric:normal;white-space:nowrap;font-family:-apple-system,system-ui,sans-serif}   /* 26/11 : langue(s) chantée(s) sous la durée */
+.dur.durl{display:flex;flex-direction:column;align-items:center;gap:4px;line-height:1.12;width:43px;flex:none}   /* 24/12 (idée du user) : carré de 4 cases au plus sous la durée, un logo par langue chantée, à la place des mots COPTE AR FR GREC */
+.lgq{display:grid;grid-template-columns:20px 20px;gap:3px}.lgq.un{grid-template-columns:20px}
+.lgq i{width:20px;height:20px;border-radius:5px;display:grid;place-items:center;font:700 10px/1 -apple-system,system-ui,sans-serif;letter-spacing:.02em;font-variant-numeric:normal;color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,transparent)}
+.lgq .l-cop{font:400 12.5px/1 var(--f-cop);letter-spacing:0}.lgq .l-gr{font-size:12px;letter-spacing:0}
 .nosnd{font-size:10px;letter-spacing:.04em;color:var(--faint);border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:1px}
 .fav{width:36px;height:36px;display:grid;place-items:center;color:var(--faint);flex:none}
 .fav.on{color:var(--gold)}
@@ -1824,7 +1826,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '24.12.2026 · 2a55e6d3b7'; // remplacé par tools/build.sh
+const APP_VERSION = '24.12.2026 · e806300dd2'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -1842,7 +1844,7 @@ const trArt = (tr, cls) => evImg(tr) ? `<div class="art ${cls}" style="backgroun
 const eq = () => '<span class="eq"><i></i><i></i><i></i></span>';
 // 26/11 : langues d'une version, lues dans ses paroles calées (copte = lignes à mots coptes, arabe, français chanté), en part du temps chanté ;
 // moins de 10 % = répons (Kyrie, Amen) : pas affiché. Grec : d'après la description. Sans paroles : la description.
-const LANGN = { cop: 'COPTE', ar: 'AR', fr: 'FR', gr: 'GREC', en: 'EN' }, LANGC = {};   // demande du user (26/11) : le copte en toutes lettres, les autres en abrégé
+const LANGN = { cop: 'Ϣ', ar: 'AR', fr: 'FR', gr: 'Ω', en: 'EN' }, LANGC = {};   // 24/12 (choix du user) : un logo par langue, copte Ϣ, AR, FR, grec Ω
 function langsDe(tr) {
   if (LANGC[tr.id]) return LANGC[tr.id];
   const txt = ((tr.note || '') + ' ' + (tr.ti || '')).toLowerCase(), grec = /grec/.test(txt) && !/copte/.test(txt);
@@ -1876,15 +1878,9 @@ const pastilles = tr => horsChants(tr) && tr.col !== 'taranim' ? [] : langsDe(tr
 const LANGM = { copte: 'cop', arabe: 'ar', 'français': 'fr', grec: 'gr', anglais: 'en' };
 const noteVue = tr => { if (!tr.note) return ''; const P = pastilles(tr), cites = [...tr.note.toLowerCase().matchAll(/(copte|arabe|français|grec|anglais)/g)].map(x => LANGM[x[1]]);
   return esc(tr.ch === 'draveil' || (P.length && cites.length && cites.every(k => P.includes(k))) ? sansLangue(tr.note) : tr.note); };
-const durHTML = tr => { const L = pastilles(tr), d = tr.dur ? fmt(tr.dur) : ''; const ls = (() => {   // 27/11 : deux lignes au plus — COPTE et GREC seuls sur leur ligne, AR, FR, EN côte à côte
-    if (L.length > 3) return [['cop', 'ar'], ['fr', 'gr', 'en']].map(g => g.filter(k => L.includes(k)).map(k => `<small>${LANGN[k]}</small>`).join(''));   // 23/12 (user) : quatre langues = COPTE AR / FR GREC, deux par ligne (trois de front poussaient l'étiquette sous la période)
-    const p = k => `<small>${LANGN[k]}</small>`, longs = L.filter(k => k === 'cop' || k === 'gr'), courts = L.filter(k => !longs.includes(k));
-    let lg = longs.map(k => [k]); if (courts.length) lg.push(courts);
-    if (lg.length > 2) { const g = lg.find(x => x[0] === 'gr'); lg = lg.filter(x => x !== g); lg[lg.length - 1] = [...lg[lg.length - 1], ...g]; }
-    lg.sort((a, b) => L.indexOf(a[0]) - L.indexOf(b[0]));
-    return lg.map(x => x.map(p).join(''));
-  })();   // deux lignes au plus : la hauteur des lignes ne change pas
-  return L.length ? `<span class="dur durl">${d}${ls.map(x => `<span class="lgl">${x}</span>`).join('')}</span>` : `<span class="dur">${d}</span>`; };
+const LANGQ = [['cop', 'copte'], ['ar', 'arabe'], ['fr', 'français'], ['gr', 'grec'], ['en', 'anglais']];   // ordre des cases : copte, arabe / français, grec
+const durHTML = tr => { const P = pastilles(tr), L = LANGQ.filter(x => P.includes(x[0])).slice(0, 4), d = tr.dur ? fmt(tr.dur) : '';
+  return L.length ? `<span class="dur durl">${d}<span class="lgq${L.length < 2 ? ' un' : ''}" role="img" aria-label="En ${L.map(x => x[1]).join(', ')}">${L.map(([k]) => `<i class="l-${k}" aria-hidden="true">${LANGN[k]}</i>`).join('')}</span></span>` : `<span class="dur">${d}</span>`; };
 // 27/11 : pastille(s) de période devant le sous-titre et 3e ligne photo + chantre, comme dans Liturgie (pour distinguer les versions d'un même chant)
 const perTagsL = tr => perTags(tr).split(/(?=<i class="tg)/).filter(Boolean);   // 16/12 : pochettes — 2e période en bas de l'image
 function perTags(tr) {
