@@ -1092,7 +1092,7 @@ const PERIODS = {
   resurrection:{name:'Résurrection',word:'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',c:['#f1d898','#a8731f'],ink:'#3a2608',light:true,desc:"Les jours joyeux après Pâques, jusqu’à l’Ascension."},
   pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],desc:"De l’Ascension à la descente de l’Esprit Saint."},
   apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#3d8a95','#0f2a30'],tag:'#1f88c8',desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
-  assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#e6f2fb','#4a86c8'],ink:'#ffffff',tag:'#4a86c8',tagx:'#5a9bdc',desc:"Quinze jours de jeûne jusqu’à l’Assomption."}
+  assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#e6f2fb','#4a86c8'],ink:'#ffffff',tag:'#4a86c8',tagx:'#6aaee8',desc:"Quinze jours de jeûne jusqu’à l’Assomption."}
 };
 const PERIOD_ORDER = ['annuel','nayrouz','kiahk','nativite','theophanie','ninive','careme','rameaux','pascha','resurrection','pentecote','apotres','assomption'];
 const COLS = {apprentissage:'Apprentissage', psaumes:'Psaumes', messe:'Extraits de messe', lectures:'Évangiles', taranim:'Chant', etudes:'Études bibliques'};
@@ -1824,7 +1824,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '24.12.2026 · 3218e3e3c3'; // remplacé par tools/build.sh
+const APP_VERSION = '24.12.2026 · 96833a1839'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
