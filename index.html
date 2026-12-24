@@ -1239,7 +1239,7 @@ const TRACKS = [
   {id:'lecture-evangile-copte',dur:1574,ti:"Apprendre à lire l’Évangile en copte",cop:'',note:'Air de deuil',p:PS,sec:'Toute la semaine',ch:M,col:AP,yt:'yvZm_aPL6fs'},
   {id:'ioudas',dur:462,ti:'Judas, pièce grecque',cop:'Ⲓⲟⲩⲇⲁⲥ',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'wX54I3GWFG0'},
   {id:'tou-dipnou',dur:246,ti:'À ta Cène mystique',cop:'Ⲧⲟⲩ ⲇⲓⲡⲛⲟⲩ',note:'En grec et en arabe',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'ePDGbPLFvXw'},
-  {id:'tabkit-yahouza',dur:355,ti:'Reproches à Judas',cop:'',note:'En arabe',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'s62hdUonQ9w'},
+  {id:'tabkit-yahouza',dur:355,ti:'Judas, le transgresseur',cop:'Ⲓⲟⲩⲇⲁⲥ',note:'En arabe',p:PS,sec:'Jeudi saint',ch:M,col:AP,yt:'s62hdUonQ9w'},
   {id:'agios-hazayni',dur:956,ti:'Agios de deuil, air de la Crucifixion',cop:'Ⲁ̀ⲅⲓⲟⲥ',p:PS,sec:['Vendredi saint','Funérailles générales'],ch:M,col:AP,yt:'DSK2n8w3mBM'},
   {id:'pek-thronos',dur:1226,ti:'Ton trône, ô Dieu',cop:'Ⲡⲉⲕⲑ̀ⲣⲟⲛⲟⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'lxmzBD30ZNM'},
   {id:'omonogenis',dur:976,ti:'Ô Fils unique',cop:'Ⲟ̀ ⲙⲟⲛⲟⲅⲉⲛⲏⲥ',p:PS,sec:'Vendredi saint',ch:M,col:AP,yt:'ROqXsyCfDSY'},
@@ -1824,7 +1824,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '24.12.2026 · 3db4d5e30a'; // remplacé par tools/build.sh
+const APP_VERSION = '24.12.2026 · 2a55e6d3b7'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
