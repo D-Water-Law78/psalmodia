@@ -503,8 +503,12 @@ body:not(.playing) .p-art .art{transform:scale(.8);box-shadow:0 12px 30px rgba(0
   transition:transform .45s var(--spring),opacity .35s ease}
 .ln.now{transform:none;opacity:1}
 /* 22/11 : longues paroles (études) : seules les lignes proches de l'écran sont dessinées (l'iPhone plantait sur 1 000 lignes) */
-.lyr.long .ln{--dist:4;content-visibility:auto;contain-intrinsic-size:auto 96px}
+.lyr.long{overflow-anchor:none}.lyr.long .ln{--dist:4}
+/* 25/12 : par blocs de 20 lignes ; seuls les blocs autour de l'écran (.vif) existent pour Safari. Avant, chaque changement de ligne lui faisait replacer
+   les 1 000 lignes (trois images de 40 ms sur le Mac, bien plus sur l'iPhone). */
+.bl:not(.vif){content-visibility:hidden}.bl:not(.vif) .ln{transform:none;opacity:1}.lyr.long .ln:not(.pres){transition:none}
 .lyr.dragging .ln{transition:none!important}
+.vfr.brut{display:block!important;color:var(--lo);word-spacing:var(--ws,0)}.vfr .nw{white-space:nowrap}
 .vcop{font-family:var(--f-cop);font-weight:700;font-size:var(--lfs);line-height:1.28;display:flex;flex-wrap:wrap;column-gap:.3em;row-gap:.08em}
 .vfr{font-weight:750;font-size:calc(var(--lfs) - 2px);line-height:1.2;letter-spacing:-.01em;display:flex;flex-wrap:wrap;column-gap:.26em}
 .var{font-family:var(--f-ar);font-weight:700;font-size:calc(var(--lfs) + 1px);line-height:1.45;display:flex;flex-wrap:wrap;column-gap:.28em;direction:rtl;text-align:right}
@@ -894,6 +898,7 @@ body:has(.ezm){overflow:hidden}body:has(.ezm)::before{background:none!important}
 .ezm-r{--ivory:#fff;--muted:rgba(255,255,255,.82);--faint:rgba(255,255,255,.7);--gold:#fff;--line:rgba(255,255,255,.16);--raised:rgba(255,255,255,.13);--wash:255,255,255;width:auto;padding-top:0}
 .ezm-r .ezl-e{padding-top:14px}.ezm-r .etcards{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.ezm-r .etc,.ezm-r .etnb{box-shadow:none;background:rgba(255,255,255,.13)}.ezm-r .etc mark{background:rgba(255,255,255,.3)}.ezm-r .sh:first-child{margin-top:0}.ezm-r .eth-n{color:#fff}
 .ezm-r #etr:not(:empty)+.ezm-vide{display:none}.ezm-vide p{margin:0 0 12px;font-size:16px;color:#fff}.ezm-vide div{display:flex;flex-wrap:wrap;gap:9px}.ezm-vide button{min-height:44px;padding:0 17px;border-radius:22px;background:rgba(255,255,255,.17);color:#fff;font-size:16px;font-weight:550}
+.ezl>.ezl-c{content-visibility:auto}   /* 25/12 : seules les études à l'écran sont dessinées (24 listes masquées d'un coup, c'était lourd) */
 /* lecteur d'étude (choix du user, 25/12) */
 #player.elc .p-bg{visibility:hidden}#player.elc .p-bg img{animation-play-state:paused}#player.elc .p-shade{background:linear-gradient(180deg,var(--e0) 0,var(--e0) 34%,var(--e1) 66%,var(--e2) 100%)}
 #player.elc{--lo:rgba(255,255,255,.62)}#player.elc .etcht{color:#fff}#player.elc .etcht span,#player.elc .p-times{color:rgba(255,255,255,.85)}#player.elc .ttch,#player.elc #pTitle .tt2{color:rgba(255,255,255,.88)}
@@ -909,6 +914,7 @@ body:has(.ezm){overflow:hidden}body:has(.ezm)::before{background:none!important}
 #player.elc #pTitle .tt1{font-family:var(--f-display);font-weight:400;font-size:27px}
 @media (max-height:740px){#player.elc[data-view="art"] .p-art .art:not(.entier){top:-62px}#player.elc[data-view="art"] .p-art .art.entier{height:42vh!important}}
 @media (min-height:741px){#player.elc[data-view="art"] #pTitle{margin-bottom:15px}#player.elc[data-view="art"] .etchp{margin-bottom:20px}#player.elc[data-view="art"] .p-main{height:108px}#player.elc[data-view="art"] .elc-b{margin-bottom:12px}}
+#player.elc .etchp button{-webkit-backdrop-filter:none;backdrop-filter:none}   /* 25/12 : fond uni derrière, un flou par carte ne se voyait pas et saccadait l'ouverture */
 /* @etudes-pages:css-fin */
 </style>
 <style>/* Onglet Liturgie : le fil de la messe */
@@ -1871,10 +1877,13 @@ function addTrack(t) {
   if (t.remote) t.remote = audioCopie(t.remote);
   TR[t.id] = t;
 }
+/* 25/12 : texte des études gardé sur l'iPhone comme les paroles des chants (sw.js) ; l'empreinte change avec le texte, seul un texte modifié est repris */
+const ETXT = {"etude-1samuel-01-02":"60d4e45a86","etude-1samuel-03-04":"c0f4a50d1e","etude-1samuel-05-06":"cd3c088ed5","etude-1samuel-07-08":"71f1e68014","etude-1samuel-09-10-05":"923eef8cbf","etude-1samuel-10-09":"53c4a16603","etude-1samuel-11":"25b0c661c3","etude-1samuel-12":"10ae71a8cd","etude-1samuel-13":"1df62c223e","etude-1samuel-14":"f2434a5e80","etude-1samuel-15":"26fc3b043a","etude-1samuel-16":"c8f57add8e","etude-1samuel-17":"b68c067867","etude-1samuel-18":"57b380b679","etude-1samuel-19":"0c82781447","etude-1samuel-20":"2beeb924a5","etude-1samuel-21":"b93c040064","etude-1samuel-22":"1f86bfd3b7","etude-1samuel-23":"5dea78b158","etude-1samuel-24":"9f8de2f9e1","etude-1samuel-25":"8aaf7f80a4","etude-1samuel-26-27":"00ce07f179","etude-1samuel-28-29":"97257432d2","etude-1samuel-30-31":"d29ecd833b","etude-2samuel-01-02":"cfea06863b","etude-2samuel-02-24-03":"9dbede32ff","etude-2samuel-03-05-04":"60e9c3bed9","etude-2samuel-05":"65921e5ac6","etude-2samuel-06":"9dd234a614","etude-2samuel-07":"183e7ee0ea","etude-2samuel-08-09":"6d4349ab1f","etude-2samuel-10-11":"ffbbf598b8","etude-2samuel-12-25":"53e1829899","etude-2samuel-12-25-13":"3c1cb4f5c8","etude-2samuel-13-23-14-21":"5084aaceed","etude-2samuel-14-21-15-5":"b8c9d9bb2f","etude-2samuel-15-5-16":"0a51214641","etude-2samuel-16":"b3b77928e9","etude-2samuel-17":"d5b74016da","etude-job-01-1-7":"97352fd2fc","etude-job-01-8-02-10":"43901969eb","etude-job-02-11-03-23":"989469dd80","etude-job-03-23-05-07":"b64c877b22","etude-job-05-07-06-20":"a9d516a3d9","etude-job-06-21-07":"e47fa0098f","etude-job-08-09-15":"0d53c6bd9b","etude-job-09-16-10-12":"b5e1eb616b","etude-job-10-13-11":"0713acaede","etude-job-12-13-22":"f5175eea90","etude-job-13-14":"73b1f73b42","etude-job-15":"2bf6562bc2","etude-job-16-17":"256d82cad3","etude-job-18-19":"dcfdd0a2ce","etude-job-20-21":"d28fbe0d49","etude-job-22-23":"5f4c39f08a","etude-job-24-26":"fbbba44e38","etude-job-27-28":"f7d59b4b86","etude-job-29-30":"c4da904897","etude-job-31-32":"cce747813f","etude-job-33-34":"005b46d8f0","etude-job-34-35":"0acb0ea391","etude-job-35-36":"4c9faeb082","etude-job-37-38":"fc1ca2946c","etude-job-38-39":"e122d2b039","etude-job-40-41":"985cde8b52","etude-job-41-42":"266a8d07b5"};   // {id: empreinte}, rempli par tools/paroles_site.py
+const etUrl = id => 'paroles/' + encodeURIComponent(id) + (ETXT[id] ? '-' + ETXT[id] + '.json' : '.json?v=' + encodeURIComponent(APP_VERSION));
+const etLire = id => { const lit = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject(r.status)); return lit(etUrl(id)).catch(e => ETXT[id] ? lit('paroles/' + encodeURIComponent(id) + '.json') : Promise.reject(e)); };
 function parolesLoin(tr, vue) {
   if (!tr.Lloin || tr.Lcharge) return; tr.Lcharge = 1;
-  fetch('paroles/' + encodeURIComponent(tr.id) + '.json?v=' + encodeURIComponent(APP_VERSION))
-    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+  etLire(tr.id)
     .then(j => {
       tr.L = prepL(j); delete tr.Lloin; tr._li = null; tr._k = null; syncSauve(tr);
       if (S.cur === tr.id) { if (vue && S.pview === 'art') S.pview = vue; renderPlayer(); }
@@ -1943,7 +1952,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '25.12.2026 · f3b9fc810e'; // remplacé par tools/build.sh
+const APP_VERSION = '25.12.2026 · 0dd283d1ed'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2952,7 +2961,7 @@ function load(id) {
   S.recent = [id, ...S.recent.filter(x => x !== id)].slice(0, 50); store.set('recent', S.recent);
   if (tr.Lloin) parolesLoin(tr, S.pview === 'lyrics' || S.pview === 'find' ? S.pview : null);
   if (!tr.L && (S.pview === 'lyrics' || S.pview === 'find')) S.pview = 'art';
-  renderPlayer(); setMediaSession(tr); versPreparer(tr);
+  renderPlayer(); if (tr.col === 'etudes') setTimeout(() => { if (S.cur === id) setMediaSession(tr); }, 350); else setMediaSession(tr); versPreparer(tr);
 }
 function play() {
   const tr = curTrack(); if (!tr) return;
@@ -3470,8 +3479,64 @@ function flip(r1, el) {
     setTimeout(() => { el.style.transition = ''; el.style.transformOrigin = ''; }, 600);
   });
 }
+let lyrGarde = null, lyrAvT;   // paroles de l'étude en cours, déjà construites
+function lyrHTML(items, L, ch) { const brut = items.length > 200;
+  const l = lyrLignes(items, L, ch, brut); if (!brut) return l.join('');
+  const fs = LSIZES[S.cfg.lsize] - 2, W = Math.max(200, ($('#pBody').clientWidth || 354)), h = it => { if (it.k === 'gap') return 0; const v = L.v[it.vi]; return 30 + Math.ceil(((v.w ? v.w.length * 6 : (v.ar || v.fr).length) * fs * .53 + fs * 2) / W) * fs * 1.2 + (v.w || v.ar ? Math.ceil(v.fr.length * 8 / W) * 21 : 0); };
+  let o = ''; for (let i = 0; i < l.length; i += 20) o += `<div class="bl" style="contain-intrinsic-size:auto ${Math.round(items.slice(i, i + 20).reduce((a, it) => a + h(it), 0))}px">${l.slice(i, i + 20).join('')}</div>`; return o; }
+// blocs autour de l'écran : allumés d'avance (un écran et demi de marge)
+function lyrBlocs(box, LY) { if (!LY.long) return; LY.bl = $$('.bl', box); if (LY.io) LY.io.disconnect();
+  LY.io = new IntersectionObserver(es => { const l = es.filter(e => e.target.classList.contains('vif') !== e.isIntersecting); if (!l.length || !box.isConnected) return;
+    const a = LY.lines[Math.max(0, LY.si)], y = a ? lyrHaut(a, box) : 0; l.forEach(e => e.target.classList.toggle('vif', e.isIntersecting));
+    const d = a && !box.classList.contains('free') ? lyrHaut(a, box) - y : 0; if (Math.abs(d) > .5) { box.scrollTop += d; LY.st = box.scrollTop; } }, { root: box, rootMargin: '150% 0px' });   /* un bloc du dessus prend sa vraie hauteur : la ligne dite ne bouge pas */ LY.bl.forEach(b => LY.io.observe(b)); }
+const lyrHaut = (el, box) => { let y = 0, e = el; const fin = box.firstElementChild; while (e && e !== fin) { y += e.offsetTop; e = e.offsetParent; } return y; };
+function lyrLignes(items, L, ch, brut) { let k = 0;
+  return items.map((it, ii) => {
+    const v = it.k === 'gap' ? null : L.v[it.vi]; let c = ''; if (v && ch) while (k < ch.length && (v.t ?? vStart(v) ?? 0) >= ch[k][0] - .5) { c += `<div class="etcht" data-act="etchap" data-i="${k}" role="button"><span>Épisode ${k + 1}</span>${esc(ch[k][1])}</div>`; k++; }   // titres des épisodes dans la transcription (choix du user, 18/12)
+    if (!v) return `<div class="ln gap" data-act="lseek" data-ii="${ii}"><span class="dots"><i></i><i></i><i></i></span></div>`;
+    if (v.w) return `<div class="ln" data-act="lseek" data-ii="${ii}"><div class="vcop">${v.w.map((w, wi) => `<span class="w" data-act="wseek" data-vi="${it.vi}" data-wi="${wi}">${w.g.map(g => `<span class="l">${g}</span>`).join('')}</span>`).join('')}</div><div class="tr">${esc(v.fr)}</div></div>`;
+    if (v.ar) return c + `<div class="ln rtl" data-act="lseek" data-ii="${ii}"><div class="var" lang="ar">${unitsOf(v).map((w, k) => `<span class="u" data-act="useek" data-vi="${it.vi}" data-k="${k}">${esc(w)}</span>`).join('')}</div><div class="tr">${esc(v.fr)}</div></div>`;
+    return c + `<div class="ln" data-act="lseek" data-ii="${ii}"><div class="vfr${brut ? ' brut' : ''}">${brut ? brutHTML(v) : motsHTML(v, it.vi)}</div></div>`;
+  }); }
+function lyrConstruire(tr) { const L = tr.L, items = lyricItems(L, tr.dur || 1), h = document.createElement('div');
+  h.innerHTML = `<div class="lyr" id="lyr"><div class="lyr-in">${lyrNote(tr, L)}${lyrHTML(items, L, ET_CHAP[tr.id])}</div></div><div class="hold-pill" id="holdPill" hidden></div>`;
+  const box = h.firstChild, avant = lyrDoigt; bindLyrDrag(box); const doigt = lyrDoigt; lyrDoigt = avant;
+  lyrGarde = { L, box, doigt, n: [...h.childNodes], LY: { items, lines: $$('.ln', box), ai: -2, si: -2, uKey: null, long: items.length > 200 } }; box.classList.toggle('long', lyrGarde.LY.long); lyrBlocs(box, lyrGarde.LY); }
+// lecteur ouvert sur la photo : les paroles se préparent pendant ce temps, une fois l'ouverture finie
+function lyrAvance() { clearTimeout(lyrAvT); lyrAvT = setTimeout(() => { const tr = curTrack(); if (S.full && !desk() && !S.sync && tr && tr.col === 'etudes' && tr.L && !(lyrGarde && lyrGarde.L === tr.L)) lyrConstruire(tr); }, 900); }
+function lyrRemettre(b, pl, tr) {
+  const G = lyrGarde, box = G.box; pl.dataset.view = 'lyrics'; LY = G.LY; lyrDoigt = G.doigt;
+  if (!box.isConnected) { b.style.animation = 'none'; b.classList.remove('has-hz'); b.replaceChildren(...G.n); b.offsetHeight; b.style.animation = ''; }
+  if (LY.lines[LY.ai]) clearUnits(LY.lines[LY.ai]);
+  LY.uKey = null; LY.ai = activeIdx(tr.L, S.t); LY.si = activeIdx(tr.L, S.t + LEAD); clearTimeout(returnT);
+  box.classList.remove('free'); box.classList.add('dragging'); if (LY.long) lyrEspace(box, b); placeLines(false);
+  requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('dragging')));
+}
+/* 25/12 : longues paroles : une ligne n'est découpée en mots que près de la ligne dite (ou quand on la touche) ; les autres sont du texte simple,
+   avec exactement les mêmes retours à la ligne (espace mesuré, mots à trait d'union jamais coupés) : 10 000 éléments de moins. */
+const motsHTML = (v, vi) => v.fr.split(/\s+/).map((w, k) => `<span class="u" data-act="useek" data-vi="${vi}" data-k="${k}">${esc(w)}</span>`).join('');
+const brutHTML = v => v.fr.split(/\s+/).map(w => /[-–—\/]./.test(w) ? `<span class="nw">${esc(w)}</span>` : esc(w)).join(' ');
+function motsLigne(i) { const el = LY.lines[i], q = el && el.firstElementChild; if (!q || !q.classList.contains('brut')) return; const it = LY.items[i]; q.classList.remove('brut'); q.innerHTML = motsHTML(activeL(curTrack()).v[it.vi], it.vi); }
+function motsPres(a) { if (!LY.long) return; const n = LY.lines.length - 1; if (LY.bl) for (let j = Math.floor(Math.max(0, a - 6) / 20); j <= Math.floor(Math.min(n, a + 16) / 20); j++) LY.bl[j].classList.add('vif');
+  for (let i = Math.max(0, a - 2); i <= Math.min(n, a + 10); i++) { motsLigne(i); LY.lines[i].classList.add('pres'); } }
+const lyrEsp = {};
+function lyrEspace(box, b) {   // espace entre les mots : le même que dans une ligne découpée
+  const n = LSIZES[S.cfg.lsize] + '|' + (S.big && desk()); b = b || $('#pBody'); if (lyrEsp[n] == null) { const e = document.createElement('div'); e.className = 'vfr'; e.style.cssText = 'display:block;position:absolute;visibility:hidden;white-space:pre'; e.innerHTML = '<span>n n n n n n n n n n n</span><br><span>nnnnnnnnnnn</span>'; $('#pTop').append(e);
+    const f = parseFloat(getComputedStyle(e).fontSize), [x, y] = [...e.querySelectorAll('span')].map(z => z.getBoundingClientRect().width); e.remove(); if (!x || !f) return; lyrEsp[n] = (.26 - (x - y) / 10 / f).toFixed(4) + 'em'; }
+  if (b.style.getPropertyValue('--ws') !== lyrEsp[n]) b.style.setProperty('--ws', lyrEsp[n]); }
+document.addEventListener('click', e => {   // mot touché dans une ligne encore en texte simple : on la découpe, puis on touche le mot
+  const q = e.target.closest('#lyr .brut'); if (!q || !LY || !e.isTrusted) return; const ln = q.closest('.ln'), i = LY.lines.indexOf(ln); if (i < 0) return;
+  e.stopPropagation(); e.preventDefault(); motsLigne(i); const u = document.elementFromPoint(e.clientX, e.clientY); (u && ln.contains(u) && u.closest('.u') || ln).click(); }, true);
 function renderPBody() {
   const tr = curTrack(), b = $('#pBody'), pl = $('#player');
+  /* 25/12 (études : « ça lague ») : une étude a plus de 1 000 lignes. Lecteur fermé = rien à dessiner ; même photo déjà là = on n'y touche pas ;
+     paroles déjà construites = on les remet telles quelles (avant : tout était refait, deux ou trois fois par toucher). */
+  const et = !!tr && tr.col === 'etudes' && !desk() && !S.sync, cle = et ? tr.id + '|' + S.pview : '';
+  if (et) lyrAvance();
+  if (et && !S.full) { pl.dataset.view = S.pview; LY = null; return; }
+  if (et && S.pview === 'art' && b.dataset.k === cle && b.querySelector('.p-art')) { pl.dataset.view = 'art'; LY = null; return; }
+  if (et && S.pview === 'lyrics' && tr.L) { if (!lyrGarde || lyrGarde.L !== tr.L) lyrConstruire(tr); lyrRemettre(b, pl, tr); b.dataset.k = cle; return; }
+  if (!et) lyrGarde = null; b.dataset.k = cle;
   pl.dataset.view = S.pview; LY = null;
   b.style.animation = 'none'; b.offsetHeight; b.style.animation = '';
   if (S.pview === 'art') { const E = tr.liv && ETUDES[tr.liv] && ETUDES[tr.liv].entier; b.innerHTML = `<div class="p-art">${E ? `<div class="art big entier" style="background:url(${E}) center/cover${ETUDES[tr.liv].fmt ? ';aspect-ratio:' + ETUDES[tr.liv].fmt : ''}" aria-hidden="true"></div>` : trArt(tr, 'big')}</div>`; return; }   // études : l'icône entière (user, 22/11)
@@ -3498,16 +3563,10 @@ function renderPBody() {
   if (!L) { b.innerHTML = `<div class="nolyr">Pas encore de paroles pour ce chant.<br>Envoie-moi le texte copte et la traduction, je les ajoute.</div>`; return; }
   const items = lyricItems(L, tr.dur || 1);
   b.classList.toggle('has-hz', !!hzData(tr));
-  b.innerHTML = `${hzHTML(tr)}<div class="lyr" id="lyr"><div class="lyr-in">${lyrNote(tr, L)}${items.map((it, ii) => {
-    if (it.k === 'gap') return `<div class="ln gap" data-act="lseek" data-ii="${ii}"><span class="dots"><i></i><i></i><i></i></span></div>`;
-    const v = L.v[it.vi];
-    if (v.w) return `<div class="ln" data-act="lseek" data-ii="${ii}"><div class="vcop">${v.w.map((w, wi) => `<span class="w" data-act="wseek" data-vi="${it.vi}" data-wi="${wi}">${w.g.map(g => `<span class="l">${g}</span>`).join('')}</span>`).join('')}</div><div class="tr">${esc(v.fr)}</div></div>`;
-    if (v.ar) return `<div class="ln rtl" data-act="lseek" data-ii="${ii}"><div class="var" lang="ar">${unitsOf(v).map((w, k) => `<span class="u" data-act="useek" data-vi="${it.vi}" data-k="${k}">${esc(w)}</span>`).join('')}</div><div class="tr">${esc(v.fr)}</div></div>`;
-    return `<div class="ln" data-act="lseek" data-ii="${ii}"><div class="vfr">${v.fr.split(/\s+/).map((w, k) => `<span class="u" data-act="useek" data-vi="${it.vi}" data-k="${k}">${esc(w)}</span>`).join('')}</div></div>`;
-  }).join('')}</div></div><div class="hold-pill" id="holdPill" hidden></div>`;
+  b.innerHTML = `${hzHTML(tr)}<div class="lyr" id="lyr"><div class="lyr-in">${lyrNote(tr, L)}${lyrHTML(items, L)}</div></div><div class="hold-pill" id="holdPill" hidden></div>`;
   const box = $('#lyr');
   LY = { items, lines: $$('.ln', box), ai: -2, si: -2, uKey: null, long: items.length > 200 };
-  box.classList.toggle('long', LY.long);
+  box.classList.toggle('long', LY.long); if (LY.long) { lyrEspace(box); lyrBlocs(box, LY); }
   LY.ai = activeIdx(L, S.t); LY.si = activeIdx(L, S.t + LEAD);
   box.classList.add('dragging'); placeLines(false);
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.remove('dragging')));
@@ -3537,8 +3596,8 @@ function activeIdx(L, t) { let ai = -1; LY.items.forEach((it, i) => { const s = 
 const LEAD = 0.3;
 function placeLines(animate) {
   const box = $('#lyr'); if (!box || !LY) return;
-  const lines = LY.lines, note = box.querySelector('.lyr-note'), a = Math.max(0, LY.si); lyrMarges(box);
-  const y = LY.si < 0 && note ? note.offsetTop : lines[a] ? lines[a].offsetTop : 0, d = y - box.scrollTop;
+  const lines = LY.lines, note = box.querySelector('.lyr-note'), a = Math.max(0, LY.si); lyrMarges(box); motsPres(a);
+  const y = LY.si < 0 && note ? note.offsetTop : lines[a] ? lyrHaut(lines[a], box) : 0, d = y - box.scrollTop;
   lyrAller(box, y);
   if (animate && !reduced && Math.abs(d) > .5) box.firstElementChild.animate([{ transform: `translate3d(0,${d.toFixed(1)}px,0)` }, { transform: 'translate3d(0,0,0)' }], { duration: 600, easing: 'cubic-bezier(.25,.85,.3,1)' });
   markLines();
@@ -3547,7 +3606,7 @@ function placeLines(animate) {
 function lyrMarges(box) { const h = box.clientHeight; if (LY.mh === h && LY.mz === HZ) return; LY.mh = h; LY.mz = HZ; const m = Math.round(h * (HZ ? 0.04 : 0.12)), i = box.firstElementChild; i.style.marginTop = m + 'px'; i.style.paddingBottom = Math.max(0, h - m - 60) + 'px'; }
 function lyrAller(box, y) { box.scrollTop = y; LY.st = box.scrollTop; }   // LY.st : place donnée par l'appli, pour reconnaître un défilement du doigt
 function markLines() {
-  const a = Math.max(0, LY.si);
+  const a = Math.max(0, LY.si); motsPres(a);
   if (!LY.long) {   // 25/12 : seulement les lignes qui changent
     const vu = LY.vu || (LY.vu = []);
     LY.lines.forEach((el, i) => { const d = Math.min(Math.abs(i - a), 4), lo = i < a - 5 || i > a + 14, k = d + (lo ? 10 : 0) + (i === LY.ai ? 100 : 0); if (vu[i] === k) return; vu[i] = k;
@@ -4684,6 +4743,8 @@ if (document.querySelector('link[rel=manifest]') && 'serviceWorker' in navigator
     else location.reload();
   });
   navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  // textes des études : ceux qui manquent sont pris en fond, un par un, une fois l'appli ouverte (3,5 Mo au plus, une seule fois)
+  setTimeout(() => navigator.serviceWorker.ready.then(r => { if (navigator.onLine !== false && r.active) r.active.postMessage({ etudes: listIds('etudes:tout').filter(id => ETXT[id]).map(id => new URL(etUrl(id), location.href).href) }); }).catch(() => {}), 6000);
 }
 /* ---------- 18/12 : choix du user sur l'appli d'essai (revue UX) ---------- */
 // Études : on reprend à la minute où l'on s'était arrêté (bandeau « Au début »), plein écran à la fin d'une étude
@@ -4694,8 +4755,9 @@ A.addEventListener('timeupdate', () => { const id = S.cur; if (!isEtude(id) || !
   const p = etPos(); if (A.currentTime > 20) { p[id] = Math.floor(A.currentTime); store.set('etPos', p); }
   if (A.currentTime / A.duration > 0.95) { const f = etFini(); if (!f.includes(id)) { f.push(id); store.set('etFini', f); } } });
 const _loadR = load;
-load = function (id) { _loadR(id); S.reprise = null; if (!isEtude(id)) return; const t = etPos()[id];
-  if (t > 20 && t < (TR[id].dur || 0) - 30) { S.t = t; seekWhenReady(t); S.reprise = { id, t, at: Date.now() }; updateUI(); renderPBody(); } };
+let epTouche = false;   // un épisode touché : c'est lui qui part, pas la reprise
+load = function (id) { _loadR(id); S.reprise = null; const t = isEtude(id) && !epTouche ? etPos()[id] : 0, ok = t > 20 && t < (TR[id].dur || 0) - 30; epTouche = false; if (!isEtude(id)) return;
+  if (ok) { S.t = t; seekWhenReady(t); S.reprise = { id, t, at: Date.now() }; updateUI(); renderPBody(); } };
 const _pbodyR = renderPBody;
 renderPBody = function () { _pbodyR(); const r = S.reprise; document.querySelectorAll('.rpband').forEach(x => x.remove());
   if (!r || r.id !== S.cur || Date.now() - r.at > 20000) return;
@@ -4971,7 +5033,7 @@ renderEtudes = function () {
   ${livres.map(k => { const ids = listIds('etudes:' + k); return ids.length ? `<div class="sh"><button class="shl" data-act="open" data-type="etliv" data-id="${k}"><h2>${ETUDES[k].fr}</h2>${ic('chev', 18)}</button></div>${ids.map((id, i) => rowHTML(TR[id], 'etudes:' + k, i, true)).join('')}` : ''; }).join('')}</div>`;
 };
 let ETIDX = null;
-const etIndex = () => ETIDX || (ETIDX = Promise.all(listIds('etudes:tout').map(id => fetch('paroles/' + encodeURIComponent(id) + '.json').then(r => r.ok ? r.json() : null).catch(() => null).then(d => ({ id, v: d ? d.v || [] : [] })))));
+const etIndex = () => ETIDX || (ETIDX = Promise.all(listIds('etudes:tout').map(id => etLire(id).catch(() => null).then(d => ({ id, v: d ? d.v || [] : [] })))));
 // 18/12 : recherche « à peu près » : tous les mots tapés, dans le désordre, avec des mots d'écart, sur une phrase ou deux qui se suivent ;
 // un mot trouve aussi ses variantes (combattu → combattre, combat) ; les passages les plus proches de ce qui est tapé d'abord.
 const ET_VIDES = new Set('le la les l de du des d un une et a au aux en est ce c ca qui que qu il elle ils elles on se s y ne n pas pour par sur dans avec mais ou donc je j tu nous vous me m te t lui leur son sa ses mon ma mes ton ta tes'.split(' '));
@@ -5196,9 +5258,9 @@ const ET_CHAP = {
   const ligneA = (tr, t) => { const L = activeL(tr); if (!L || !L.v) return ''; let v = null; for (const x of L.v) { if ((x.t ?? 0) <= t + .1) v = x; else if (v) break; } return (v || L.v[0] || {}).fr || ''; };
   const _rpb = renderPBody;
   renderPBody = function () { _rpb(); const tr = curTrack(); if (!tr || !isEtude(tr.id)) return; if (desk()) etMaj(true);
-    if (S.pview === 'lyrics' && chOf(tr.id)) { const L = activeL(tr), C = chOf(tr.id); if (L && L.v) {   // titres des chapitres dans la transcription (choix du user, 18/12)
-      const items = lyricItems(L, tr.dur || 1), lines = $$('#lyr .ln[data-ii]');
-      C.forEach((c, i) => { const el = lines.find(l => { const it = items[+l.dataset.ii], v = it && it.vi != null && L.v[it.vi]; return v && (v.t ?? 0) >= c[0] - .5; });
+    if (S.pview === 'lyrics' && chOf(tr.id) && LY && desk()) { const L = activeL(tr), C = chOf(tr.id); if (L && L.v) {   // titres des chapitres dans la transcription (choix du user, 18/12)
+      const items = LY.items, lines = LY.lines;
+      C.forEach((c, i) => { const el = lines[items.findIndex(it => { const v = it.vi != null && L.v[it.vi]; return v && (v.t ?? 0) >= c[0] - .5; })];
         if (el) el.insertAdjacentHTML('beforebegin', `<div class="etcht" data-act="etchap" data-i="${i}" role="button"><span>Épisode ${i + 1}</span>${esc(c[1])}</div>`); }); placeLines(false); } }
     // 18/12 (15 h) : encadré « Transcription » et pochette réduite retirés (demande du user ; idée gardée pour plus tard)
   };
@@ -5240,11 +5302,12 @@ const ET_CHAP = {
   const onglets = k => `<div class="ezm-t"><div role="tablist" aria-label="Livres" style="display:contents">${Object.keys(ETUDES).filter(x => listIds('etudes:' + x).length).map(x => `<button role="tab" aria-selected="${x === k}" data-ezl="livre" data-k="${x}">${ETUDES[x].fr}</button>`).join('')}</div><button class="ezm-i" data-ezl="liste" data-k="${k}" aria-label="Liste des études">${ic('list', 20)}</button></div>`;
   const vueCherche = () => `<div class="ezm-h"><div class="ezm-f"><label>${ic('search', 20)}<input id="etq" type="search" enterkeyhint="search" placeholder="Chercher un mot, un nom…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Chercher dans les études"></label><button data-ezl="fermer">Fermer</button></div></div>
       <div class="ezl-c ezm-r"><div class="ezl-e"><div id="etr"></div><div class="ezm-vide"><p>Dans les ${listIds('etudes:tout').length} études, à la minute près.</p><div>${ET_MOTS.map(x => `<button data-act="etmot" data-v="${x}">${x}</button>`).join('')}</div></div></div></div>`;
+  const carte = (id, i, L, f, cur) => { const t = posDe(id), fini = f.includes(id), e = t > 0 && !fini ? epA(id, t) : -1;
+    return `<section class="ezl-c${id === cur ? ' cur' : ''}" data-id="${id}"><div class="ezl-t"><div><h2>${titleTop(TR[id])}</h2><p>${info(id)}</p></div><button class="ezl-b" data-act="play" data-list="${L}" data-i="${i}" aria-label="${fini ? 'Réécouter' : t ? 'Continuer à ' + fmt(t) : 'Commencer'}">${ic('play', 19)}</button></div><div class="ezl-e">${chap(id).map((c, j) => `<button class="ezl-r${fini || j < e ? ' fait' : j === e ? ' ici' : ''}" data-ezl="ep" data-id="${id}" data-i="${j}">${esc(c[1])}</button>`).join('')}</div></section>`; };
   const vueLivre = k => { const L = 'etudes:' + k, ids = listIds(L), f = etFini(), cur = ids.find(x => !f.includes(x)) || ids[0], nf = ids.filter(x => f.includes(x)).length;
     return `<div class="ezm-h">${onglets(k)}
         <div class="ezm-q"><div><p>${parQui(k).map(q => `<button data-ezl="qui" data-k="${k}" data-c="${q}">${esc((CH[q] || {}).name || '')}</button>`).join('')}</p><small>${nf ? `${nf} sur ${ids.length} écoutée${nf > 1 ? 's' : ''}` : etN(ids.length)}</small></div><button class="ezm-i" data-ezl="chercher" aria-label="Chercher dans les études">${ic('search', 20)}</button></div></div>
-      <div class="ezl" data-k="${k}">${ids.map((id, i) => { const t = posDe(id), fini = f.includes(id), e = t > 0 && !fini ? epA(id, t) : -1;
-        return `<section class="ezl-c${id === cur ? ' cur' : ''}" data-id="${id}"><div class="ezl-t"><div><h2>${titleTop(TR[id])}</h2><p>${info(id)}</p></div><button class="ezl-b" data-act="play" data-list="${L}" data-i="${i}" aria-label="${fini ? 'Réécouter' : t ? 'Continuer à ' + fmt(t) : 'Commencer'}">${ic('play', 19)}</button></div><div class="ezl-e">${chap(id).map((c, j) => `<button class="ezl-r${fini || j < e ? ' fait' : j === e ? ' ici' : ''}" data-ezl="ep" data-id="${id}" data-i="${j}">${esc(c[1])}</button>`).join('')}</div></section>`; }).join('')}</div>`; };
+      <div class="ezl" data-k="${k}">${ids.map((id, i) => carte(id, i, L, f, cur)).join('')}</div>`; };
   const page = k => { const c = coul(k); livre = k;
     return `<div class="ezm${cherche ? ' cherche' : ''}" data-k="${k}" style="--a:${c[0]};--m:${c[1]};--b:${c[2]}"><div class="ezm-bg"><div style="background-image:url(${ETUDES[k].img})"></div></div><h1 class="ezm-v">${ETUDES[k].t}</h1><div class="ezm-b">${cherche ? vueCherche() : vueLivre(k)}</div></div>`; };
   const livreIci = () => { const k = livre || (TR[S.cur] && TR[S.cur].liv); return k && listIds('etudes:' + k).length ? k : Object.keys(ETUDES).find(x => listIds('etudes:' + x).length); };
@@ -5258,8 +5321,17 @@ const ET_CHAP = {
   const versIci = (c, doux) => { const e = $('.ezl-e', c), o = e && e.querySelector('.ici'); if (o) e.scrollTo({ top: o.offsetTop - 46, behavior: doux ? 'smooth' : 'auto' }); };
   const _rEz = render;
   const poser = () => { caleBas(); requestAnimationFrame(caleBas); const l = $('.ezl'); if (!l) return; const k = l.dataset.k; $$('.ezl-c', l).forEach(c => versIci(c));
-    const c = l.querySelector('.cur'); l.scrollLeft = posL[k] != null ? posL[k] : c ? milieu(l, c) : 0; l.addEventListener('scroll', () => { posL[k] = l.scrollLeft; }, { passive: true }); suivre(); };
-  render = function (keep) { _rEz(keep); if ($('.ezm')) poser(); };
+    const c = l.querySelector('.cur'); l.scrollLeft = posL[k] != null ? posL[k] : c ? milieu(l, c) : 0; l.addEventListener('scroll', () => { posL[k] = l.scrollLeft; davance(); }, { passive: true }); davance(); suivre(); };
+  /* 25/12 (« ça lague ») : lancer une étude ou un épisode ne refait plus toute la page : seulement la carte quittée ; et les boutons du lecteur sont redessinés une seule fois */
+  let surPlace = false, lot = 0, du = false;
+  render = function (keep) { if (surPlace && $('.ezl')) return; _rEz(keep); if ($('.ezm')) poser(); };
+  const _uiLot = updateUI; updateUI = function () { if (lot) { du = true; return; } _uiLot(); };
+  const enLot = f => { lot++; try { f(); } finally { if (!--lot && du) { du = false; updateUI(); } } };
+  const refaireCarte = id => { const o = id && $(`.ezl-c[data-id="${id}"]`); if (!o) return; const L = 'etudes:' + TR[id].liv, y = $('.ezl-e', o).scrollTop; o.outerHTML = carte(id, listIds(L).indexOf(id), L, etFini(), o.classList.contains('cur') ? id : ''); $(`.ezl-c[data-id="${id}"] .ezl-e`).scrollTop = y; };
+  const _plLot = playList; playList = function (key, i, shuffle) { if (!/^etudes:/.test(key) || desk()) return _plLot(key, i, shuffle);
+    const avant = S.cur; surPlace = !!$('.ezl') && !S.route.stack.some(x => x.type !== 'etliv'); try { enLot(() => _plLot(key, i, shuffle)); } finally { const q = surPlace; surPlace = false; if (q) { if (avant !== S.cur) refaireCarte(avant); suivre(); } } };
+  // les paroles de l'étude affichée (et de celles qu'on feuillette) sont lues d'avance : elles sont là quand on touche
+  let tAv = 0; const davance = () => { clearTimeout(tAv); tAv = setTimeout(() => { const l = $('.ezl'); if (!l) return; const m = l.scrollLeft + l.clientWidth / 2; $$('.ezl-c', l).forEach(c => { if (Math.abs(c.offsetLeft + c.offsetWidth / 2 - m) < c.offsetWidth * .6) parolesLoin(TR[c.dataset.id]); }); }, 250); };
   // la photo reste en place : seul le bas de la page change, tout de suite (l'iPhone n'ouvre le clavier que pendant le toucher)
   let lance = false;   // un passage ou une étude touché dans les résultats
   document.addEventListener('click', e => { if (e.target.closest('#etr button')) lance = true; }, true);
@@ -5277,8 +5349,10 @@ const ET_CHAP = {
     const p = c.querySelector('p'), x = info(S.cur); if (p.textContent !== x) p.textContent = x; };
   let sv = 0; A.addEventListener('timeupdate', () => { const n = Date.now(); if (n - sv > 900) { sv = n; suivre(); } });
   ['play', 'playing', 'pause'].forEach(ev => A.addEventListener(ev, () => setTimeout(suivre, 60)));
-  const allerA = (id, j) => { const t = chap(id)[j][0]; if (S.cur !== id) { const L = 'etudes:' + TR[id].liv; playList(L, listIds(L).indexOf(id), false); S.reprise = null; seekWhenReady(t); S.t = t; } else { seek(t); if (!S.playing) play(); } updateUI(); suivre(); };
-  const vaLivre = k => { livre = k; const st = S.route.stack, d = st[st.length - 1]; if (d && d.type === 'etliv') d.id = k; render(true); };
+  const allerA = (id, j) => { enLot(() => { const t = chap(id)[j][0]; if (S.cur !== id) { const L = 'etudes:' + TR[id].liv; epTouche = true; playList(L, listIds(L).indexOf(id), false); S.reprise = null; seekWhenReady(t); S.t = t; } else { seek(t); if (!S.playing) play(); } updateUI(); }); suivre(); };
+  const vaLivre = k => { livre = k; const st = S.route.stack, d = st[st.length - 1]; if (d && d.type === 'etliv') d.id = k; const m = $('.ezm'); if (!m) return render(true);
+    const c = coul(k), g = m.querySelector('.ezm-bg div'), im = `url(${ETUDES[k].img})`; m.dataset.k = k; ['--a', '--m', '--b'].forEach((n, i) => m.style.setProperty(n, c[i])); m.classList.toggle('cherche', cherche);   // 25/12 : la page reste, seuls la couleur, la photo (si elle change) et les études changent
+    if (g.dataset.im !== im) { g.dataset.im = im; g.style.backgroundImage = im; } m.querySelector('.ezm-v').textContent = ETUDES[k].t; m.querySelector('.ezm-b').innerHTML = cherche ? vueCherche() : vueLivre(k); poser(); };
   document.addEventListener('click', e => { const b = e.target.closest('[data-ezl]'); if (!b) return; e.stopPropagation(); e.preventDefault(); const k = b.dataset.k, a = b.dataset.ezl;
     if (a === 'ep') return allerA(b.dataset.id, +b.dataset.i);
     if (a === 'livre') return vaLivre(k);
