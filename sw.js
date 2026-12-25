@@ -1,6 +1,6 @@
 // Psalmodia hors connexion. La page est prise sur le réseau d'abord (pour avoir toujours la dernière version),
 // le reste en cache. Le cache « psalmodia-audio » (les chants enregistrés) n'est jamais effacé.
-const C = 'psalmodia-230744ccc3';
+const C = 'psalmodia-134e3f05c7';
 const KEEP = 'psalmodia-audio';
 // 25/12 : paroles en paquets (tools/paroles_site.py), gardés d'une version à l'autre ; seuls ceux qui ont changé sont retéléchargés
 const P = C.replace(/-[^-]*$/, '') + '-paroles', PAQ = /paroles\/p\d\d-[0-9a-f]{10}\.js/g, enVol = {};
