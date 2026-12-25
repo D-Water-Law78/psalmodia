@@ -118,6 +118,7 @@ h1{font-family:var(--f-display);font-weight:400;font-size:34px;letter-spacing:.0
 .art.xl{width:min(62vw,230px);aspect-ratio:1;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.45)}
 .plrow .art.xs{width:32px;height:32px;border-radius:7px}   /* pochette des playlists dans la Bibliothèque */
 .chzoom{border-radius:50%;cursor:zoom-in}
+img.chp,.chs img,img.rmed{-webkit-user-drag:none}   /* appui long = photo en grand, pas l'image qu'on déplace */
 .chz{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px 16px;cursor:zoom-out;
   background:rgba(var(--fade),0);-webkit-backdrop-filter:blur(0);backdrop-filter:blur(0);transition:background .3s,backdrop-filter .3s,-webkit-backdrop-filter .3s}
 .chz.on{background:rgba(var(--fade),.55);-webkit-backdrop-filter:blur(22px) saturate(1.2);backdrop-filter:blur(22px) saturate(1.2)}
@@ -1117,8 +1118,8 @@ const PERIODS = {
   rameaux:{name:'Rameaux',word:'Ⲱⲥⲁⲛⲛⲁ',c:['#6f9a3d','#1c2d10'],desc:"Samedi de Lazare et dimanche des Rameaux."},
   pascha:{name:'Semaine Sainte',word:'Ⲡⲁⲥⲭⲁ',c:['#5a1a22','#0b0808'],desc:"La semaine de la Pâque, jusqu’au Samedi de la Joie."},
   resurrection:{name:'Résurrection',word:'Ⲁⲛⲁⲥⲧⲁⲥⲓⲥ',c:['#f1d898','#a8731f'],ink:'#3a2608',light:true,desc:"Les jours joyeux après Pâques, jusqu’à l’Ascension."},
-  pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],desc:"De l’Ascension à la descente de l’Esprit Saint."},
-  apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#3d8a95','#0f2a30'],tag:'#1f88c8',desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
+  pentecote:{name:'Ascension et Pentecôte',word:'Ⲡⲉⲛⲧⲏⲕⲟⲥⲧⲏ',c:['#f5a83a','#a11a12'],tagx:'#d97a1c',desc:"De l’Ascension à la descente de l’Esprit Saint."},
+  apotres:{name:'Jeûne des Apôtres',word:'Ⲁⲡⲟⲥⲧⲟⲗⲟⲥ',c:['#39adae','#0d4054'],tagx:'#1f7f8c',desc:"De la Pentecôte à la fête des saints Pierre et Paul."},
   assomption:{name:'Jeûne de la Vierge',word:'Ⲙⲁⲣⲓⲁ',c:['#e6f2fb','#4a86c8'],ink:'#ffffff',tag:'#4a86c8',tagx:'#6aaee8',desc:"Quinze jours de jeûne jusqu’à l’Assomption."}
 };
 const PERIOD_ORDER = ['annuel','nayrouz','kiahk','nativite','theophanie','ninive','careme','rameaux','pascha','resurrection','pentecote','apotres','assomption'];
@@ -1853,7 +1854,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '25.12.2026 · e442d48427'; // remplacé par tools/build.sh
+const APP_VERSION = '25.12.2026 · be9bb236fb'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -4209,17 +4210,17 @@ function applyTheme() {
   const a = curAccent(); if (a) document.documentElement.dataset.accent = a.k; else delete document.documentElement.dataset.accent;
   const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = t.k === 'nacre' ? '#18294a' : t.bg;
 }
-function chZoom(el) {   // photo du chantre en grand, sur la page floutée ; elle part de la bulle et y revient
-  const c = CH[el.dataset.id], av = el.querySelector('.av'), r = av.getBoundingClientRect();
+function chZoom(id, r, rond = '50%') {   // photo du chantre en grand, sur la page floutée ; elle part de la photo touchée (r) et y revient
+  const c = CH[id]; if (!c || !c.img || $('.chz')) return;
   const big = c.img.replace('chantres/', 'chantres/grand/'), z = document.createElement('div');
   z.className = 'chz'; z.setAttribute('role', 'dialog'); z.setAttribute('aria-label', c.name);
-  const nC = listIds('chanter:' + el.dataset.id).length;
+  const nC = listIds('chanter:' + id).length;
   z.innerHTML = `<img alt="${esc(c.name)}"><div class="chz-n">${esc(c.name)}<small>${nC} chant${nC > 1 ? 's' : ''}</small></div>`;
   const im = z.querySelector('img'); im.src = big; im.onerror = () => { im.onerror = null; im.src = c.img; };
   document.body.append(z);
   const place = () => {   // départ : la bulle ; arrivée : centre de l'écran
     const w = Math.min(innerWidth - 32, 460), q = im.getBoundingClientRect(), k = r.width / q.width;
-    im.style.transform = `translate(${r.left + r.width / 2 - (q.left + q.width / 2)}px,${r.top + r.height / 2 - (q.top + q.height / 2)}px) scale(${k})`; im.style.borderRadius = '50%';
+    im.style.transform = `translate(${r.left + r.width / 2 - (q.left + q.width / 2)}px,${r.top + r.height / 2 - (q.top + q.height / 2)}px) scale(${k})`; im.style.borderRadius = rond;
     return w;
   };
   const go = () => { place(); void im.offsetWidth; z.classList.add('on'); im.style.transform = ''; im.style.borderRadius = ''; };
@@ -4342,7 +4343,7 @@ document.addEventListener('click', e => {
     case 'trsz': setCfg('trSize', +el.dataset.v); break;
     case 'theme': setTheme(el.dataset.v); break;
     case 'accent': setAccent(el.dataset.v); break;
-    case 'chzoom': chZoom(el); break;
+    case 'chzoom': { const av = el.querySelector('.av'); chZoom(el.dataset.id, (av || el).getBoundingClientRect(), av ? '50%' : '0'); break; }   // 25/12 : toucher la photo en haut de la page du chantre
     case 'chtri': store.set('chTri', el.dataset.v); render(true); break;
     case 'chfav': { const f = chFav(), k = el.dataset.id; store.set('chFav', f.includes(k) ? f.filter(x => x !== k) : [k, ...f]); render(true); break; }
     case 'litent': litEnt = !litEnt; render(true); break;
@@ -4526,14 +4527,28 @@ applyTheme();
 render();
 requestAnimationFrame(tick);
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
-(() => {   // 19/11 : appui long sur la bulle d'un prêtre célébrant = sa photo en grand (le toucher normal garde le filtre de ses chants)
-  let tm = 0, x0 = 0, y0 = 0, el = null, mange = false;
+(() => {   // 25/12 : appui long sur la photo d'un chantre, partout dans l'appli = sa photo en grand (le toucher normal ne change pas)
+  const parImg = {}; Object.entries(CH).forEach(([k, c]) => { if (c.img) parImg[c.img] = k; });
+  const de = (id, el, rond) => id && (CH[id] || {}).img && el ? { id, el, r: el.getBoundingClientRect(), rond } : null;
+  const sous = e => {   // quelle photo est sous le doigt ?
+    const t = e.target; if (!t.closest) return null;
+    const b = t.closest('.chan[data-id]'); if (b) return de(b.dataset.id, b.querySelector('.av'));
+    const av = t.closest('.av'), l = av && av.closest('[data-type="chanter"][data-id]'); if (l) return de(l.dataset.id, av);
+    const v = t.closest('.pv-s'), ph = v && v.querySelector('.pv-ph'); if (ph) return de(parImg[(ph.style.backgroundImage.match(/chantres\/[^"')]+/) || [])[0]], ph);
+    const h = t.closest('.chtop[data-ch]'); if (h) return t.closest('button') ? null : de(h.dataset.ch, h, '0');
+    const c = t.closest('[data-act="play"]'); if (!c) return null;   // petites photos des listes : 9 px de marge autour, sinon le doigt les manque
+    let m = null, d0 = 1e9; for (const im of c.querySelectorAll('img.chp,.chs img,img.rmed')) { const q = im.getBoundingClientRect(), dx = Math.abs(e.clientX - q.left - q.width / 2), dy = Math.abs(e.clientY - q.top - q.height / 2), d = Math.hypot(dx, dy); if (Math.max(dx, dy) <= q.width / 2 + 9 && d < d0) { d0 = d; m = im; } }
+    return m && de(parImg[m.getAttribute('src')], m); };
+  let tm = 0, x0 = 0, y0 = 0, p = null, mange = false, tenu = false;
   const stop = () => { clearTimeout(tm); tm = 0; };
-  document.addEventListener('pointerdown', e => { const b = e.target.closest('.qc.mini .chan'); if (!b || !(CH[b.dataset.id] || {}).img) return; el = b; x0 = e.clientX; y0 = e.clientY; stop(); tm = setTimeout(() => { tm = 0; mange = true; setTimeout(() => { mange = false; }, 900); chZoom(el); }, 450); }, { passive: true });
-  document.addEventListener('pointermove', e => { if (tm && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); }, { passive: true });
-  ['pointerup', 'pointercancel', 'scroll'].forEach(t => document.addEventListener(t, stop, { passive: true, capture: true }));
-  document.addEventListener('click', e => { if (mange && e.target.closest('.qc.mini .chan')) { mange = false; e.preventDefault(); e.stopPropagation(); } }, true);
-  document.addEventListener('contextmenu', e => { if (e.target.closest('.qc.mini .chan')) e.preventDefault(); });
+  addEventListener('pointerdown', e => { stop(); mange = tenu = false; if (e.button || !e.isPrimary) return; p = sous(e); if (!p) return; x0 = e.clientX; y0 = e.clientY;
+    tm = setTimeout(() => { tm = 0; mange = tenu = true; if (lpRow !== 'fait') clearTimeout(lpRow); navigator.vibrate?.(10); chZoom(p.id, p.el.isConnected ? p.el.getBoundingClientRect() : p.r, p.rond); }, 450); }, { passive: true, capture: true });   // avant les 520 ms du menu du chant
+  addEventListener('pointermove', e => { if (tm && Math.hypot(e.clientX - x0, e.clientY - y0) > 8) stop(); }, { passive: true, capture: true });
+  ['pointermove', 'touchmove', 'mousemove'].forEach(t => addEventListener(t, e => { if (tenu) e.stopImmediatePropagation(); }, { passive: true, capture: true }));   // photo ouverte, doigt encore posé : rien ne glisse dessous
+  // pas d'écoute de « scroll » : la page se réajuste seule après un changement de rubrique ; un vrai défilement envoie pointercancel
+  ['pointerup', 'pointercancel', 'touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { stop(); tenu = false; }, { passive: true, capture: true }));
+  addEventListener('click', e => { if (mange) { mange = false; e.preventDefault(); e.stopImmediatePropagation(); } }, true);   // le doigt se lève : ni lecture, ni page, ni changement de version
+  addEventListener('contextmenu', e => { if (mange || tm || e.target.closest && e.target.closest('.qc.mini .chan')) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 })();
 document.addEventListener('click', e => {   // Louange de Minuit : étape, jour, période, bulle d'un chantre
   const b = e.target.closest('[data-tst],[data-tj],[data-tper],[data-tqf]'); if (!b) return;
@@ -4695,7 +4710,7 @@ renderDetail = function (it) { const h = _detailCh(it); if (it.type !== 'chanter
   const top = ids.filter(id => n[id]).sort((x, y) => n[y] - n[x]).slice(0, 4);
   const img = c.img ? `url(chantres/grand/${it.id}.jpg), url(${c.img})` : '';
   const i0 = h.indexOf('<div class="hero">'), i1 = h.indexOf('\n  <div', i0);
-  return `<div class="chtop${img ? '' : ' sans'}" data-ch="${it.id}" style="${img ? `background-image:${img}` : ''}"><div class="chhero${img ? '' : ' sans'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button>
+  return `<div class="chtop${img ? '' : ' sans'}" data-ch="${it.id}"${img ? ` data-act="chzoom" data-id="${it.id}"` : ''} style="${img ? `background-image:${img}` : ''}"><div class="chhero${img ? '' : ' sans'}"><button class="perbk" data-act="back" aria-label="Retour">${ic('back')}</button>
       <div class="chh-in"><h1>${esc(c.name)}</h1><button class="chh-play" data-act="play" data-list="chanter:${it.id}" data-i="0" aria-label="Lecture">${ic('play', 26)}</button></div></div>
     <div class="chchips"><span>${ids.length} chant${ids.length > 1 ? 's' : ''}</span><button data-act="shufplay" data-list="chanter:${it.id}">${ic('shuffle', 14)}Aléatoire</button><button class="${on ? 'on' : ''}" data-act="chfav" data-id="${it.id}">${ic(on ? 'heartf' : 'heart', 14)}${on ? 'Favori' : 'Favori'}</button></div></div>
     ${top.length ? `<div class="sh"><h2>Les plus écoutés</h2></div>${top.map(id => rowHTML(TR[id], 'chanter:' + it.id, ids.indexOf(id), false)).join('')}<div class="sh"><h2>Tous ses chants</h2></div>` : ''}` + h.slice(i1 > 0 ? i1 : h.length); };
