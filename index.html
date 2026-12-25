@@ -1458,7 +1458,7 @@ const TRACKS = [
   {id:'meghalo-ayad',dur:1033,ti:"Le grand archiprêtre",cop:'Ⲙⲉⲅⲁⲗⲟⲩ',note:"Avec l’Agios, chœur des diacres de Paris",p:'careme',of:'liturgie',ch:'ayad',yt:'sc:user-247964288/meghalo'},
   {id:'doxologie-aube-samedi-joie-seminaire',dur:525,ti:"Lumière véritable",cop:'Ⲡⲓⲟⲩⲱⲓⲛⲓ ⲛ̀ⲧⲁⲫ̀ⲙⲏⲓ',note:"Doxologie de l’aube, en arabe",p:PS,sec:'Samedi de la Joie',ch:'seminaire',yt:'sc:robeir-samir/zoksologiat-baker-arabic-sabt-el-fara7'},
   {id:'aube-samedi-joie-seminaire',dur:1252,ti:"Psalie et théotokie du samedi",cop:'Ⲁϥϯ ⲙ̀ⲡ̀ⲟⲩⲛⲟϥ ⲛ̀ⲛⲉⲛⲯⲩⲭⲏ',note:"Aube du Samedi de la Joie, en arabe · la psalie propre du jour (5:22-9:36) est sans paroles",p:PS,sec:'Samedi de la Joie',ch:'seminaire',yt:'sc:christian-library/dfuu6dqlzv6u'},
-  {id:'louanges-samedi-joie-seminaire',dur:2240,ti:"3e Hos et Aripsalin",cop:'Ⲕⲥ̀ⲙⲁⲣⲱⲟⲩⲧ Ⲡ̀ⲟ̅ⲥ̅ Ⲫϯ ⲛ̀ⲧⲉ ⲛⲉⲛⲓⲟϯ',note:"Louanges du Samedi de la Joie, en copte et en arabe · l’air long d’Aripsalin (10:20-23:45) et Ⲧⲉⲛⲉⲛ (29:40-fin) sont sans paroles",p:PS,sec:'Samedi de la Joie',ch:'seminaire',yt:'sc:christian-library/el-tasabe7'},
+  {id:'louanges-samedi-joie-seminaire',dur:2240,ti:"3e Hos et Aripsalin",cop:'Ⲕⲥ̀ⲙⲁⲣⲱⲟⲩⲧ Ⲡ̀ⲟ̅ⲥ̅ Ⲫϯ ⲛ̀ⲧⲉ ⲛⲉⲛⲓⲟϯ',note:"Louanges du Samedi de la Joie, en copte et en arabe · la fin du 3e Hos, en air long (10:20-23:45), et Ⲧⲉⲛⲉⲛ (29:40-fin) sont sans paroles",p:PS,sec:'Samedi de la Joie',ch:'seminaire',yt:'sc:christian-library/el-tasabe7'},
   {id:'lamentations-jeremie-abraham',dur:620,ti:'Lamentations',cop:'',note:'En français et en arabe · 12e heure du Vendredi saint',p:PS,sec:'Vendredi saint',ch:'abraham',ch2:'anbamarc',yt:'sc:merael_2006/lamentations-de-jeremie-arabe'},
   {id:'pihmot-gar-long',dur:319,ti:"La grâce de Dieu le Père",cop:'Ⲡⲓϩ̀ⲙⲟⲧ ⲅⲁⲣ',note:"Air long, après l’Épître de saint Paul",p:'annuel',of:'liturgie',col:'messe',m:'parole',ch:'villejuif',yt:'sc:merael_2006/h-long'},
   {id:'psali-adam-nayrouz-philopater',dur:517,ti:"Je me prosterne vers Toi",cop:'Ϯⲛⲁⲟⲩⲱϣⲧ ⲙ̀ⲙⲟⲕ',note:"Psalie Adam du Nayrouz",p:'nayrouz',of:'tasbeha',ch:'philopater',yt:'sc:sotem-efnoti/7z7hhptfhvmd'},
@@ -1943,7 +1943,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '25.12.2026 · 6cb4c9b3d9'; // remplacé par tools/build.sh
+const APP_VERSION = '25.12.2026 · f3b9fc810e'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
