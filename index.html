@@ -1842,7 +1842,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '25.12.2026 · 10bbaf9415'; // remplacé par tools/build.sh
+const APP_VERSION = '25.12.2026 · 4534b457f2'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -3107,8 +3107,8 @@ function versPoints(tr) {
 }
 /* ---------- 24/12 : d'une version à l'autre, au même mot (demande du user) ----------
    Les deux textes sont alignés phrase par phrase, dans l'ordre du chant : mots coptes entre eux, mots arabes entre eux et, d'une langue à
-   l'autre, par la traduction française (la même partout, celle des PPT). Dans la phrase, on retrouve le mot puis la lettre chantée, et
-   l'avancée dans la vocalise de cette lettre. D'une langue à l'autre : le mot placé au même endroit de la phrase. */
+   l'autre, par la traduction française (la même partout, celle des PPT). Dans la phrase, on retrouve le mot chanté et on
+   le reprend à son début (25/12, demande du user : avant, on tombait au milieu du mot, à la même lettre). D'une langue à l'autre : le mot placé au même endroit de la phrase. */
 const VM_VIDES = new Set('les des une que qui est son ses sa la le du de et en un au aux ta ton tes ma mon mes nos vos leur leurs dans par pour sur avec nous vous toi moi lui elle ils elles ce cette ces cet mais car plus pas ne ni ou ô a à l d s n y c j t m qu il on se te me as ai soit sont'.split(' '));
 const vmFr = s => norm(s).split(/[^a-z]+/).filter(x => x.length > 1 && !VM_VIDES.has(x)).map(x => x.slice(0, 5));
 function vmTexte(tr) {   // lignes d'un chant, prêtes à comparer (gardé en mémoire)
@@ -3199,16 +3199,7 @@ function vmMots(tr, i) {   // début et fin de chaque mot chanté de la ligne i
   r.forEach((q, k) => { if (q.t == null) q.t = k ? r[k - 1].t : s; }); r.forEach((q, k) => q.e = Math.max(q.t, k + 1 < r.length ? r[k + 1].t : end)); return r;
 }
 const vmPlace = (ms, t) => { let k = 0; ms.forEach((q, i) => { if (q.t <= t + .001) k = i; }); const q = ms[k]; return [k, q.e > q.t ? clamp01((t - q.t) / (q.e - q.t)) : 0]; };
-function vmLettre(qa, qb, t) {   // même mot : même lettre, et même avancée dans la note tenue
-  const p = qa.e > qa.t ? clamp01((t - qa.t) / (qa.e - qa.t)) : 0;
-  if (!qa.w || !qb.w || !qa.w.g.length || !qb.w.g.length) return qb.t + p * (qb.e - qb.t);
-  const la = letterTimes(qa.w, qa.e), lb = letterTimes(qb.w, qb.e), ga = qa.w.g.map(x => norm(x)[0]), gb = qb.w.g.map(x => norm(x)[0]);
-  let k = 0; la.forEach((x, i) => { if (x <= t + .001) k = i; });
-  const P = vmSuite(ga, gb, (x, y) => x === y ? 1 : 0)[1], pk = P.find(x => x[0] === k);
-  if (!pk) { const av = P.filter(x => x[0] < k).pop(), ap = P.find(x => x[0] > k); return ap ? lb[ap[1]] : av ? lb[av[1]] : qb.t + p * (qb.e - qb.t); }
-  const ea = la[k + 1] ?? qa.e, eb = lb[pk[1] + 1] ?? qb.e;
-  return lb[pk[1]] + (ea > la[k] ? clamp01((t - la[k]) / (ea - la[k])) : 0) * (eb - lb[pk[1]]);
-}
+const vmDebut = (tr, t) => { let k = -1; tr.L && tr.L.v.forEach((v, i) => { const x = vStart(v); if (x != null && x <= t + .001) k = i; }); if (k < 0 || t > vmFin(tr, k) + .5) return t; const m = vmMots(tr, k); return m.length ? m[vmPlace(m, t)[0]].t : t; };   // début du mot chanté au temps t
 // Où en est b quand a est au temps t. ou : 'mot' (même mot), 'phrase' (même phrase, autre langue), 'proche' (phrase absente de b), 'duree' (pas de paroles)
 function vmTemps(a, b, t) {
   if (!a.L || !b.L) return { t: (a.dur && b.dur ? t / a.dur : 0) * (b.dur || 0), ou: 'duree' };
@@ -3222,13 +3213,13 @@ function vmTemps(a, b, t) {
     const y = q > k ? R[q][0] : Math.min(B.length - 1, R[q][R[q].length - 1] + 1); return { t: B[y].s, ou: 'proche', l: B[y].i };
   }
   const x = A[k], ys = R[k].map(j => B[j]), ma = vmMots(a, x.i), [wi, wp] = vmPlace(ma, t);
-  // même langue : le mot, puis la lettre
+  // même langue : le même mot, repris à son début
   for (const g of ['cop', 'ar']) {
     if (!x[g].some(q => q[1] === wi)) continue;
     const suiteB = ys.flatMap(y => y[g].map(q => [q[0], q[1], y])); if (!suiteB.length) continue;
     const P = vmSuite(x[g], suiteB, eg[g])[1]; if (P.length < Math.min(x[g].length, suiteB.length) * .4) continue;
     const ia = x[g].findIndex(q => q[1] === wi), pr = P.find(q => q[0] === ia), mot = q => vmMots(b, q[2].i)[q[1]];
-    if (pr) return { t: vmLettre(ma[wi], mot(suiteB[pr[1]]), t), ou: 'mot', l: suiteB[pr[1]][2].i };
+    if (pr) return { t: mot(suiteB[pr[1]]).t, ou: 'mot', l: suiteB[pr[1]][2].i };
     const ap = P.find(q => q[0] > ia), av = P.filter(q => q[0] < ia).pop();   // mot chanté autrement ici : à sa place entre ses deux voisins
     const jb = av && ap ? av[1] + Math.max(1, Math.round((ia - av[0]) * (ap[1] - av[1]) / (ap[0] - av[0]))) : ap ? Math.max(0, ap[1] - (ap[0] - ia)) : Math.min(suiteB.length - 1, av[1] + ia - av[0]);
     return { t: mot(suiteB[jb]).t, ou: 'phrase', l: suiteB[jb][2].i };
@@ -3247,12 +3238,12 @@ function vmTemps(a, b, t) {
   return { t: z.t, ou: 'phrase', l: z.y.i };
 }
 let versAncre = null;   // d'où l'on est parti : passer d'une version à l'autre plusieurs fois de suite ne fait pas glisser l'endroit, et revenir rend l'endroit exact
-function versChanger(id) {   // autre version du même chant : même mot, même lettre (vmTemps)
+function versChanger(id) {   // autre version du même chant : même mot de la même phrase, repris à son début (vmTemps)
   let a = curTrack(), b = TR[id]; if (!a || !b || a === b) return;
   const attend = veut != null && !sonProche();   // le son n'a pas encore pris le temps demandé (deux changements à la suite) : l'endroit voulu, pas 0:00
   let now = au(a) && A.readyState >= 1 && !attend ? A.currentTime : S.t;
   const ici = a, la = now, V = versAncre; if (V && V.sur === a.id && Math.abs(now - V.t) < 2.5 && TR[V.a]) { a = TR[V.a]; now = V.now; }
-  let r = a === b ? { t: now, ou: 'mot' } : vmTemps(a, b, now); const jouait = S.playing;
+  let r = a === b ? { t: vmDebut(b, now), ou: 'mot' } : vmTemps(a, b, now); const jouait = S.playing;
   if (a !== ici && (r.ou === 'proche' || r.ou === 'autre')) { const r2 = vmTemps(ici, b, la); if (r2.ou === 'mot' || r2.ou === 'phrase') { r = r2; a = ici; now = la; } }   // absent du chant de départ, mais présent dans celui qu'on écoute
   const fin = Math.max(0, (b.dur || 0) - 1), t = Math.max(0, fin ? Math.min(r.t, fin) : r.t);
   versAncre = { a: a.id, now, sur: id, t };
