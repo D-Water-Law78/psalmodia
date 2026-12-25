@@ -865,6 +865,51 @@ body.am-sea .am-lp{color:var(--gold)}
 #player.player-etchap:not(.ctl-hidden):not(.syncing) .lyr{--ma:40%;--mb:57%}   /* les paroles s'effacent au-dessus des chapitres */
 .etcht{margin:26px 0 12px;font-family:var(--f-display);font-size:24px;line-height:1.2;color:#f3c768;cursor:pointer}.etcht span{display:block;font:700 11px -apple-system,system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:2px}   /* titre de chapitre dans la transcription d'une étude */
 .sc-track .etck{position:absolute;top:-1px;bottom:-1px;width:2px;margin-left:-1px;background:rgba(0,0,0,.55);pointer-events:none;z-index:2}
+/* @etudes-pages:css */
+/* 25/12 : Études : une grande page par livre, chacune dans sa couleur (choix du user) ; les épisodes se voient avant d'ouvrir le lecteur */
+body:has(.ezm){overflow:hidden}body:has(.ezm)::before{background:none!important}body:has(.ezm) main{padding-bottom:0!important}body:has(.ezm) .dock-fade{display:none}
+.ezm{--w:min(100vw,440px);--ph:min(calc(var(--w)*.977),44vh,calc(100vh - 436px));--s:max(calc(env(safe-area-inset-top,0px) - 8px),0px);position:relative;z-index:1;color:#fff}
+.ezm-bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--a) 0,var(--a) calc(var(--ph) + 20px),var(--m) calc(var(--ph) + 190px),var(--b) 100%)}
+.ezm-bg div{position:absolute;left:0;right:0;top:0;height:var(--w);background:center 0/var(--w) auto no-repeat;transform:translateY(calc(var(--ph) - var(--w)*.977));-webkit-mask-image:linear-gradient(#000 84%,transparent 100%);mask-image:linear-gradient(#000 84%,transparent 100%)}
+/* Job : l'icône entière, sous la découpe de l'iPhone (sinon elle cache le visage du Christ), sur la teinte de son fond */
+.ezm[data-k="job"] .ezm-bg{background:linear-gradient(180deg,#b65534 0,#b65534 calc(var(--ph) - 6px),var(--a) calc(var(--ph) + 70px),var(--m) calc(var(--ph) + 190px),var(--b) 100%)}
+.ezm[data-k="job"] .ezm-bg div{--j:calc(var(--ph) - var(--s) - 6px);top:var(--s);transform:none;height:var(--j);background-size:var(--j) auto;-webkit-mask-image:linear-gradient(transparent 0,#000 7px,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(transparent 0,#000 7px,#000 calc(100% - 26px),transparent 100%)}
+.ezm-h{padding-top:calc(var(--ph) - 16px - env(safe-area-inset-top,0px))}.ezm-v{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+.ezm-t{display:flex;align-items:center;gap:8px;margin:0 0 6px;padding-top:4px}.ezm-t [role=tab]{min-height:44px;padding:0 17px;border-radius:22px;font-size:16px;font-weight:650;color:#fff;background:rgba(12,12,16,.62)}.ezm-t [aria-selected=true]{background:#fff;color:#111}
+.ezm-i{flex:none;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:auto;border-radius:50%;background:rgba(255,255,255,.17);color:#fff}
+.ezm-q{display:flex;align-items:center;gap:8px;margin:0 0 9px;color:#fff}.ezm-q>div{flex:1;min-width:0}.ezm-q p{display:flex;gap:0 16px;margin:0;white-space:nowrap}.ezm-q p button{min-height:26px;padding:0;color:inherit;font-size:clamp(14px,3.73vw,15.5px);font-weight:650}.ezm-q small{display:block;font-size:14.5px;line-height:1.25;color:rgba(255,255,255,.92)}
+.ezl{box-sizing:border-box;display:flex;gap:10px;align-items:stretch;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;scrollbar-width:none;margin:0 -16px;padding:0 16px}.ezl::-webkit-scrollbar,.ezl-e::-webkit-scrollbar{display:none}
+.ezl-c{flex:none;box-sizing:border-box;display:flex;flex-direction:column;width:clamp(330px,calc(100vw - 62px),378px);height:100%;padding:13px 18px 0;border-radius:26px;overflow:hidden;scroll-snap-align:center;background:color-mix(in srgb,var(--b) 62%,transparent);color:#fff}
+.ezl-t{flex:none;display:flex;align-items:center;gap:12px;padding-bottom:7px}.ezl-t>div{flex:1;min-width:0}.ezl-t h2{margin:0 0 2px;font:400 25px/1.1 var(--f-display);color:#fff}.ezl-t p{margin:0;font-size:15px;color:rgba(255,255,255,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ezl-b{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;padding:0;border-radius:50%;background:#fff;color:#111}
+.ezl-e{flex:1;min-height:0;position:relative;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;margin:0 -18px;padding:4px 18px 26px;-webkit-mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 40px),transparent)}
+.ezl-r{display:block;width:100%;min-height:44px;padding:9px 0;text-align:left;font-size:17px;font-weight:550;line-height:1.25;color:#fff}.ezl-r.fait{color:rgba(255,255,255,.66)}.ezl-r.ici{width:calc(100% + 24px);margin-inline:-12px;padding-inline:12px;border-radius:12px;font-weight:750;background:rgba(255,255,255,.18)}
+.ezl-st{font:400 25px/1.2 var(--f-display);color:var(--ivory);margin:2px 0 10px}.ezl-sr{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;text-align:left;color:var(--ivory);border-top:1px solid rgba(var(--wash),.08)}.ezl-sr i{flex:none;width:26px;text-align:center;font-style:normal;font-size:15px;font-weight:700;color:var(--gold)}.ezl-sr b{flex:1;font-size:17px;font-weight:550}.ezl-sr small{font-size:14px;color:var(--muted)}.ezl-sr.fait b{color:var(--muted)}.ezl-sr.ici b{font-weight:750}
+/* la recherche, dans la page : la photo se resserre (seulement transform), le champ prend la place des livres, les passages celle des cartes */
+.ezm-bg div{transform-origin:50% 0;transition:transform .38s cubic-bezier(.25,1,.3,1)}
+.ezm.cherche{--pc:calc(var(--s) + 178px)}.ezm.cherche .ezm-bg div{transform:translateY(calc(var(--pc) - var(--w)*.977))}.ezm.cherche[data-k="job"] .ezm-bg div{transform:scale(.52)}
+.ezm.cherche .ezm-bg{background:linear-gradient(180deg,var(--a) 0,var(--a) calc(var(--pc) + 20px),var(--m) calc(var(--pc) + 190px),var(--b) 100%)}.ezm.cherche[data-k="job"] .ezm-bg{background:linear-gradient(180deg,#b65534 0,#b65534 calc(var(--pc) - 6px),var(--a) calc(var(--pc) + 70px),var(--m) calc(var(--pc) + 190px),var(--b) 100%)}
+.ezm.cherche .ezm-h{padding-top:calc(var(--pc) - 8px - env(safe-area-inset-top,0px))}.ezm.cherche .ezm-b{animation:ezmin .28s ease-out}@keyframes ezmin{from{opacity:0;transform:translateY(14px)}}
+.ezm-f{display:flex;align-items:center;gap:12px;margin:0 0 10px}.ezm-f label{flex:1;min-width:0;display:flex;align-items:center;gap:10px;height:48px;padding:0 15px;border-radius:24px;background:#fff;color:#111}.ezm-f label svg{flex:none;opacity:.6}.ezm-f input{flex:1;min-width:0;padding:0;border:0;outline:0;background:none;color:#111;font:500 17px -apple-system,system-ui,sans-serif}.ezm-f input::placeholder{color:#66666c}.ezm-f>button{flex:none;min-height:44px;padding:0;color:#fff;font-size:16.5px;font-weight:600}
+.ezm-r{--ivory:#fff;--muted:rgba(255,255,255,.82);--faint:rgba(255,255,255,.7);--gold:#fff;--line:rgba(255,255,255,.16);--raised:rgba(255,255,255,.13);--wash:255,255,255;width:auto;padding-top:0}
+.ezm-r .ezl-e{padding-top:14px}.ezm-r .etcards{margin-inline:-18px;padding-inline:18px;scroll-padding-inline:18px}.ezm-r .etc,.ezm-r .etnb{box-shadow:none;background:rgba(255,255,255,.13)}.ezm-r .etc mark{background:rgba(255,255,255,.3)}.ezm-r .sh:first-child{margin-top:0}.ezm-r .eth-n{color:#fff}
+.ezm-r #etr:not(:empty)+.ezm-vide{display:none}.ezm-vide p{margin:0 0 12px;font-size:16px;color:#fff}.ezm-vide div{display:flex;flex-wrap:wrap;gap:9px}.ezm-vide button{min-height:44px;padding:0 17px;border-radius:22px;background:rgba(255,255,255,.17);color:#fff;font-size:16px;font-weight:550}
+/* lecteur d'étude (choix du user, 25/12) */
+#player.elc .p-bg{visibility:hidden}#player.elc .p-bg img{animation-play-state:paused}#player.elc .p-shade{background:linear-gradient(180deg,var(--e0) 0,var(--e0) 34%,var(--e1) 66%,var(--e2) 100%)}
+#player.elc{--lo:rgba(255,255,255,.62)}#player.elc .etcht{color:#fff}#player.elc .etcht span,#player.elc .p-times{color:rgba(255,255,255,.85)}#player.elc .ttch,#player.elc #pTitle .tt2{color:rgba(255,255,255,.88)}
+#player.elc .etchp button{color:#fff}#player.elc .etchp button small{opacity:.85}#player.elc .etchp button.on{color:#1a120a}#player.elc .etchp button.fait{color:rgba(255,255,255,.75)}
+#player.elc .etck,#player.elc :is(.p-extras,.p-bottom,#tChip){display:none}
+.elc-m{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:2px 0 9px;font-size:14.5px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.85)}.elc-m b{font-weight:650;color:#fff}
+.elc-s{position:relative;display:grid;place-items:center;width:46px;height:46px}.elc-s small{position:absolute;inset:3px 0 0;display:grid;place-items:center;font:700 12.5px -apple-system,system-ui,sans-serif}
+.elc-b{display:flex;justify-content:space-between;align-items:center;margin:4px 0 6px}.elc-b button{display:flex;align-items:center;gap:7px;min-height:44px;font-size:14.5px;font-weight:550;color:rgba(255,255,255,.92)}.elc-b .on{color:#fff;font-weight:700}.elc-b i{font-style:normal;font-weight:700;border:1.5px solid rgba(255,255,255,.75);border-radius:8px;padding:2px 7px}.elc-b [hidden]{display:none}
+#player.elc[data-view="art"] #pBody{position:static;overflow:visible;transform:none;animation:none!important;z-index:auto}#player.elc[data-view="art"] .p-art{position:static}
+#player.elc[data-view="art"] .p-art .art{position:absolute;left:0;top:0;width:100%;max-width:none;transform:none!important;border-radius:0;box-shadow:none;z-index:-1;-webkit-mask-image:linear-gradient(#000 82%,transparent 100%);mask-image:linear-gradient(#000 82%,transparent 100%)}
+#player.elc[data-view="art"] .p-art .art.entier{left:50%;top:max(calc(env(safe-area-inset-top,0px) - 8px),0px);width:auto;height:min(calc(100vh - 416px - max(calc(env(safe-area-inset-top,0px) - 8px),0px)),124vw);max-height:none;transform:translateX(-50%)!important;-webkit-mask-image:linear-gradient(transparent 0,#000 7px,#000 88%,transparent);mask-image:linear-gradient(transparent 0,#000 7px,#000 88%,transparent)}
+#player.elc[data-view="art"] .p-shade{background:linear-gradient(180deg,var(--e0) 0,var(--e0) 48%,var(--e1) 70%,var(--e2) 100%)}
+#player.elc #pTitle .tt1{font-family:var(--f-display);font-weight:400;font-size:27px}
+@media (max-height:740px){#player.elc[data-view="art"] .p-art .art:not(.entier){top:-62px}#player.elc[data-view="art"] .p-art .art.entier{height:42vh!important}}
+@media (min-height:741px){#player.elc[data-view="art"] #pTitle{margin-bottom:15px}#player.elc[data-view="art"] .etchp{margin-bottom:20px}#player.elc[data-view="art"] .p-main{height:108px}#player.elc[data-view="art"] .elc-b{margin-bottom:12px}}
+/* @etudes-pages:css-fin */
 </style>
 <style>/* Onglet Liturgie : le fil de la messe */
 .sh .tag{width:26px;height:26px;border-radius:7px;display:inline-flex;align-items:center;justify-content:center;margin-right:8px;font-family:var(--f-lettrine);font-size:20px;color:#f6ecd9;background:linear-gradient(160deg,var(--c1),var(--c2))}
@@ -1071,7 +1116,7 @@ const IC = {
   back:'<path d="m15 5-7 7 7 7"/>',
   lyrics:'<path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/><path d="M8.5 9.5h7M8.5 12h4.5"/>',
   queue:'<path d="M4 6h12M4 11h12M4 16h7M16 14v6l5-3z"/>',
-  airplay:'<path d="M6.5 17H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1.5"/><path d="m12 14.5 4.5 5.5h-9z" fill="currentColor"/>',
+  airplay:'<g stroke-width="1.43" stroke-linecap="butt"><path d="M5.08 19.4A9.98 9.98 0 1 1 18.92 19.4"/><path d="M7.11 17.12A6.97 6.97 0 1 1 16.89 17.12"/><path d="M9.11 14.84A3.95 3.95 0 1 1 14.89 14.84"/></g><path d="M12 14.83 18.29 21.95H5.71z" fill="currentColor" stroke-width="1.2"/>',   // logo AirPlay audio actuel d'Apple (user, 25/12)
   heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   heartf:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z" fill="currentColor"/>',
   star:'<path d="m12 3.8 2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"/>',
@@ -1175,7 +1220,7 @@ function chEcoutes() { const sc = {}; store.get('ecoutes', []).forEach(e => { co
 const chVos = () => chTri() === 'vos' && (chFav().length > 0 || Object.keys(chEcoutes()).length > 0);
 const chOrdre = () => { const L = Object.entries(CH).sort((a, b) => a[1].name.localeCompare(b[1].name, 'fr')); if (chTri() !== 'vos') return L; const sc = chEcoutes(), fav = chFav(); return L.sort((a, b) => (fav.includes(b[0]) - fav.includes(a[0])) || ((sc[b[0]] || 0) - (sc[a[0]] || 0))); };
 const avHTML = (c, cls = '') => c.img ? `<span class="av ${cls} ph" style="background-image:url(${c.img})"></span>` : `<span class="av ${cls}">${initials(c.name)}</span>`;
-const CH = {ayad:{name:'Ibrahim Ayad',img:'chantres/ayad.jpg'},antonios:{name:'Anba Antonios',img:'chantres/antonios.jpg'},mounir:{name:'Bola Mounir',img:'chantres/mounir.jpg'},raphael:{name:'Anba Raphaël',img:'chantres/raphael.jpg'},philopater:{name:'Abouna Philopateer Kamel',img:'chantres/philopater.jpg'},villejuif:{name:'Chœur de Villejuif',img:'chantres/villejuif.jpg'},markmoheb:{name:'Mark Moheb',img:'chantres/markmoheb.jpg'},muharraq:{name:'Monastère d’Al-Muharraq',img:'chantres/muharraq.jpg'},seminaire:{name:'Chœur du Séminaire',img:'chantres/seminaire.jpg'},karas:{name:'Anba Karas',img:'chantres/karas.jpg'},arsanios:{name:'Abouna Arsanios El-Baramousy',img:'chantres/arsanios.jpg'},johnibrahim:{name:'Abouna John Ibrahim',img:'chantres/johnibrahim.jpg'},mettias:{name:'Abouna Mettias Nasr'},daoudlamei:{name:'Abouna Daoud Lamei'},karasyoussef:{name:'Abouna Karas Youssef',img:'chantres/karasyoussef.jpg'},zakaemad:{name:'Abouna Zaka Emad'},yoannes:{name:'Anba Yoannes'},polikarpos:{name:'Abouna Polikarpos El-Souriani',img:'chantres/polikarpos.jpg'},minaabood:{name:'Abouna Mina Abood',img:'chantres/minaabood.jpg'},boktor:{name:'Abouna Boktor Nessim',img:'chantres/boktor.jpg'},abakir:{name:'Anba Abakir',img:'chantres/abakir.jpg'},antoniosayad:{name:'Abouna Antonios Ayad',img:'chantres/antoniosayad.jpg'},youhannanassif:{name:'Abouna Youhanna Nassif'},mathieu:{name:'Abouna Mathieu',img:'chantres/mathieu.jpg'},abraham:{name:'Abouna Abraham Shenouda',img:'chantres/abraham.jpg'},rewisfarid:{name:'Abouna Rewis Farid',img:'chantres/rewisfarid.jpg'},lukamaher:{name:'Abouna Luka Maher',img:'chantres/lukamaher.jpg'},zosima:{name:'Anba Zosima',img:'chantres/zosima.jpg'},mousaroshdy:{name:'Abouna Moussa Roshdy'},bolesmalak:{name:'Boles Malak'},anbamarc:{name:'Anba Marc',img:'chantres/anbamarc.jpg?v=4'},morcosantony:{name:'Abouna Morcos El-Antony',img:'chantres/morcosantony.jpg'},discoros:{name:'Anba Discoros',img:'chantres/discoros.jpg'},chenouda:{name:'Pape Shenouda III',img:'chantres/chenouda.jpg'},draveil:{name:'Chœur de Draveil',img:'chantres/draveil.jpg'}, ...store.get('chanters', {})};
+const CH = {ayad:{name:'Ibrahim Ayad',img:'chantres/ayad.jpg'},antonios:{name:'Anba Antonios',img:'chantres/antonios.jpg'},mounir:{name:'Bola Mounir',img:'chantres/mounir.jpg'},raphael:{name:'Anba Raphaël',img:'chantres/raphael.jpg'},philopater:{name:'Abouna Philopateer Kamel',img:'chantres/philopater.jpg'},villejuif:{name:'Chœur de Villejuif',img:'chantres/villejuif.jpg'},markmoheb:{name:'Mark Moheb',img:'chantres/markmoheb.jpg'},muharraq:{name:'Monastère d’Al-Muharraq',img:'chantres/muharraq.jpg'},seminaire:{name:'Chœur du Séminaire',img:'chantres/seminaire.jpg'},karas:{name:'Anba Karas',img:'chantres/karas.jpg'},arsanios:{name:'Abouna Arsanios El-Baramousy',img:'chantres/arsanios.jpg'},johnibrahim:{name:'Abouna John Ibrahim',img:'chantres/johnibrahim.jpg'},mettias:{name:'Abouna Mettias Nasr'},daoudlamei:{name:'Abouna Daoud Lamei'},karasyoussef:{name:'Abouna Karas Youssef',img:'chantres/karasyoussef.jpg'},zakaemad:{name:'Abouna Zaka Emad'},yoannes:{name:'Anba Yoannes'},polikarpos:{name:'Abouna Polikarpos El-Souriani',img:'chantres/polikarpos.jpg'},minaabood:{name:'Abouna Mina Abood',img:'chantres/minaabood.jpg'},boktor:{name:'Abouna Boktor Nessim',img:'chantres/boktor.jpg'},abakir:{name:'Anba Abakir',img:'chantres/abakir.jpg'},antoniosayad:{name:'Abouna Antonios Ayad',img:'chantres/antoniosayad.jpg'},youhannanassif:{name:'Abouna Youhanna Nassif'},mathieu:{name:'Abouna Mathieu',img:'chantres/mathieu.jpg'},abraham:{name:'Abouna Abraham Shenouda',img:'chantres/abraham.jpg'},rewisfarid:{name:'Abouna Rewis Farid',img:'chantres/rewisfarid.jpg'},louka:{name:'Anba Louka'},lukamaher:{name:'Abouna Luka Maher',img:'chantres/lukamaher.jpg'},zosima:{name:'Anba Zosima',img:'chantres/zosima.jpg'},mousaroshdy:{name:'Abouna Moussa Roshdy'},bolesmalak:{name:'Boles Malak'},anbamarc:{name:'Anba Marc',img:'chantres/anbamarc.jpg?v=4'},morcosantony:{name:'Abouna Morcos El-Antony',img:'chantres/morcosantony.jpg'},discoros:{name:'Anba Discoros',img:'chantres/discoros.jpg'},chenouda:{name:'Pape Shenouda III',img:'chantres/chenouda.jpg'},draveil:{name:'Chœur de Draveil',img:'chantres/draveil.jpg'}, ...store.get('chanters', {})};
 
 // Sections affichées dans une période, dans cet ordre
 const SECTIONS = ['Funérailles générales', 'Toute la semaine', 'Jeudi saint', 'Vendredi saint', 'Samedi de la Joie'];
@@ -1558,7 +1603,7 @@ const TRACKS = [
   {id:'etude-1samuel-05-06',dur:2826.6,ti:"1 Samuel 5-6",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:3,ch:'abraham'},
   {id:'etude-1samuel-07-08',dur:3878.9,ti:"1 Samuel 7-8",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:4,ch:'abraham'},
   {id:'etude-1samuel-09-10-05',dur:3537.8,ti:"1 Samuel 9-10:5",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:5,ch:'abraham'},
-  {id:'etude-1samuel-10-09',dur:4313.1,ti:"1 Samuel 10:9 (Anba Louka)",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:6,ch:'abraham'},
+  {id:'etude-1samuel-10-09',dur:4313.1,ti:"1 Samuel 10:9",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:6,ch:'louka'},
   {id:'etude-1samuel-11',dur:4173.7,ti:"1 Samuel 11",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:7,ch:'abraham'},
   {id:'etude-1samuel-12',dur:3473.6,ti:"1 Samuel 12",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:8,ch:'abraham'},
   {id:'etude-1samuel-13',dur:3245.8,ti:"1 Samuel 13",cop:'',note:"Étude biblique",p:'annuel',col:'etudes',liv:'1s',n:9,ch:'abraham'},
@@ -1898,7 +1943,7 @@ const S = {
 if (store.get('cfgv', 1) < 2) { S.cfg.holdPill = true; store.set('cfg', S.cfg); store.set('cfgv', 2); }
 // 15/12 : saut de 5 s et boucle A–B cachée par défaut, appliqués une fois à tous (chacun peut les remettre dans Réglages)
 if (store.get('cfgv', 1) < 3) { S.cfg.skipSec = 5; S.cfg.xLoop = false; store.set('cfg', S.cfg); store.set('cfgv', 3); }
-const APP_VERSION = '25.12.2026 · 12969b9e0f'; // remplacé par tools/build.sh
+const APP_VERSION = '25.12.2026 · 6cb4c9b3d9'; // remplacé par tools/build.sh
 const RATES = [1, 0.75, 0.5, 1.25];
 const LSIZES = [25, 30, 35];
 const TRSIZES = [17, 21, 25];   // traduction française sous les paroles : Petit (comme avant), Moyen, Grand
@@ -2847,6 +2892,9 @@ let simLast = performance.now();
    personnelle, vers le compteur GoatCounter : chemin /e/<m|a>/<appareil>/<date>/<chant>/<c|p>/<secondes>
    (m = l'iPhone du propriétaire, a = les autres ; c = écouté jusqu'au bout, p = en partie). La date est dans le
    chemin : une écoute gardée en attente (hors connexion, compteur pas encore prêt) garde son vrai jour. */
+// 25/12 (demande du user) : les essais de Claude ne comptent pas (adresse locale, ou navigateur de l'appli Claude, retenu ensuite même en mode téléphone)
+const ESSAI = /^(localhost|127\.|0\.0\.0\.0|\[::1\])|\.localhost$/.test(location.hostname) || location.protocol === 'file:' || / Claude\//.test(navigator.userAgent) || store.get('essai', false);
+if (ESSAI) store.set('essai', true);
 const GC = 'psalmodia';   // adresse du compteur, ex. 'psalmodia' pour https://psalmodia.goatcounter.com
 const EC = {
   dev: store.get('dev', null) || (() => { const d = Math.random().toString(36).slice(2, 8); store.set('dev', d); return d; })(),
@@ -2870,6 +2918,7 @@ const EC = {
     this.envoyer();
   },
   envoyer() {
+    if (ESSAI) { store.set('ecAEnvoyer', []); return; }
     if (!GC || !navigator.onLine) return;
     const q = store.get('ecAEnvoyer', []); if (!q.length) return;
     store.set('ecAEnvoyer', []);
@@ -5173,6 +5222,98 @@ const ET_CHAP = {
   document.addEventListener('click', e => { const b = e.target.closest('[data-act="etchap"]'); if (!b) return; e.stopPropagation(); e.preventDefault();
     const tr = curTrack(), C = tr && chOf(tr.id); if (!C) return; seek(C[+b.dataset.i][0]); etK = -1; etMaj(true); if (!S.playing) play(); updateUI(); }, true);
 }
+/* @etudes-pages:js */
+/* 25/12 (choix du user) : Études = une grande page par livre, chacune dans sa couleur ; les études se feuillettent, leurs épisodes se voient avant d'ouvrir le lecteur.
+   L'ordinateur garde l'ancienne page. La recherche dans les études (18/12) s'ouvre dans la page : la photo se resserre, les cartes laissent la place aux passages. */
+{ const ET_COUL = { '1s': ['#3350b8', '#1c2f7c', '#0a1130'], '2s': ['#7a55b8', '#4f3488', '#1e1238'], job: ['#e2692f', '#c9541f', '#84300f'] };   // haut, milieu, bas
+  // teintes aimées par le user, gardées pour les prochains livres
+  const ET_LIBRES = [['#2f8f6b', '#1c6349', '#0a2a1f'], ['#a8405f', '#732640', '#2a0c17'], ['#2a8a99', '#19606c', '#08262c'], ['#cfae60', '#46423a', '#19191c']];   // vert émeraude, bordeaux rosé, bleu canard, lueur jaune
+  const coul = k => ET_COUL[k] || ET_LIBRES[Math.max(0, Object.keys(ETUDES).filter(x => !ET_COUL[x]).indexOf(k)) % ET_LIBRES.length];
+  Object.keys(ETUDES).forEach(k => ETUDES[k].pal = coul(k));   // la même couleur dans le lecteur
+  const chap = id => ET_CHAP[id] || [], posDe = id => S.cur === id && S.t > 20 ? S.t : etPos()[id] || 0, mins = s => Math.max(1, Math.round(s / 60)) + ' min';
+  const epA = (id, t) => { let k = 0; chap(id).forEach((c, i) => { if (c[0] <= t + .2) k = i; }); return k; };
+  const parQui = k => { const n = {}; listIds('etudes:' + k).forEach(id => { const c = TR[id].ch; n[c] = (n[c] || 0) + 1; }); return Object.keys(n).sort((a, b) => n[b] - n[a]); };   // celui qui donne le plus d'études d'abord
+  const info = id => { const tr = TR[id], t = posDe(id), fini = etFini().includes(id), n = chap(id).length, autre = tr.ch !== parQui(tr.liv)[0] && CH[tr.ch];   // le nom seulement quand ce n'est pas celui qui donne le livre
+    if (autre) return `${autre.name} · ${fini ? 'écoutée' : t ? 'reste ' + mins(tr.dur - t) : mins(tr.dur)}`;
+    return fini ? 'Écoutée · ' + mins(tr.dur) : t ? 'En cours · reste ' + mins(tr.dur - t) : mins(tr.dur) + (n ? ` · ${n} épisodes` : ''); };
+  let livre = null, cherche = false; const posL = {};
+  const onglets = k => `<div class="ezm-t"><div role="tablist" aria-label="Livres" style="display:contents">${Object.keys(ETUDES).filter(x => listIds('etudes:' + x).length).map(x => `<button role="tab" aria-selected="${x === k}" data-ezl="livre" data-k="${x}">${ETUDES[x].fr}</button>`).join('')}</div><button class="ezm-i" data-ezl="liste" data-k="${k}" aria-label="Liste des études">${ic('list', 20)}</button></div>`;
+  const vueCherche = () => `<div class="ezm-h"><div class="ezm-f"><label>${ic('search', 20)}<input id="etq" type="search" enterkeyhint="search" placeholder="Chercher un mot, un nom…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Chercher dans les études"></label><button data-ezl="fermer">Fermer</button></div></div>
+      <div class="ezl-c ezm-r"><div class="ezl-e"><div id="etr"></div><div class="ezm-vide"><p>Dans les ${listIds('etudes:tout').length} études, à la minute près.</p><div>${ET_MOTS.map(x => `<button data-act="etmot" data-v="${x}">${x}</button>`).join('')}</div></div></div></div>`;
+  const vueLivre = k => { const L = 'etudes:' + k, ids = listIds(L), f = etFini(), cur = ids.find(x => !f.includes(x)) || ids[0], nf = ids.filter(x => f.includes(x)).length;
+    return `<div class="ezm-h">${onglets(k)}
+        <div class="ezm-q"><div><p>${parQui(k).map(q => `<button data-ezl="qui" data-k="${k}" data-c="${q}">${esc((CH[q] || {}).name || '')}</button>`).join('')}</p><small>${nf ? `${nf} sur ${ids.length} écoutée${nf > 1 ? 's' : ''}` : etN(ids.length)}</small></div><button class="ezm-i" data-ezl="chercher" aria-label="Chercher dans les études">${ic('search', 20)}</button></div></div>
+      <div class="ezl" data-k="${k}">${ids.map((id, i) => { const t = posDe(id), fini = f.includes(id), e = t > 0 && !fini ? epA(id, t) : -1;
+        return `<section class="ezl-c${id === cur ? ' cur' : ''}" data-id="${id}"><div class="ezl-t"><div><h2>${titleTop(TR[id])}</h2><p>${info(id)}</p></div><button class="ezl-b" data-act="play" data-list="${L}" data-i="${i}" aria-label="${fini ? 'Réécouter' : t ? 'Continuer à ' + fmt(t) : 'Commencer'}">${ic('play', 19)}</button></div><div class="ezl-e">${chap(id).map((c, j) => `<button class="ezl-r${fini || j < e ? ' fait' : j === e ? ' ici' : ''}" data-ezl="ep" data-id="${id}" data-i="${j}">${esc(c[1])}</button>`).join('')}</div></section>`; }).join('')}</div>`; };
+  const page = k => { const c = coul(k); livre = k;
+    return `<div class="ezm${cherche ? ' cherche' : ''}" data-k="${k}" style="--a:${c[0]};--m:${c[1]};--b:${c[2]}"><div class="ezm-bg"><div style="background-image:url(${ETUDES[k].img})"></div></div><h1 class="ezm-v">${ETUDES[k].t}</h1><div class="ezm-b">${cherche ? vueCherche() : vueLivre(k)}</div></div>`; };
+  const livreIci = () => { const k = livre || (TR[S.cur] && TR[S.cur].liv); return k && listIds('etudes:' + k).length ? k : Object.keys(ETUDES).find(x => listIds('etudes:' + x).length); };
+  const _rEt = renderEtudes, _rLiv = renderEtLivre;
+  renderEtudes = function () { const k = !desk() && livreIci(); return k ? page(k) : _rEt(); };
+  renderEtLivre = function (k) { return !desk() && listIds('etudes:' + k).length ? page(k) : _rLiv(k); };
+  // les cartes s'arrêtent au-dessus du mini-lecteur ; leurs épisodes défilent dedans
+  const caleBas = () => { const l = $('.ezl,.ezm-r'); if (!l) return; const vv = window.visualViewport, bas = Math.min($('#dock').getBoundingClientRect().top, vv ? vv.offsetTop + vv.height : 1e9); l.style.height = Math.max(150, bas - l.getBoundingClientRect().top - scrollY - 10) + 'px'; };   // clavier ouvert : au-dessus du clavier
+  if (window.visualViewport) visualViewport.addEventListener('resize', caleBas);
+  const milieu = (l, c) => c.offsetLeft - (l.clientWidth - c.offsetWidth) / 2;
+  const versIci = (c, doux) => { const e = $('.ezl-e', c), o = e && e.querySelector('.ici'); if (o) e.scrollTo({ top: o.offsetTop - 46, behavior: doux ? 'smooth' : 'auto' }); };
+  const _rEz = render;
+  const poser = () => { caleBas(); requestAnimationFrame(caleBas); const l = $('.ezl'); if (!l) return; const k = l.dataset.k; $$('.ezl-c', l).forEach(c => versIci(c));
+    const c = l.querySelector('.cur'); l.scrollLeft = posL[k] != null ? posL[k] : c ? milieu(l, c) : 0; l.addEventListener('scroll', () => { posL[k] = l.scrollLeft; }, { passive: true }); suivre(); };
+  render = function (keep) { _rEz(keep); if ($('.ezm')) poser(); };
+  // la photo reste en place : seul le bas de la page change, tout de suite (l'iPhone n'ouvre le clavier que pendant le toucher)
+  let lance = false;   // un passage ou une étude touché dans les résultats
+  document.addEventListener('click', e => { if (e.target.closest('#etr button')) lance = true; }, true);
+  const chercher = v => { const m = $('.ezm'); cherche = v; S.etq = ''; if (!m) return; const joue = !v && lance && TR[S.cur] && TR[S.cur].col === 'etudes'; lance = false;
+    if (joue && TR[S.cur].liv !== livre) vaLivre(TR[S.cur].liv);
+    else { m.classList.toggle('cherche', v); m.querySelector('.ezm-b').innerHTML = v ? vueCherche() : vueLivre(livre); if (v) $('#etq').focus({ preventScroll: true }); poser(); }
+    if (joue) { const l = $('.ezl'), c = l && l.querySelector(`[data-id="${S.cur}"]`); if (c) l.scrollLeft = posL[livre] = milieu(l, c); } };   // un passage lancé : on revient sur son étude
+  document.addEventListener('click', e => { if (cherche && e.target.closest('[data-act="tab"]')) { cherche = false; S.etq = ''; } }, true);
+  document.addEventListener('keydown', e => { if (e.target.id === 'etq' && e.key === 'Enter') e.target.blur(); });
+  new ResizeObserver(caleBas).observe($('#dock')); addEventListener('resize', caleBas); document.fonts.ready.then(caleBas);
+  // l'épisode en cours et le bouton suivent la lecture
+  const suivre = () => { const c = S.cur && $(`.ezl-c[data-id="${S.cur}"]`); if (!c) return; const b = c.querySelector('.ezl-b'), m = S.playing ? 'pause' : 'play';
+    if (b.dataset.m !== m) { b.dataset.m = m; b.dataset.act = 'toggle'; b.innerHTML = ic(m, 19); b.setAttribute('aria-label', S.playing ? 'Pause' : 'Continuer'); }
+    if (!S.t) return; const R = $$('.ezl-r', c), k = epA(S.cur, S.t); if (R[k] && !R[k].classList.contains('ici')) { R.forEach((r, i) => { r.className = 'ezl-r' + (i < k ? ' fait' : i === k ? ' ici' : ''); }); versIci(c, true); }
+    const p = c.querySelector('p'), x = info(S.cur); if (p.textContent !== x) p.textContent = x; };
+  let sv = 0; A.addEventListener('timeupdate', () => { const n = Date.now(); if (n - sv > 900) { sv = n; suivre(); } });
+  ['play', 'playing', 'pause'].forEach(ev => A.addEventListener(ev, () => setTimeout(suivre, 60)));
+  const allerA = (id, j) => { const t = chap(id)[j][0]; if (S.cur !== id) { const L = 'etudes:' + TR[id].liv; playList(L, listIds(L).indexOf(id), false); S.reprise = null; seekWhenReady(t); S.t = t; } else { seek(t); if (!S.playing) play(); } updateUI(); suivre(); };
+  const vaLivre = k => { livre = k; const st = S.route.stack, d = st[st.length - 1]; if (d && d.type === 'etliv') d.id = k; render(true); };
+  document.addEventListener('click', e => { const b = e.target.closest('[data-ezl]'); if (!b) return; e.stopPropagation(); e.preventDefault(); const k = b.dataset.k, a = b.dataset.ezl;
+    if (a === 'ep') return allerA(b.dataset.id, +b.dataset.i);
+    if (a === 'livre') return vaLivre(k);
+    if (a === 'chercher' || a === 'fermer') return chercher(a === 'chercher');
+    const ids = listIds('etudes:' + k), f = etFini(), l = $('.ezl'), va = c => { const x = posL[k] = milieu(l, c); l.scrollTo({ left: x, behavior: 'smooth' }); setTimeout(() => { const n = $('.ezl'); if (n && n.dataset.k === k && Math.abs(n.scrollLeft - x) > 4 && posL[k] === x) n.scrollLeft = x; }, 700); };
+    if (a === 'liste') return openSheet(`<div class="ezl-st">${ETUDES[k].t}</div>${ids.map((id, i) => { const fini = f.includes(id); return `<button class="ezl-sr${fini ? ' fait' : posDe(id) ? ' ici' : ''}" data-ezl="va" data-k="${k}" data-i="${i}"><i>${fini ? ic('check', 15) : i + 1}</i><b>${titleTop(TR[id])}</b><small>${mins(TR[id].dur)}</small></button>`; }).join('')}`);
+    if (a === 'va') { closeSheet(); return va(l.children[+b.dataset.i]); }
+    // un nom touché reste dans les études : une seule étude = elle se lance ; sinon on va à son étude en cours
+    if (a === 'qui') { const M = ids.filter(id => TR[id].ch === b.dataset.c), id = M.find(x => !f.includes(x)) || M[0], c = l.querySelector(`[data-id="${id}"]`); va(c); if (M.length === 1 && !(S.cur === id && S.playing)) c.querySelector('.ezl-b').click(); }
+  }, true);
+  // glisser sur le haut de la page : livre suivant ou précédent
+  let x0 = null, y0 = 0; document.addEventListener('touchstart', e => { const h = e.target.closest('.ezm-h'); x0 = h ? e.touches[0].clientX : null; y0 = h ? e.touches[0].clientY : 0; }, { passive: true });
+  document.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null; if (Math.abs(dx) < 50 || Math.abs(dy) > Math.abs(dx)) return;
+    const T = $$('.ezm-t [role=tab]'), n = T[T.findIndex(b => b.getAttribute('aria-selected') === 'true') + (dx < 0 ? 1 : -1)]; if (n) vaLivre(n.dataset.k); }, { passive: true });
+}
+/* 25/12 (choix du user) : lecteur d'étude = la photo en grand comme la page Études, dans la couleur du livre ; épisodes à toucher, barre coupée par épisode, -15 / +30,
+   et en bas 1× · Paroles · AirPlay · Partager. L'ordinateur et les chants gardent leur lecteur. */
+{ const chap = id => ET_CHAP[id] || [], actif = () => { const tr = curTrack(); return tr && !desk() && isEtude(tr.id) && chap(tr.id).length ? tr : null; };
+  const quel = (C, t) => { let k = 0; C.forEach((c, i) => { if (c[0] <= t + .2) k = i; }); return k; };
+  const saut = (n, av) => `<span class="elc-s"><svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"${av ? ' style="transform:scaleX(-1)"' : ''} aria-hidden="true"><path d="M4.5 12a7.8 7.8 0 1 0 3.2-6.3"/><path d="M8.6 2.6 7.3 5.9l3.4 1"/></svg><small>${n}</small></span>`;
+  let vu = '';
+  const maj = () => { const tr = actif(), m = $('#elcm'); if (!tr || !m) return; const C = chap(tr.id), t = S.t || 0, k = quel(C, t), x = `<b>Épisode ${k + 1} sur ${C.length}</b><span>reste ${Math.max(1, Math.round(((C[k + 1] || [tr.dur])[0] - t) / 60))} min</span>`; if (x !== vu || !m.firstChild) m.innerHTML = vu = x; };
+  const _rp = renderPlayer; renderPlayer = function () { _rp(); $$('.elc-x').forEach(x => x.remove()); const tr = actif(), pl = $('#player'), tk = $('#scrub .sc-track'); pl.classList.toggle('elc', !!tr); tk.style.webkitMaskImage = tk.style.maskImage = ''; if (!tr) return;
+    ETUDES[tr.liv].pal.forEach((c, i) => pl.style.setProperty('--e' + i, c));
+    const g = ['#000 0']; chap(tr.id).slice(1).forEach(c => { const x = (c[0] / tr.dur * 100).toFixed(2) + '%'; g.push(`#000 calc(${x} - 1.5px)`, `transparent calc(${x} - 1.5px)`, `transparent calc(${x} + 1.5px)`, `#000 calc(${x} + 1.5px)`); }); tk.style.webkitMaskImage = tk.style.maskImage = `linear-gradient(90deg,${g.join(',')})`;
+    $('#scrub').insertAdjacentHTML('beforebegin', '<div class="elc-x elc-m" id="elcm"></div>');
+    $('#pCtl').insertAdjacentHTML('beforeend', `<div class="elc-x elc-b"><button data-act="elcr" class="elc-v" aria-label="Vitesse"></button><button data-act="view" data-v="lyrics" class="elc-y">${ic('lyrics', 19)}Paroles</button><button data-act="airplay" class="elc-a">${ic('airplay', 20)}AirPlay</button><button data-act="partage" data-id="${tr.id}">${ic('share', 19)}Partager</button></div>`);
+    updateUI(); };
+  const _up = updateUI; updateUI = function () { _up(); const e = !!actif(), p = $('#cPrev'), n = $('#cNext'); p.dataset.act = e ? 'elcs' : 'prev'; n.dataset.act = e ? 'elcs' : 'next'; p.setAttribute('aria-label', e ? 'Reculer de 15 secondes' : 'Précédent'); n.setAttribute('aria-label', e ? 'Avancer de 30 secondes' : 'Suivant'); if (!e) return; p.innerHTML = saut(15); n.innerHTML = saut(30, 1);
+    const v = $('.elc-v'); if (v) { v.innerHTML = `<i>${num(S.rate)}×</i>`; $('.elc-y').classList.toggle('on', S.pview === 'lyrics'); $('.elc-a').hidden = !S.cfg.xAirplay; } maj(); };
+  A.addEventListener('timeupdate', maj);
+  document.addEventListener('click', e => { const s = e.target.closest('[data-act="elcs"],[data-act="elcr"]'); if (!s) return; e.stopPropagation(); e.preventDefault();
+    if (s.dataset.act === 'elcr') { const R = [1, 1.25, 1.5, .75]; S.rate = R[(R.indexOf(S.rate) + 1) % 4]; A.playbackRate = S.rate; updateUI(); } else { seek(Math.max(0, S.t + (s.id === 'cPrev' ? -15 : 30))); maj(); } }, true);
+}
+/* @etudes-pages:js-fin */
 })();
 </script>
 
